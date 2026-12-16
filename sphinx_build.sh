@@ -5,8 +5,9 @@
 # The results are stored in the folder ``build``. Run ``sphinx_build.sh html en`` to generate the English HTML
 # documents, for example.
 
-set -e
+set -euo pipefail
 
+(
 TARGET=$1
 BUILD=../build-littlenavmap-manual
 DEPLOY="../deploy/Little Navmap Manual"
@@ -18,3 +19,4 @@ for LANGNAME in "$@" ; do
   mkdir -pv "${BUILD}/${TARGET}/${LANGNAME}"
   sphinx-build -N -n -c src -b "${TARGET}" src/${LANGNAME} "${BUILD}/${TARGET}/${LANGNAME}" -j 4 -Dlanguage=${LANGNAME}
 done
+) 2>&1

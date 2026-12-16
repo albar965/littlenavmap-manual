@@ -6,7 +6,7 @@ page <https://albar965.github.io/>`__ for available updates on startup and in re
 Frequency and update channels are configurable. See below for
 configuration options.
 
-You can always check manually for updates by selecting ``Help`` -> :ref:`check-updates` in the main menu.
+You can always check manually for updates by clicking ``Check for updates now`` on options page :ref:`options-page-startupandupdates`
 
 Note that the installation still has to be done manually. The update notifications are suppressed
 if a dialog window is open or if *Little Navmap* is connected to a simulator.
@@ -24,9 +24,13 @@ The dialog showing available update contains a message and a link pointing to th
 Buttons
 ^^^^^^^^^^^^^^^^^^^^^^^
 
--  ``Remind me Later``: Dismiss the dialog. You will be notified again on next startup depending on selected frequency. You can also press the escape key to trigger this action.  This button is not visible when checking manually.
--  ``Copy to Clipboard``: Copy the contents of the window as formatted text into the clipboard for later reading. This allows to paste the message and the link into `LibreOffice Writer <https://www.libreoffice.org>`__ or Microsoft Word.
--  ``Ignore this Update``:  Pressing this button will close the dialog and ignore the shown version in the future. You will not see any reminders for this version again but only for newer versions.  This button is not visible when checking manually. Note that a manual check for updates supersedes the ignored versions.
+- ``Remind me Later``: Dismiss the dialog. You will be notified again on next startup depending on
+  selected frequency. You can also press the ``Esc`` to trigger this action.  This button is not visible when checking manually.
+- ``Copy to Clipboard``: Copy the contents of the window as formatted text into the clipboard for
+  later reading. This allows to paste the message and the link into `LibreOffice Writer <https://www.libreoffice.org>`__ or Microsoft Word.
+- ``Ignore this Update``:  Pressing this button will close the dialog and ignore the shown version
+  in the future. You will not see any reminders for this version again but only for newer versions.
+  This button is not visible when checking manually. Note that a manual check for updates supersedes the ignored versions.
 
 .. figure:: ../images/updatedialog.jpg
 
@@ -35,7 +39,7 @@ Buttons
 Options
 ~~~~~~~
 
-Update check settings can be changed in the options dialog on the page :ref:`options-startup-and-updates`.
+Update check settings can be changed in the options dialog on the page :ref:`options-page-startupandupdates`.
 
 Check for Updates
 ^^^^^^^^^^^^^^^^^
@@ -43,9 +47,6 @@ Check for Updates
 You can set the interval for update checks. Default is ``Daily``.
 Choices ``Daily``, ``Weekly`` or ``Manual`` where the last option will
 never check automatically.
-
-Select ``Help`` -> :ref:`check-updates` in the main menu to search
-manually for new versions.
 
 Note that the daily or weekly check is only done when starting the
 program.

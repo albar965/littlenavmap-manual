@@ -9,21 +9,20 @@ information window and tooltips as well as weather symbols on the map.
 - FSX or P3D if connected. This also applies to network setups.
 - X-Plane 11 and 12 real time weather from weather files.
   You have to share files and directories across computers and adjust loading path in the options
-  dialog on page :ref:`options-cache-and-files` for remote setups.
+  dialog on page :ref:`options-page-weatherfiles` for remote setups.
+  Historical weather (METAR and winds aloft) from X-Plane 12 is supported and
+  will be loaded according to simulator time. Note that X-Plane 12 historical weather can be only
+  detected once connected to the simulator.
 - `NOAA <https://www.weather.gov>`__ online weather service
 - `VATSIM <https://www.vatsim.net>`__ network online weather service
 - `IVAO <https://www.ivao.aero>`__ network online weather service
-- `HiFi Simulation Technologies <https://www.hifisimtech.com>`__. The short name as shown in *Little Navmap* added in brackets.
+- `HiFi Simulation Technologies <https://www.hifisimtech.com>`__.
+  *Active Sky Next* (``ASN``), *AS16*, *Active Sky for Prepar3D v4* (``ASP4``),
+  *Active Sky for Prepar3D v6* (``ASP6``), *Active Sky for X-Plane 11* (``ASXP11``),
+  *Active Sky for X-Plane 12* (``ASXP12``) and *Active Sky FS* for MSFS (``ASFS``).
 
-  - *Active Sky Next* (``ASN``)
-  - *AS16*
-  - *Active Sky for Prepar3D v4* (``ASP4``)
-  - *Active Sky for Prepar3D v6* (``ASP6``)
-  - *Active Sky for X-Plane 11* (``ASXP11``)
-  - *Active Sky for X-Plane 12* (``ASXP12``)
-  - *Active Sky FS* for MSFS (``ASFS``)
-
-Weather files are accessed or downloaded on demand when an option in menu :ref:`show-airport-weather` or :ref:`weather-menu` is selected.
+Weather files are accessed or downloaded on demand when an option in menu :ref:`show-airport-weather`
+or :ref:`weather-menu` is selected.
 
 .. important::
 
@@ -33,12 +32,17 @@ Weather files are accessed or downloaded on demand when an option in menu :ref:`
   Furthermore you have to select the right simulator in the :ref:`scenery-library-menu`.
   *Little Navmap* otherwise reads the wrong weather files.
 
-  Features like regions of manually created weather for X-Plane are not supported in *Little Navmap*.
+  Features like regions of manually created weather for X-Plane are not supported in *Little Navmap*
+  and are not shown in the airport information or weather tooltips.
 
+.. note::
+
+  MSFS 2020 and MSFS 2024 do not provide any weather information. Use NOAA to get weather reports
+  which are closest to the current weather in the simulator.
 
 **Weather display and information can be selected in the following locations:**
 
-- Options dialog on page :ref:`options-weather`: There you define what source is shown in the information
+- Options dialog on page :ref:`options-page-weather`: There you define what source is shown in the information
   window and in the map tooltip. This is based on the airport METAR reports and does not affect
   anything else besides the information window and the map tooltip.
 - Main menu ``Weather`` -> :ref:`airport-weather-source`: This is for the airport weather icons on
@@ -47,7 +51,7 @@ Weather files are accessed or downloaded on demand when an option in menu :ref:`
   Map display wind grid symbols, map tooltip, flight plan table, elevation profile (hover tooltip),
   top of descent and top of climb point calculation, fuel planning,
   arrival time calculation and trip time calculation. Note that this
-  download has nothing to do with the METAR functions above and is fetched from another source
+  is a forecast and has nothing to do with the METAR functions above and is fetched from another source
   (`NOAA/NOMADS <https://nomads.ncep.noaa.gov>`__).
 
 
@@ -60,14 +64,7 @@ highlighted in red if the METAR information is older than six hours.
 
 .. note::
 
-  About X-Plane weather: The
-  program cannot read custom weather situations from X-Plane. If you use
-  custom weather, *Little Navmap* only has access to the local weather
-  around the aircraft in the ``Simulator Aircraft`` window on the
-  :ref:`progress-info`. Be aware that *Little Navmap* might display
-  information from an obsolete or inactive downloaded weather file in this case.
-
-  Also, weather and nearest weather in X-Plane might be inaccurate. This
+  Weather and nearest weather in for X-Plane might be inaccurate. This
   is due to interpolation between weather stations.
 
 .. figure:: ../images/weather.jpg
@@ -109,8 +106,8 @@ falls in one of three categories, depending on the selected airport:
 The flight simulator weather is updated every 15 seconds to catch manual
 changes or changes in the weather theme.
 
-*Little Navmap* watches the X-Plane 11 ``METAR.rwx`` and ``global_winds.grib`` files as well as the X-Plane 12 ``Output/real weather`` directory for changes and
-applies updates immediately.
+*Little Navmap* watches the X-Plane 11 ``METAR.rwx`` and ``global_winds.grib`` files as well
+as the X-Plane 12 ``Output/real weather`` directory for changes and applies updates immediately.
 
 Online - NOAA, VATSIM and IVAO
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -149,12 +146,12 @@ plan in *Little Navmap*.
 Airport Weather
 ~~~~~~~~~~~~~~~
 
-*Little Navmap* can show weather symbols for airports having a weather
-station for all available weather sources. Select sources for display
+*Little Navmap* can show weather symbols on the map for airports having a weather
+station for all available weather sources. Select one source for display
 with :ref:`airport-weather-source`.
 
-Note that airport weather is only displayed for stations and not
-interpolated. Stations which are not airports are not supported.
+Note that airport weather is only shown for stations and is not
+shown interpolated for airports.
 
 Weather is also shown for hidden airports if these provide a weather report.
 
@@ -195,7 +192,7 @@ A manual wind setting for cruise altitude can also be used. See
 :ref:`aircraft-performance-buttons`.
 
 See :ref:`high-alt-wind` for an
-explanation of the wind symbols and options page :ref:`options-weather` for more configuration options.
+explanation of the wind symbols and options page :ref:`options-page-weather` for more configuration options.
 
 Select wind data source for display with :ref:`wind-source`.
 
@@ -233,7 +230,7 @@ wind source if you hover the mouse over them. The same applies to wind barbs at 
 option ``At Flight Plan Waypoints`` enabled.
 
 Direction is magnetic per default but can be changed in the options
-dialog on page :ref:`options-units`.
+dialog on page :ref:`options-page-units`.
 These tooltips show the wind for all layers with flight plan cruise altitude, selected wind barb altitude and manual layer altitude highlighted.
 
 .. figure:: ../images/wind.jpg

@@ -132,6 +132,9 @@ MAP
   the termination of the final approach and the start of the missed
   approach.
 
+Map Marker
+  Any display object like traffic patterns or measurement lines which can be added or removed by the user.
+
 MSFS
   Microsoft Flight Simulator 2020 or 2024.
 
@@ -145,7 +148,7 @@ NM
   Nautical miles. 1.852 km, 1' (one minute or 1/60°) latitude or 1' longitude at the Equator.
 
 P3D
-  Prepar3D v3 to v5.
+  Prepar3D simulator by Lockheed Martin.
 
 Parking
   GA ramp, cargo ramp, fuel box or gate at an airport.
@@ -160,7 +163,7 @@ Procedure
   A STAR, SID or approach and the respective transitions.
 
 Radio navaid
-  VOR, VORTAC, TACAN or NDB.
+  VOR, VORTAC, TACAN, ILS or NDB.
 
 Rating
   Airport zero to five star rating depending on facilities.
@@ -215,14 +218,11 @@ VORDME
   VHF omni directional radio range with distance measuring equipment - radio navaid.
 
 VORTAC
-  Co-located VHF omnidirectional range (VOR) beacon and tactical air
+  Co-located VHF omni directional range (VOR) beacon and tactical air
   navigation system (TACAN) beacon.
 
 Userpoint
   A user defined waypoint like a bookmark, point of interest or visual reporting point (VRP).
-
-User Feature
-  Any display object like traffic patterns or measurement lines which can be added or removed by the user.
 
 UTC
   Universal time coordinated. Also Zulu time.

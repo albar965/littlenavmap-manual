@@ -16,7 +16,7 @@ Use the map theme ``OpenTopoMap`` or any other map theme in menu ``View`` -> :re
 The flight will only go through Class E airspace. There is no need to contact ATC.
 Disable airspace display in menu ``View`` -> :ref:`show-airspaces` for now.
 
-The flight takes us through the valleys of the French alps. You can
+The flight takes you through the valleys of the French alps. You can
 use this flight plan for any small aircraft like the default Cessna C172 which is available for all simulators.
 
 The flight plan is: *Meythet (LFLP) / Runway 04 to Challes-Les-Eaux (LFLE) Distance 41 NM, time 0 h 24 m.*
@@ -73,7 +73,7 @@ Now:
 - Zoom in until you see the airport diagram showing taxiways, runway details, parking positions and more.
 - Zoom in further until you see the white parking numbers.
 - Right-click on the center of one of the green ramp parking spots (11 is used here).
-- Choose ``Set Parking 11 at Meythet (LFLP) as Departure``
+- Choose ``Select Parking 11 at Meythet (LFLP) as Departure``
   |Select Airport / Parking as Flight Plan Departure| (:ref:`set-as-flight-plan-departure`) in the context menu.
 
 The airport layout and parking spot will be different depending on used simulator.
@@ -81,7 +81,7 @@ The airport layout and parking spot will be different depending on used simulato
 |Meythet (LFLP) Parking|
 
 This will select your departure parking position which will be
-highlighted by a black/yellow circle. The airport will be added to the
+highlighted by a colored circle. The airport will be added to the
 flight plan as departure too.
 
 You can also click on the airport icon and select it for departure.
@@ -110,11 +110,11 @@ be chosen automatically by *Little Navmap* for inserting the new position.
 waypoints. You can leave these as they are or replace them with a more
 meaningful name.
 
-Waypoints using the default format ``WP`` plus number (e.g. ``WP1`` or ``WP99``) are automatically
+Waypoints using the default format ``WP`` plus number (e.g. ``WP0`` or ``WP99``) are automatically
 renumbered to reflect the flying order in the flight plan.
 
 Right-click on the user waypoint and select
-``Edit Flight Plan Position WP1`` |Edit Flight Plan Position| (:ref:`edit-name-of-user-waypoint`) to change
+``Edit Flight Plan Position WP0`` |Edit Flight Plan Position| (:ref:`edit-feature`) to change
 a waypoint ident, name, remarks or its coordinates. Use nearby villages, mountains,
 lakes or other points of interest. Do not change the coordinates now.
 
@@ -129,7 +129,7 @@ Destination Airport
 To add the destination:
 
 -  Right-click on ``Challes-les-Eaux (LFLE)``
--  Select ``Set Airport Challes-les-Eaux (LFLE) as Destination`` |Set Airport as Flight Plan Destination| (:ref:`set-as-flight-plan-destination`).
+-  Select ``Select Airport Challes-les-Eaux (LFLE) as Destination`` |Set Airport as Flight Plan Destination| (:ref:`set-as-flight-plan-destination`).
 
 |Select Destination|
 
@@ -137,9 +137,9 @@ Now there is a flight plan. Yours might look a bit different.
 
 |VFR Flight Plan|
 
-You can also use the click-and-drag feature to move points or add new
+You can also use the drag and drop feature to move points or add new
 ones. Enable it by checking ``Flight Plan`` ->
-:ref:`edit-flight-plan-on-map` |Edit Flight Plan on Map|   and click on a
+:ref:`view-map-drag-and-drop` and click on a
 flight plan waypoint to move it. Click on a flight plan leg to add a new
 waypoint into this leg. See :doc:`MAPFPEDIT` for information on this function.
 
@@ -198,7 +198,7 @@ into another program. Therefore, we have to export the flight plan.
 
 Now open the multiexport options dialog by selecting ``File`` -> :ref:`multiexport-flight-plan-options`.
 
-Right click on the simulator format you'd like to export and select :ref:`multiexport-export-now` |Export Flight Plan now|.
+Right-click on the simulator format you'd like to export and select :ref:`multiexport-export-now` |Export Flight Plan now|.
 Save the file to the right place. The default path is based on best guess. Adjust it as needed.
 
 See :ref:`multiexport-quick-setup` for information how to quickly configure the multiexport.
@@ -214,15 +214,7 @@ Follow the steps below to get a moving map and see your aircraft in
   check if ``Connect automatically`` is selected. Enable it if not.
   *Little Navmap* will find the simulator no matter if it is already
   started or will be started later.
-- Click on the tab which corresponds to your simulator.
-  Image below shows the tab for FSX, P3D or MSFS on the left
-  and the tab for X-Plane on the right. Tab titles will look different
-  depending on whether you are using the 32-bit (FSX and P3D) or the 64-bit (MSFS and X-Plane)
-  build of *Little Navmap*. Tab titles will look different
-  depending on whether you are using the 32-bit (FSX and P3D) or the 64-bit (MSFS and X-Plane)
-  build of *Little Navmap*.
-
-  |Connect Dialog|
+- Click on the tab which corresponds to your simulator. Either X-Plane or MSFS.
 - Click ``Connect`` which will close the dialog.
 - Enable ``Map`` -> :ref:`center-aircraft` |Center Aircraft|. The map will
   jump to the simulator aircraft and keep it centered if an active flight
@@ -240,7 +232,7 @@ Looking at Places while Flying
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 *Little Navmap* will keep your aircraft centered on the screen as a default setting. You can configure
-this function in the options dialog on page :ref:`options-simulator-aircraft`.
+this function in the options dialog on page :ref:`options-page-simulatoraircraft`.
 
 The program will stop following your aircraft for 10 seconds if you
 start any action that zooms in to an airport or navaid (double-click,

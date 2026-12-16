@@ -44,6 +44,10 @@ Using ``"EDDE"`` will find the the airport Erfurt-Weimar (EDDE) only.
 The search is negated (i.e. find all entries that do **not** match) if the first
 character of a search term is a ``-``.
 
+The pattern ``""`` (two double quotes) can be used to search for empty fields (``is null``) and
+``-`` (minus) can be used to search for not empty fields (``is not null``).
+
+
 Note that all of the above does not apply to numeric fields like
 ``Runways: Min`` or ``Altitude: Max``.
 
@@ -180,7 +184,8 @@ See :doc:`RANDOM` for more information about this function.
 Ident and Names in Airport Search
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The input field ``Ident, name, city, state, province, country or area code`` in the airport search tab searches for all available airport identifiers and names.
+The input field ``Ident, name, city, state, province, country or area code`` in the airport search
+tab searches for all available airport identifiers and names.
 
 - ``Ident``: Mostly equal to ICAO code but can be different especially for small airfields. X-Plane
   uses partially an unofficial code in this field like ``XPA000B``. Available for all simulators and
@@ -211,20 +216,45 @@ internal X-Plane code ``XPA000B``.
   these columns. You can do this by moving the columns to the rightmost position or by shrinking them
   to minimum size. See :ref:`table-view`.
 
+.. _search-ident-history:
+
+Search History
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The airport ident (``Ident, name, city, state, province, country or area code``) and navaid ident (``ICAO``) input fields
+store the search history. You can look up recent search texts by opening the drop down box (arrow down). Click on a text
+to fill the search box with the history entry.
+
+Right-click into the input field for a context menu that provides the standard undo, redo, cut, copy,
+paste, delete and select all functionality.
+
+Additional menu entries allow editing of the list:
+
+- ``Delete current List Entry``: Removes the entry in the history list which matches the current search text.
+- ``Delete all List Entries``: Removes all history entries in the list.
+
+An entry is saved when pressing ``Return`` or leaving the search field by clicking into another window or input field.
+
+.. _search-csvexport:
+
+CSV Export
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+You copy the selected rows in the result table as CSV into the clipboard or save the whole result
+into a CSV file. See context menu items :ref:`copy` and :ref:`search-copy-flightplan-csv`.
+
 .. _airport-search-admin:
 
 Country, State/Province and City in Airport Search
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Note that quality and availability for administrative data depends on the selected simulator.
+*Little Navmap* corrects missing or wrongly spelled country names based on a timezone database
+for all simulators when loading the scenery library database.
 
-X-Plane airports are community work and therefore administrative names have varying quality, if set at all. Country names are often used in several not official variants like ``USA``, ``U.S.A.``, ``United States`` and more.
+Note that the corrected country names are only available English. Quality and availability for
+administrative data besides countries on the selected simulator.
 
-.. note::
-  MSFS 2020 provides names in the local language as selected in the options dialog on page :ref:`user-interface`
-  but country names are not available.
-
-  MSFS 2024 does not provide administrative names except the airport name.
+MSFS 2020 provides names in the local language as selected in the options dialog on page :ref:`user-interface`.
 
 .. _airport-search-override:
 
@@ -241,11 +271,10 @@ Search Result Table View
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
 All selected elements in the table view will be highlighted on the map
-using a black/yellow circle. See
+using a colored circle. See
 :ref:`highlights-legend` in the map legend for more information.
 
-Use ``Shift+Click`` or ``Ctrl+Click`` to select two or more elements
-(multi-selection).
+Use ``Shift+Click`` or ``Ctrl+Click`` to select two or more elements (multi-selection).
 
 See :ref:`ui-tables` for more information how to rearrange columns in tables.
 
@@ -275,7 +304,7 @@ Mouse Clicks
 A double-click on an entry in the table view shows either an airport
 diagram or zooms to the navaid or other feature. Additionally, details
 are shown in the ``Information`` dock window. Single click selects an
-object and highlights it on the map using a black/yellow circle.
+object and highlights it on the map using a colored circle.
 
 Top Buttons
 ~~~~~~~~~~~
@@ -336,7 +365,7 @@ These are omitted here.
 Show either the airport diagram or zooms to the navaid, userpoint or
 other features on the map. The
 zoom distance can be changed in the dialog the options dialog on the page
-:ref:`options-map-navigation`.
+:ref:`options-page-mapnavigation`.
 
 .. _mark-airport-addon-search:
 
@@ -362,21 +391,6 @@ excludes the text of the field. This is only enabled for text columns.
 Clear search filters and revert to showing all entries in the search
 result table view.
 
-.. _show-all:
-
-|Show All| Show All
-^^^^^^^^^^^^^^^^^^^
-
-The table view does not show all entries initially for performance
-reasons. This menu item allows to load and show the whole search result.
-The view switches back to the limited number of entries after a search
-filter is modified or the sort order is changed. The number of all,
-visible and selected entries is shown at the bottom of the tab.
-
-Be aware that showing all navaids and airports can take some time
-especially if they are highlighted on the map when selecting all entries
-in the search result. The program does not crash but needs a few seconds
-to highlight all the objects on the map.
 
 .. _follow-selection:
 
@@ -386,18 +400,6 @@ Follow Selection
 The map view will be centered, but not zoomed in, on the selected feature
 if this function is enabled.
 
-.. _copy:
-
-|Copy| Copy
-^^^^^^^^^^^
-
-Copy the selected entries in CSV format to the clipboard. This will
-observe changes to the table view like column order and sort order. The
-CSV includes a header line. Columns which are hidden or shrunk to minimum width are excluded.
-
-Import the CSV-Text into spreadsheet programs using UTF-8 encoding and a semicolon as a separator.
-
-See :ref:`ui-tables` for more information how to rearrange or hide columns in tables.
 
 Select All
 ^^^^^^^^^^
@@ -413,13 +415,67 @@ Select all visible entries. To select all available entries the function
 Deselect all entries in the table and remove any highlight circles from
 the map.
 
+.. _search-more:
+
+More
+^^^^^^^^^^^^^^^^^^^^^^^
+
+.. _show-all:
+
+|Show All| Show All
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+The table view does not show all entries initially for performance
+reasons. This menu item allows to load and show the whole search result.
+The view switches back to the limited number of entries after a search
+filter is modified or the sort order is changed. The number of all,
+visible and selected entries is shown at the bottom of the tab.
+
+Be aware that showing all navaids and airports can take some time
+especially if they are highlighted on the map when selecting all entries
+in the search result. The program does not crash but needs a few seconds
+to highlight all the objects on the map.
+
 .. _reset-view:
 
 |Reset View| Reset View
-^^^^^^^^^^^^^^^^^^^^^^^
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 
 Reset sort order, column order and column widths to default.
 
+.. _copy:
+
+|Copy| Copy Selection as CSV
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+Copy the selected entries in CSV format to the clipboard. This will
+observe changes to the table view like column order and sort order. The
+CSV includes a header line. Columns which are hidden or shrunk to minimum width are excluded.
+
+Import the CSV-Text into spreadsheet programs using UTF-8 encoding and a semicolon as a separator.
+
+See :ref:`ui-tables` for more information how to rearrange or hide columns in tables.
+
+.. _search-copy-flightplan-csv:
+
+Export Flight Plan as CSV
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+Create or append the full contents of search table result to a CSV file. A dialog asks if
+only selected entries should be exported, if the entries should
+be appended to an already present file or if a header should be added.
+
+All columns are exported independent of visibility in the flight plan table
+using the default column order.
+
+You can open the exported file with `LibreOffice Calc <https://www.libreoffice.org>`__ or Microsoft Excel.
+
+.. _set-center-for-distance-search:
+
+|Set Center for Distance Search| Set Center for Distance Search
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+Same as :ref:`set-center-for-distance-search` in the map context menu.
 
 .. |Add Airport Traffic Pattern| image:: ../images/icon_trafficpattern.png
 .. |Add Holding| image:: ../images/icon_hold.png

@@ -1,11 +1,11 @@
 |Select a Start Position for Departure| Select Start Position
 ------------------------------------------------------------------
 
-A parking spot (gate, ramp, fuel box), airport center, runway or helipad can be
+A parking spot (gate, ramp, fuel box), airport center, runway end or helipad can be
 selected as a start position at the departure airport. A parking
 position can also be selected in the map context menu item :ref:`set-as-flight-plan-departure`
-when right-clicking on the center of a parking position. If no position is selected
-the airport center is automatically selected as start.
+when right-clicking on the center of a parking position. If no position is selected, the airport
+center will be selected as the starting point automatically.
 
 The start position is highlighted on the map and saved with flight plans. Note that only a
 few flight plan formats allow to load the position and place the aircraft at the ramp. For X-Plane

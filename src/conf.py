@@ -20,14 +20,14 @@
 # -- Project information -----------------------------------------------------
 
 project = u'Little Navmap'
-copyright = u'2019-2025, Alexander Barthel'
+copyright = u'2019-2026, Alexander Barthel'
 author = u'Alexander Barthel'
 
 # VERSION_NUMBER_TODO
 # The short X.Y version
-version = u'3.0'
+version = u'3.2'
 # The full version, including alpha/beta/rc tags
-release = u'3.0.18'
+release = u'3.2.5'
 
 html_last_updated_fmt = ''
 
@@ -99,7 +99,6 @@ html_theme = 'sphinx_rtd_theme'
 html_theme_options = {
 #    'canonical_url': '',
     'logo_only': False,
-    'display_version': True,
     'prev_next_buttons_location': 'bottom',
     'style_external_links': True,
 

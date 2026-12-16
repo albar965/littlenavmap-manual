@@ -1,6 +1,31 @@
 |Add Range Rings| Range Rings
 ---------------------------------------------
 
+*Little Navmap* can display a set of range rings attached to a navaid or at any place on
+the map.
+
+See :doc:`MAPMARKER` for general information about marker editing and :doc:`MAPFPEDIT` for
+information on the drag and drop edit mode you can use to move markers.
+
+Attaching range rings to a navaid will show its ident and, if available, its frequency
+in the range ring labels.
+
+Right-click in the map, flight plan table, airport, navaid or userpoint
+search result table and select :ref:`show-range-rings`.
+
+This will show a dialog where you can customize the range rings.
+
+Range rings can be removed by right click on the hotspot in the center on the map and selecting
+:ref:`delete-feature`.
+
+All range rings can be removed by selecting :ref:`remove-all-map-markers` or :ref:`remove-range-rings`
+in the menu ``Markers`` or or by using ``File`` -> :ref:`reset-for-new-flight`.
+
+See :ref:`user-features-legend` for details about the displayed numbers in the pattern.
+
+Create Range Rings
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 Opens a dialog which allows to set the parameters for one or more range rings.
 
 The dialog window contains the following input fields:
@@ -15,23 +40,14 @@ The dialog window contains the following input fields:
 - ``Line Color``: Color for range rings and labels.
 - ``Latitude and Longitude``: Prefilled with the coordinates at the click spot but can be changed freely.
   See :doc:`COORDINATES` for supported formats. The label below shows the translated coordinates as selected in the
-  options dialog on page :ref:`options-units` or an error message.
-- ``Do not show this dialog when using "Shift+Click" in the map and use range ring radii as above.``: Places a range ring with the given
-  parameters at the click position ``Shift+Click`` without showing this dialog when checked.
-  Use the map context menu item :ref:`show-range-rings` to force the dialog to show up.
+  options dialog on page :ref:`options-page-units` or an error message.
 - ``Help``: Shows this help page in the online user manual.
-- ``Reset``: Resets all options like numbers and color back to default.
-- ``Ok``: Closes dialog and adds one or more range rings. The dialog keeps all settings.
-- ``Close``: Closes the dialog without adding range rings but keeps all settings.
-
-*Little Navmap* shows a tooltip with information about the range ring when hovering the mouse above the hotspot (white filled circle)
-in the center.
-
-The width of all range ring lines can be changed in the dialog ``Options`` on page :ref:`options-map-user`.
-
-The display of range rings is automatically enabled in menu ``View`` -> ``User Features`` -> :ref:`user-range-rings` after using this function.
-
-Remove a ring by doing a second ``Shift+Click`` at the center or right click on the center and select :ref:`remove-user-map`.
+- ``Reset``: Resets all options like color back to default.
+- ``Ok``: Closes dialog and adds the marker. The dialog keeps all settings.
+- ``Cancel``: Closes the dialog without adding a marker and discards all settings.
+- ``Do not show this dialog when using "Shift+Click" in the map and use settings as above.``:
+  Select this checkbox to skip the dialog window in the future. This will use the set label, color and other parameters
+  for all range rings. You can disable this again when editing a range ring.
 
 .. figure:: ../images/range_rings.jpg
 

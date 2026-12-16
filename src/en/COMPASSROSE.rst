@@ -19,11 +19,11 @@ The size is adapted to the map view size but not larger than 500 NM and
 not smaller than 0.2 NM.
 
 Line thickness and other display options can be changed in the options dialog
-on pages :ref:`options-map-labels` and :ref:`options-map-user`.
+on pages :ref:`options-page-mapuser` and :ref:`options-page-mapoptions`.
 
 The colors for flight plan leg course and heading indicator depend on
 settings for active flight plan leg which can be changed in the options dialog
-on page :ref:`options-map-flight-plan`.
+on page :ref:`options-page-mapflightplan`.
 
 Indicators
 ~~~~~~~~~~

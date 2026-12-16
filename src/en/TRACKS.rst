@@ -3,25 +3,21 @@
 
 Tracks are a structured set of flight routes that stretch across the Atlantic, Pacific or Australia.
 
-*Little Navmap* can download, display and use the following tracks:
-
--  `NAT <https://en.wikipedia.org/wiki/North_Atlantic_Tracks>`__: North Atlantic Tracks
--  PACOTS: Removed as of 3.0.18 since the DINS Query page is no longer publicly available.
--  AUSOTS: Removed as of 3.0.18 since discontinued.
+*Little Navmap* can download, display and use North Atlantic Tracks (see `NAT <https://en.wikipedia.org/wiki/North_Atlantic_Tracks>`__).
 
 .. figure:: ../images/tracks.jpg
-    :scale: 50%
+  :scale: 50%
 
-    Image showing all track related functions in *Little Navmap*. *Click image to enlarge.*
+  Image showing all track related functions in *Little Navmap*. *Click image to enlarge.*
 
 .. important::
 
-    You need updated and complete navdata to read the tracks correctly.
+  You need updated and complete navdata to read the tracks correctly.
 
-    This is either the MSFS or the updated Navigraph or X-Plane scenery libraries.
+  This is either the MSFS or the updated Navigraph or X-Plane scenery libraries.
 
-    Install the latest Navigraph navdata update and use the options :ref:`navigraph-auto`, :ref:`navigraph-all` or
-    :ref:`navigraph-navaid-proc` in the menu ``Scenery Library`` -> ``Navigraph``.
+  Install the latest Navigraph navdata update and use the options :ref:`navigraph-auto`, :ref:`navigraph-all` or
+  :ref:`navigraph-navaid-proc` in the menu ``Scenery Library`` -> ``Navigraph``.
 
 Download
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -46,7 +42,7 @@ NAT tracks are shown in dark red color if eastbound and in dark blue color if we
 
 .. figure:: ../images/trackinfo2.jpg
 
-       NAT tracks ``A`` and ``Z``. Information for track ``A`` shows flight levels 350, 370 and 390.
+  NAT tracks ``A`` and ``Z``. Information for track ``A`` shows flight levels 350, 370 and 390.
 
 Flight Plan Calculation and Editing
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -62,8 +58,8 @@ switch to a track. Valid flight plans can only be ensured by using the flight pl
 
 .. note::
 
-    You have to use the correct cruise flight altitude in your flight plan.
-    This has to match the track levels shown in the information window. Otherwise, the track will not be used.
+  You have to use the correct cruise flight altitude in your flight plan.
+  This has to match the track levels shown in the information window. Otherwise, the track will not be used.
 
 Export
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

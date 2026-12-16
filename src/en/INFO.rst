@@ -20,17 +20,18 @@ is shown for airports, navaids and userpoints if connected to a
 simulator and if the distance is below 500 NM.
 
 The display of additional units for fuel and weight as well as true
-course can be enabled in the options dialog on page :ref:`options-units`.
+course can be enabled in the options dialog on page :ref:`options-page-units`.
 
 .. _info-reload:
 
 Reloading
 ~~~~~~~~~~~~~~~~~~~~
 
-All information in the information window is reloaded on startup if the setting ``Restore information window content``
-is enabled on the page :ref:`options-startup-and-updates` in options.
+All information in the information window is reloaded on startup if the setting
+``Restore information window content`` is enabled on the page :ref:`options-page-startupandupdates` in options.
 
-Airport, VOR, NDB, waypoint, userpoint and logbook information is kept if possible when switching between simulators in the :ref:`scenery-library-menu`. Other information is dropped.
+Airport, VOR, NDB, waypoint, userpoint and logbook information is kept if possible when switching
+between simulators in the :ref:`scenery-library-menu`. Other information is dropped.
 
 .. _windows-tabs:
 
@@ -42,7 +43,7 @@ selecting one of the ``Show Information for ...`` context menu items in
 the map, flight planning dock window or the search result table.
 
 All tabs are filled for airport, all navaids, all userpoints or all
-airspaces which are close to the cursor for a left click in the map.
+airspaces which are close to the cursor for a left-click in the map.
 
 *Little Navmap* shows tabs based on priorities and selected objects and
 tries to minimize tab changes.
@@ -61,16 +62,16 @@ Use the map context menu for an easier selection of map objects through the sub-
 Links
 ~~~~~
 
-A blue link ``Map`` in the information allows jumping to and/or
-highlighting the shown object on the map. A link
-``Remove Airway Highlights`` or ``Remove Airspace Highlights`` can be
-used to remove the corresponding highlights on the map.
+A blue underlined link ``Map`` in the information allows jumping to and/or highlighting the shown
+object on the map. A link ``Remove Airway Highlights`` or ``Remove Airspace Highlights`` can be used
+to remove the corresponding highlights on the map. Note that links can be grayed out if the function
+is not available.
 
-The links ``Procedures``, ``Departure Proc.`` or ``Arrival Proc.`` (text depends on airport position in flight plan)
-allow to jump directly to the :doc:`SEARCHPROCS` window.
+The links ``Procedures``, ``Departure Proc.`` or ``Arrival Proc.`` (text depends on airport position
+in flight plan) allow to jump directly to the :doc:`SEARCHPROCS` window.
 
 Other links open web pages with airport information in the web browser
-or a file manager like Windows Explorer with directories or files.
+or a file manager like Windows Explorer or Apple Finder with directories or files.
 
 .. _scenery:
 
@@ -91,8 +92,9 @@ several files from different add-on sceneries or navdata updates.
 
 .. note::
 
-  The links shown as plain text with an additional remark like ``File not found`` if the file or directory is missing.
-  This can happen if you copy databases between computers. This is only a remark has no further consequences.
+  The links shown as plain text with an additional remark like ``File not found`` if the file or
+  directory is missing. This can happen if you copy databases between computers. This is only a remark
+  has no further consequences.
 
 Tabs in Information Dock Window
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -145,8 +147,11 @@ This is indicated by the text ``(civil twilight, real date)`` or
 **Preferred runways** depending on wind are shown after the METAR. More
 details about preferred runways are on the tab :ref:`airport-weather`.
 
-**METAR reports**: This tab shows also undecoded station, nearest and/or interpolated METAR reports for the selected airport.
-See :doc:`WEATHER` for more information about weather reports.
+**METAR reports**: This tab shows also undecoded station, nearest and/or interpolated METAR reports
+for the selected airport. See :doc:`WEATHER` for more information about weather reports.
+
+**Map Weather Symbols**: The weather source for map symbols is indicated by a text like
+``Source for airport weather symbols on the map: NOAA``.
 
 .. _airport-links:
 
@@ -229,8 +234,8 @@ All COM frequencies from the airport.
 Procedures
 ''''''''''''''''''''''''''''''''''''
 
-A detailed list of all procedures. You can select and look at procedures by clicking on the link ``Procedures`` which
-will show the :doc:`SEARCHPROCS` tab.
+A detailed list of all procedures. You can select and look at procedures by clicking on the link
+``Procedures`` which will show the :doc:`SEARCHPROCS` tab.
 
 .. _airport-nearest-tab:
 
@@ -238,20 +243,29 @@ Nearest
 ''''''''''''''''''''''''''''''''''''
 
 This tab shows airports having approach procedures nearby as well as the closest navaids
-relative to the selected airport. Click on the blue links to jump to airports or navaids.
+relative to the selected airport. Click on the blue underlined links to jump to airports or navaids.
 
 .. _airport-weather-tab:
 
 Weather
 ''''''''''''''''''''''''''''''''''''
 
-The tab ``Weather`` shows decoded station, nearest and/or interpolated weather information for the selected
-airport. The flight rules icon (:ref:`airport-weather-legend`) has a suffix ``- Map`` if the
-shown weather source is the source for airport weather icons on the map.
-Detailed information for best runways for takeoff and
-landing based on wind conditions is shown as well.
+The tab ``Weather`` shows decoded station, nearest and/or interpolated weather information for the
+selected airport.
 
-This tab shows decoded METAR reports for the selected airport.
+Detailed information for best runways for takeoff and landing based on wind conditions is shown as
+well.
+
+The weather source for map symbols is indicated by a text like
+``Source for airport weather symbols on the map: NOAA``.
+
+Historical weather from X-Plane 12 is supported and
+will be loaded according to simulator time. Note that X-Plane 12 historical weather can be only
+detected once connected to the simulator.
+
+The ``Time Source`` on the tab ``Weather`` will show ``Real time`` or
+``Historical weather using simulator time.`` where the latter indicates historical weather.
+The same will be shown in the tab ``Airport``.
 
 .. role:: error-style
 .. role:: warning-style
@@ -266,11 +280,11 @@ See :doc:`WEATHER` for more information about weather reports.
 Tab Navaids
 ^^^^^^^^^^^
 
-More than one navaid or airway can loaded into this tab on left click.
+More than one navaid or airway can loaded into this tab on left-click.
 VOR, NDB, waypoint, airway and ILS information is shown in this tab.
 
-An airway or oceanic track is always shown with all its waypoints. Click any blue
-waypoint link to center the map around the waypoint.
+An airway or oceanic track is always shown with all its waypoints. Click one of the blue underlined
+waypoint links to center the map around the waypoint.
 
 Airways and tracks are highlighted and shown on the map when clicking the
 ``Map`` link in the information window.
@@ -349,7 +363,6 @@ fuel information.
   Aircraft information when connected to a flight
   simulator. Alternate units (liter and kg) are enabled. Screenshot based on *Little Navmap* 2.6. *Click image to enlarge.*
 
-
 .. _progress-info:
 
 Tab Progress
@@ -359,7 +372,8 @@ Shows information similar to a flight management computer about the user
 aircraft. This covers flight plan progress, altitude, speed, ambient and
 environment parameters.
 
-A button |Settings| in the top right corner opens the :ref:`progress-configuration` window which allows to configure the visible fields.
+A button |Progress Display Options| in the top right corner opens the :ref:`progress-configuration` window which
+allows to configure the visible fields.
 
 .. role:: error-style
 .. role:: warning-style
@@ -405,7 +419,6 @@ Some rows like ``Ice`` are hidden if the condition is not met.
   flight simulator and user aircraft airborne. Alternate weight and fuel
   units (kg and liter) are enabled as well as true course display. *Click image to enlarge.*
 
-
 .. _progress-configuration:
 
 |Settings| Aircraft Progress Display Options
@@ -430,7 +443,7 @@ online networks) or ship is displayed in this tab if a vehicle is
 clicked on the map.
 
 This also includes the aircraft's departure and destination airports
-that can be shown on the map by clicking on the blue links (only for FSX
+that can be shown on the map by clicking on the blue underlined links (only for FSX
 or P3D and if a flight plan is filed).
 
 Note that information on AI aircraft is limited on X-Plane.
@@ -444,4 +457,5 @@ Note that information on AI aircraft is limited on X-Plane.
 .. |Information| image:: ../images/icon_infodock.png
 .. |Tabs in Simulator Aircraft Dock Window| image:: ../images/icon_aircraftdock.png
 .. |Settings| image:: ../images/icon_settings.png
+.. |Progress Display Options| image:: ../images/icon_settingsroute.png
 

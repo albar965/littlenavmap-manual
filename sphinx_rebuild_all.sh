@@ -4,7 +4,7 @@
 # ePUB to PDF and MOBI. Takes a list of language codes as a parameter. The results are stored in the folder ``deploy``.
 # Needs Calibre command line tools.
 
-set -e
+set -euo pipefail
 
 BUILD=../build-littlenavmap-manual
 DEPLOY="../deploy/Little Navmap Manual"

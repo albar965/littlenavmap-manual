@@ -6,7 +6,7 @@ flight plan position dialogs and userpoint dialogs.
 
 The input field shows a message below which indicates if the coordinates
 were recognized and shows the translated coordinates in the preset
-format as selected in the options dialog on page :ref:`options-units`. A red message
+format as selected in the options dialog on page :ref:`options-page-units`. A red message
 is shown in case of error.
 
 Check the displayed translated coordinates to verify that your input was
@@ -32,7 +32,7 @@ General
 
 
 All dialogs show the read coordinates below the input field in the currently configured coordinate format.
-See options page :ref:`options-units` for more information.
+See options page :ref:`options-page-units` for more information.
 
 .. tip::
 
@@ -52,7 +52,8 @@ For the coordinate formats ``Latitude and Longitude with sign`` and
 Selecting these display formats will also enable input of signed decimal
 values.
 
-Comma separated values like ``50,07477,8,54053`` (comma as German decimal separator) or ``50.07477,8.54053`` are valid. Spaces before and after the comma are allowed.
+Comma separated values like ``50,07477,8,54053`` (comma as German decimal separator)
+or ``50.07477,8.54053`` are valid. Spaces before and after the comma are allowed.
 
 .. note::
 

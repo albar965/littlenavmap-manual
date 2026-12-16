@@ -9,8 +9,8 @@ values for all flight phases.
 Wind does not affect the calculation since all speeds are based on true
 airspeed and not ground speed.
 
-The collection begins automatically once *Little Navmap* is started and
-connected to a simulator. You can reset the collection manually to get a
+The collection begins automatically once *Little Navmap* is started,
+connected to a simulator and an aircraft takeoff is detected. You can reset the collection manually to get a
 clean base or use the function :ref:`reset-for-new-flight` in menu ``File``.
 
 A report of current average fuel and speed numbers is shown on the tab
@@ -34,8 +34,6 @@ profile. You have to estimate the needed top of descent yourself.
   The flight plan cruise altitude is used to detect the cruise phase of
   the aircraft. Set the cruise altitude in the flight plan tab at least to
   the intended cruise altitude if you do not plan use a flight plan.
-
-.. note::
 
   Note that the aircraft performance does not take aircraft load, cruise altitude and temperatures aloft into consideration.
   You can use the block fuel as a starting point for complex aircraft, enter this into the FMS or MCDU and refine it there.

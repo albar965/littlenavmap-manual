@@ -5,19 +5,26 @@ This dialog allows to edit a user defined flight plan position that was
 added with |Add Position to Flight Plan| :ref:`add-position-to-flight-plan` or |Append Position
 to Flight Plan| :ref:`append-position-to-flight-plan`.
 
-The information entered here is saved with the flight plan.
+The dialog window does not block the main application, saves and updates changes automatically.
 
-Note that all fields are saved without limitations only when using the *Little Navmap* LNMPLN format (:ref:`flight-plan-formats-lnmpln`).
-Other flight plan export formats will only save the ident truncated or a coordinate.
+Note that all fields are saved only without limitations when using the *Little Navmap* LNMPLN
+format (:ref:`flight-plan-formats-lnmpln`).
+Other flight plan export formats will only save the truncated ident or a coordinate.
 
-.. note::
+A flight plan position can be edited with :ref:`edit-feature` in the map context menu
+or in the flight plan table by pressing ``Ctrl+E`` after selecting the table cell. Double click on
+the remarks field to edit the content inline within the table.
+
+.. important::
 
   Keep in mind that all information entered here is lost if the flight plan position is removed or a
-  new flight plan is calculated (:doc:`ROUTECALC`).
+  new flight plan is calculated crossing the edited flight plan position (:doc:`ROUTECALC`).
+
+  Undo the change from the menu ``Flight Plan`` if you accidentally lost changes.
 
 .. note::
 
-  Waypoints using the default format ``WP`` plus number (e.g. ``WP1`` or ``WP99``) are automatically
+  Waypoints using the default format ``WP`` plus number (e.g. ``WP0`` or ``WP99``) are automatically
   renumbered by *Little Navmap* to reflect the flying order in the flight plan.
 
   Changing the name will disable the renumbering for a waypoint.
@@ -25,18 +32,19 @@ Other flight plan export formats will only save the ident truncated or a coordin
 Ident
 ~~~~~
 
-Ident which is shown on the map, in the flight plan table and in exported flight plan formats, if supported.
+The ident which is shown on the map, in the flight plan table and in exported flight plan formats,
+if supported.
 
-It is recommended to use a short identifier without special characters.
-Otherwise free text field.
+I recommend to use a short identifier consisting only of uppercase characters and no spaces or special characters.
+Otherwise this is a free text field.
 
 Region
 ~~~~~~~
 
-Recommended to use the two-letter code for ICAO region, like ``EN`` for Norway or ``LI`` for Italy, if known.
+I recommend to use the two-letter code for ICAO region, like ``EN`` for Norway or ``LI``
+for Italy. Leave this field empty if unknown.
 The region is shown in map tooltip and flight plan table tooltip.
-
-Otherwise free text field.
+Otherwise this is a free text field.
 
 Name
 ~~~~
@@ -56,12 +64,14 @@ Latitude and Longitude
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 You can also edit the coordinates directly in this dialog besides using
-the click-and-drag method :doc:`MAPFPEDIT`. This can
+the drag and drop method :doc:`MAPFPEDIT`. This can
 be useful if you'd like to add waypoints with well known coordinates
 like visual reporting points.
 
 The tooltip of the coordinate input field shows the available formats.
 Hover the mouse over the input field to see the tooltip.
+
+The country is shown to avoid mistakes like swapped latitude and longitude values.
 
 See :doc:`COORDINATES` for more information.
 

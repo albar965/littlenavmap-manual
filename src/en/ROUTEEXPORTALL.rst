@@ -23,8 +23,8 @@ The export function is disabled initially until at least one format is enabled f
 Export paths are prefilled where known. This is done when first opening the dialog
 and considers the current simulator selection (:ref:`scenery-library-menu`). A best guess is used if not applicable.
 
-Adapt the default paths if needed. You can edit a path by double clicking on it or using the
-button |Select Export Path| which will open a file dialog for selection.
+Adapt the default paths if needed. You can edit a path by double clicking on the respective table cell
+or use the button |Select Export Path| which will open a file dialog for selection.
 
 The footer line below the table shows error messages and an example export file name and path.
 
@@ -61,10 +61,12 @@ File Names
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Saving LNMPLN
-  The default file name used when saving LNMPLN files using the functions :ref:`save-flight-plan` or :ref:`save-flight-plan-as` can be set in the options dialog on page ``Flight Plan``. See :ref:`flight-plan-pattern`.
+  The default file name used when saving LNMPLN files using the functions :ref:`save-flight-plan` or
+  :ref:`save-flight-plan-as` can be set in the options dialog on page ``Flight Plan``. See :ref:`flight-plan-pattern`.
 
 Export other Formats
-  *Little Navmap* always uses file names based on the pattern set in the column ``File Name Pattern and Extension`` when running an multiexport or starting an export from the menu ``File``.
+  *Little Navmap* always uses file names based on the pattern set in the column ``File Name Pattern and Extension``
+  when running an multiexport or starting an export from the menu ``File``.
 
 
 .. _multiexport-export-lnmpln:
@@ -78,7 +80,7 @@ case compared to the other formats. Enabling this for export saves you a few ext
 The following happens if LNMPLN is saved with multiexport:
 
 - The file name is automatically assigned by using the selected pattern in the options
-  dialog on page :ref:`options-files` (:ref:`flight-plan-pattern`).
+  dialog on page :ref:`options-page-files` (:ref:`flight-plan-pattern`).
   If the file was already saved with another name when doing :ref:`save-flight-plan-as` or :ref:`save-flight-plan` then this name is used.
 - *Little Navmap* saves the file into the path set in the multiexport options dialog.
 - The current file is marked as clean. This means that the ``*`` is cleared from the window title
@@ -138,6 +140,8 @@ Columns can be moved and resized by clicking and dragging the table header.
 The table layout is saved and can be reset by choosing :ref:`multiexport-menu-reset-view` in
 the context menu of the table.
 
+Double click or press ``Ctrl+E`` to edit a selected cell inline.
+
 See :ref:`ui-tables` for general information on tables.
 
 
@@ -196,18 +200,19 @@ Filename Pattern and Extension
 The pattern is used to build filenames when exporting flight plans.
 The file suffix like ``.lnmpln``, ``.pln`` or ``.fgfp`` is a part of the pattern.
 
-The following keywords are recognized:
+The following variables are recognized:
 
--  ``PLANTYPE``: ``IFR`` or ``VFR``
--  ``DEPARTIDENT``: Departure airport ident.
--  ``DEPARTNAME``: Departure airport name.
--  ``DESTIDENT``: Destination airport ident.
--  ``DESTNAME``: Destination airport name.
--  ``CRUISEALT``: Cruise altitude.
+-  ``PLANTYPE``: Text ``IFR`` or ``VFR`` depending on :ref:`flight-plan-type`.
+-  ``DEPARTIDENT``: Departure airport ident
+-  ``DEPARTNAME``: Departure airport name
+-  ``DESTIDENT``: Destination airport ident
+-  ``DESTNAME``: Destination airport name
+-  ``AIRCRAFTTYPE``: ICAO aircraft designator like ``BE9L`` for a Beechcraft King Air C90.
+-  ``CRUISEALT``: Cruise altitude in selected unit (meter or feet).
 
-Keywords are case sensitive and have to be entered in upper case. All other characters are are used as entered.
+All variables have to be entered in upper case letters. Other characters are used as entered.
 
-Double click or press the key ``F2`` to edit the file pattern directly.
+Double click or select the cell and press ``Ctrl+E`` to edit the file pattern directly.
 
 An example filename and error messages are shown in the dialog footer below the table.
 
@@ -223,8 +228,9 @@ Export Path
 '''''''''''''''''''''''''''''''''''''''''''''
 
 Target directory for the exported files.
-Double click or press the key ``F3`` to edit the path directly.
 You can copy and paste paths from the Windows Explorer into this field, for example.
+
+Double click or select the cell and press ``Ctrl+E`` to edit the file pattern directly.
 
 An example and error messages are shown in the dialog footer below the table.
 
@@ -293,7 +299,7 @@ Discards all changes except table formatting and closes the dialog.
 Context Menu
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Right click into the flight plan format table to open the context menu.
+Right-click into the flight plan format table to open the context menu.
 
 Enable Export
 ^^^^^^^^^^^^^^^^^

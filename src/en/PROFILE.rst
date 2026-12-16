@@ -16,7 +16,7 @@ alternate airport if you wish to use the elevation profile.
   The elevation display covers only the flight plan and will not
   change the depiction if you get off the flight plan with your simulator
   aircraft. You need a valid flight plan (i.e. a departure and
-  destination airport) and a valid aircraft performance file
+  destination) and a valid aircraft performance file
   to see the elevation profile.
 
 .. _top-label:
@@ -43,7 +43,7 @@ Tooltip Label
 
 Additional information is shown in a tooltip label at the right or left side in the window if the
 mouse is hovered over the diagram. The corresponding position is
-highlighted on the map with a black/cyan circle. The label changes the side depending on mouse position.
+highlighted on the map with a colored circle. The label changes the side depending on mouse position.
 
 The label shows the following information for the mouse position:
 
@@ -53,6 +53,9 @@ The label shows the following information for the mouse position:
 - The ``Flight path angle`` is only shown in the descent phase and shows the vertical angle.
   The label changes to ``Required flight path angle`` if a descent path is required by a procedure.
 - ``Ground`` altitude and calculated altitude above ground.
+- ``Ground max in 5 NM radius`` maximum altitude in vicinity around the flight and calculated altitude above the maximum.
+  You can change the radius (here 5 NM) on the options page :ref:`options-page-elevationprofile`.
+  Note that this display is only available when using the :doc:`GLOBE`. This display can be disabled in :ref:`display-options-profile`.
 - ``Leg safe altitude`` of the flight plan leg at the cursor position (orange line).
 - ``Wind`` direction and speed as well as head- (``▼``) or tailwind (``▲``) component.
 
@@ -62,6 +65,11 @@ The label shows the following information for the mouse position:
   Indicating a headwind of 28 knots at this position.
   User aircraft still climbing.
   Note the image showing German number format with dot as thousands separator.
+
+.. figure:: ../images/profile_label2.jpg
+
+  Information for position between waypoints ``DIBAX`` and ``BORMI``. Note the light green maximum
+  altitude in the vicinity of 5 NM around the flight plan.
 
 .. _profile-options:
 
@@ -80,20 +88,20 @@ following controls are available:
   percent showing the whole flight plan.
 - |Settings| ``Display Options``: See :ref:`display-options-profile`.
 - |Help| ``Help``: Opens this online help page.
-- |Zoom Vertically| ``Zoom Vertically``: Move the slider up to zoom in
-  vertically. Maximum zoom results in 500 ft height for the whole
-  profile window.
 - |Zoom Horizontally| ``Zoom Horizontally``: Move the slider up to zoom
   in horizontally. Maximum zoom results in about 4 NM distance for the
   whole profile window.
+- |Zoom Vertically| ``Zoom Vertically``: Move the slider up to zoom in
+  vertically. Maximum zoom results in 500 ft height for the whole
+  profile window.
 
 .. _mouse:
 
-Mouse Movement
-~~~~~~~~~~~~~~
+Mouse Movement and Clicks
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Hover: The corresponding position within the flight plan is
-  highlighted on the map with a black/cyan circle.
+  highlighted on the map with a colored circle.
 - ``Wheel``: Zoom in and out horizontally.
 - ``Shift+Wheel``: Zoom in and out vertically.
 - ``Left Click and drag``: Move map up, down, left or right.
@@ -163,7 +171,7 @@ After a time without manual movements it will jump back to the aircraft.
 
 The vertical and horizontal zoom distances set by the user are not changed while *Little Navmap* keeps the aircraft visible.
 
-See also for more information on jump back in the options dialog on page :ref:`options-simulator-aircraft` which partially affects this function.
+See also for more information on jump back in the options dialog on page :ref:`options-page-simulatoraircraft` which partially affects this function.
 See the related tooltips for more information.
 
 This function is independent of the related :ref:`center-aircraft`.
@@ -209,6 +217,8 @@ VASI.
 The slope is drawn with the correct angle to be usable as an approach
 guide. The vertical opening angle is only meant for depiction and has no
 relation to the real VASI accuracy.
+
+Colors are shown for red/white as well as tricolor VASI systems.
 
 .. figure:: ../images/profile_vasi.jpg
 
@@ -311,7 +321,7 @@ passed flight plan legs are the same. The profile display also follows
 other map settings like visibility of flight plan line, aircraft and
 aircraft trail.
 
-Display options for the flight plan can be changed in options page :ref:`options-map-flight-plan`.
+Display options for the flight plan can be changed in options page :ref:`options-page-mapflightplan`.
 Not all of the flight plan options affect the elevation profile which is noted in the related tooltips.
 
 Aircraft heading will turn if a backward movement relative to the active
@@ -352,7 +362,8 @@ barometric pressure in the simulator altimeter.
 Aircraft Trail
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The trail is shown using the same settings as on the main map. You can change the display in options on page :ref:`options-map-aircraft-trail`.
+The trail is shown using the same settings as on the main map. You can change the display in
+options on page :ref:`options-page-mapaircrafttrail`.
 
 Note that the aircraft trail in the elevation profile is deleted on takeoff to avoid a cluttered profile display.
 This does not affect the trail on the map display which can be saved and loaded and is is independently stored.

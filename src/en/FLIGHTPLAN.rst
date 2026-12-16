@@ -9,13 +9,14 @@ See chapter :doc:`ROUTECALC` for more information about automatic calculation of
 Flight Plans
 ~~~~~~~~~~~~~~
 
-*Little Navmap* allows to build flight plans or flight plan snippets using arbitrary start positions by using
-:ref:`append-position-to-flight-plan` or :ref:`add-position-to-flight-plan` in the map and other context menus.
+*Little Navmap* allows to build flight plans or flight plan snippets using arbitrary start positions
+by using :ref:`append-position-to-flight-plan` or :ref:`add-position-to-flight-plan` in the map and
+other context menus.
 
 Note that not all simulators or add-ons support this kind of flight plans.
 
 You need to have the GLOBE elevation data installed to get the correct altitudes for arbitrary
-start or departure points. See :ref:`cache-elevation` for installation instructions.
+start or departure points. See :doc:`GLOBE` for installation instructions.
 
 .. _flight-plan-connect-add-to-plan:
 
@@ -29,7 +30,8 @@ a parking position or a runway close to your aircraft position.
 This is the same as selecting a departure airport and then using the function
 :ref:`select-a-start-position-for-departure` in menu ``Flight Plan``.
 
-This function can be disabled in options on page :ref:`options-files`.
+This function can be disabled in options on page :ref:`options-page-simulatoraircraft` in section
+``While flying - Flight Plan Table``.
 
 .. _flight-plan-header:
 
@@ -39,10 +41,15 @@ Header
 .. role:: error-style
 .. role:: warning-style
 
-The top shows a label that contains departure, departure position
-(parking, runway or helipad), destination, flight plan distance,
-traveling time, used procedures (SID, STAR, approach and transitions), flight plan type, wind
-on takeoff and landing and more.
+The top shows a label that contains departure, departure position (parking, runway or helipad),
+destination, flight plan distance, traveling time, used procedures (SID, STAR, approach and
+transitions), flight plan type, wind on takeoff and landing and more.
+
+You can hover the mouse above the blue links to see tooltips showing airport and parking information.
+
+.. figure:: ../images/flightplanheadertooltip.jpg
+
+  Flight plan header with tooltip of the departure airport.
 
 The wind indications for takeoff and landing runway (if selected in the flight plan) are taken
 from station or interpolated weather depending on availability.
@@ -55,17 +62,18 @@ STAR differs from the runway of the following approach procedure.
 Traveling time is only shown if a valid aircraft performance profile is
 loaded that has at least climb, cruise and descent speeds set.
 
-The ARINC name of the approach procedure which is needed by some FMCs is
+The ARINC name of the approach procedure which is needed by some flight management computers is
 shown in parentheses. See :ref:`procedure-tree-arinc` for details.
 
 Further error messages are shown in the :ref:`flight-plan-table-err-footer`.
 
-The header can be customized using :ref:`flight-plan-table-columns-select` and the font
-size can be adjusted in options on page :ref:`options-display-and-text`.
+The header can be customized using :ref:`flight-plan-table-columns-select` or the button
+|Flight Plan Table Display Options| above.
+The font size can be adjusted in options on page :ref:`options-page-displayandtext`.
 
 .. figure:: ../images/flightplanheader.jpg
 
-  Header of a flight plan with all labels except wind information enabled.
+  Header of a flight plan with all labels including wind information.
 
 .. _flight-plan-table:
 
@@ -76,7 +84,7 @@ The table view allows the same operations as the search table view
 except sorting. See :ref:`ui-tables` for more information.
 
 All selected elements in the flight plan table view will be highlighted
-on the map using a black/green circle. See
+on the map using a colored circle. See
 :ref:`highlights-legend` for more information. Use
 ``Shift+Click`` or ``Ctrl+Click`` to select two or more elements
 (multi-selection).
@@ -86,11 +94,14 @@ Navmap* is connected to a simulator, the user aircraft is airborne and
 user aircraft is closer than 40 NM to the flight plan.
 
 Procedure legs have dark blue color and legs of a missed approach have a
-dark red color.
+dark red color on the map. The map colors can be changed in options on page :ref:`options-page-mapflightplan`.
 
 Alternate airports are shown at the end of the list using gray text.
 Note that more than one alternate can be added to the flight plan. Legs
 to the alternate airports originate all from the destination.
+
+Style and colors of the map highlights can be changed in
+options on page :ref:`options-page-mapuser`.
 
 .. _flight-plan-table-columns-select:
 
@@ -98,13 +109,15 @@ to the alternate airports originate all from the destination.
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Choose ``Flight Plan Table Display Options`` from the flight plan table context
-menu to customize the table columns, header and footer line content.
+menu or press the button |Flight Plan Table Display Options| to customize the table columns, header
+and footer line content.
 
 The changes to the table can be undone by selecting :ref:`reset-view-0` in the context menu.
 
-The dialog uses a tree. See :ref:`ui-tree` for more information about this type of input element.
+The options dialog uses a tree element. See :ref:`ui-tree` for more information about this type of
+input element.
 
-Same as main menu ``Tools`` -> :ref:`flight-plan-table-display-options`.
+This is the same options as main menu ``Tools`` -> :ref:`flight-plan-table-display-options`.
 
 .. figure:: ../images/flightplan_columns.jpg
 
@@ -116,16 +129,17 @@ Table Columns
 ^^^^^^^^^^^^^
 
 Hovering the mouse over the table header shows more information about the columns in a tooltip.
-Note that the shown units will differ if changed in options on page :ref:`options-units`.
-You can show or hide the columns from main menu ``Tools`` -> :ref:`flight-plan-table-display-options`.
+Note that the shown units will differ if changed in options on page :ref:`options-page-units`.
+You can show or hide the columns from main menu ``Tools`` -> :ref:`flight-plan-table-display-options`
+or by pressing the button |Flight Plan Table Display Options|.
 
 - ``Ident``: ICAO ident of the navaid or airport. The ident can be suffixed as shown below:
 
   - ``+`` or ``-`` and a distance value: Shows fixes in procedures that are relative to a navaid
     or waypoint plus the distance in NM to the waypoint.
   - ``(IAF)``: Initial fix of a procedure or transition.
-  - ``(FAF)``: Final approach fix. Depending on procedure either the FAF or FACF are shown with a Maltese cross on the map and in the
-    elevation profile.
+  - ``(FAF)``: Final approach fix. Depending on procedure either the FAF or FACF are shown with a
+    Maltese cross on the map and in the elevation profile.
   - ``(FACF)``: Final approach course fix.
   - ``(MAP)``: Missed approach point.
 
@@ -139,8 +153,8 @@ You can show or hide the columns from main menu ``Tools`` -> :ref:`flight-plan-t
   or procedure instructions. This field also shows names if NAT tracks are used.
   Airways are suffixed with the airway type like ``N601 / L``:
 
-  - ``L`` Low altitude airway or Victor
-  - ``H`` High altitude airway or Jet
+  - ``L`` Low altitude airway
+  - ``H`` High altitude airway
   - ``B`` Both high and low
 
 - ``Restriction ft/kts/angle``:
@@ -166,8 +180,7 @@ You can show or hide the columns from main menu ``Tools`` -> :ref:`flight-plan-t
 - ``Type``: Type of a radio navaid. Shows ``ILS`` or ``LOC`` for ILS or
   localizer approaches on the last runway leg.
 - ``Freq. MHz/kHz/Cha.``: Frequency or channel of a radio navaid. Also shows ILS or
-  localizer frequency for corresponding approaches on the last runway
-  leg.
+  localizer frequency for corresponding approaches on the last runway leg.
 - ``Range NM``: Range of a radio navaid if available.
 - ``Course °M``: This is the start course of the great circle
   route connecting the two waypoints of the leg. Use this course at
@@ -191,15 +204,21 @@ You can show or hide the columns from main menu ``Tools`` -> :ref:`flight-plan-t
   Calculated based on the selected aircraft performance profile. Empty
   if aircraft performance profile has no fuel consumption numbers set.
 - ``Wind °M/kts``: Magnetic wind direction and speed at the waypoint.
-- ``Head- or Tailwind kts``: Wind at waypoint. Headwind is indicated by arrow down ``▼`` and tailwind by an up arrow ``▲``.
-- ``Altitude ft``: Calculated altitude at waypoint. Uses aircraft performance to determine altitude.
+- ``Head- or Tailwind kts``: Wind at waypoint. Headwind is indicated by arrow down ``▼`` and
+  tailwind by an up arrow ``▲``. - ``Altitude ft``: Calculated altitude at waypoint. Uses aircraft
+  performance to determine altitude.
 - ``Leg Safe Alt. ft``: Leg safe altitude. Same as in :doc:`PROFILE`.
-- ``Latitude`` and ``Longitude``: Coordinates in selected format from options on page :ref:`options-units`.
-- ``Mag. Decl.°``: Calibrated magnetic declination at a VOR or real magnetic declination at a waypoint. See :doc:`MAGVAR` for more information.
-- ``Related Ident/Freq./Dist./Bearing``: Related navaid needed for procedures. Shows ident, frequency, distance and bearing as radial.
-- ``Remarks``: Turn instructions, flyover or related navaid for procedure legs.
-  Also shows user remarks that can be edited with :ref:`edit-name-of-user-waypoint`.
-  See :doc:`MAPFPEDIT` for more information.
+- ``Latitude`` and ``Longitude``: Coordinates in selected format from options on page :ref:`options-page-units`.
+- ``Mag. Decl.°``: Calibrated magnetic declination at a VOR or real magnetic declination at a
+  waypoint. See :doc:`MAGVAR` for more information.
+- ``Related Ident/Freq./Dist./Bearing``: Related navaid needed for procedures. Shows ident,
+  frequency, distance and bearing as radial.
+- ``Remarks``: Shows turn instructions, flyover or related navaid for procedure legs.
+  This field allows to enter a free text remark for en-route or normal flight plan legs.
+  User remarks that can be edited with :ref:`edit-feature` in the map context menu when clicking on a waypoint
+  or in the flight plan table by pressing ``Ctrl+E`` after selecting the table cell. Double click on the remarks field
+  to edit the content inline within the table. See :doc:`EDITFPPOSITION` and :doc:`EDITFPREMARKS`
+  for more information.
 
 .. figure:: ../images/flightplan.jpg
   :scale: 50%
@@ -207,11 +226,14 @@ You can show or hide the columns from main menu ``Tools`` -> :ref:`flight-plan-t
   The ``Flight Planning`` dock window. The flight
   plan uses a SID for departure and a STAR, a transition and an approach for arrival. *Click image to enlarge.*
 
+.. figure:: ../images/inlineedit.jpg
+
+  Changing a flight plan waypoint remark using inline editing after double clicking the remarks cell.
+
 .. note::
 
   The flight plan table is static and does not update except when changing wind or aircraft performance.
   Look at the tab :ref:`progress-info` to see current information.
-
 
 .. _flight-plan-table-sel-footer:
 
@@ -267,10 +289,10 @@ See also :ref:`ui-messages`.
 Mouse Clicks
 ~~~~~~~~~~~~
 
-A double-click on an entry in the table view shows either the airport
-diagram or zooms to the navaid. Additionally, details are shown in the
-``Information`` dock window as well. A single click selects an object and
-highlights it on the map using a black/green circle.
+A double-click on an entry in the table view shows the airport diagram, zooms to the navaid or
+starts inline editing of the remarks field. Additionally, details are shown in the ``Information``
+dock window as well. A single click selects an object and highlights it on the map using a
+black/green circle.
 
 Top Buttons and Input Fields
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -305,7 +327,8 @@ This is saved with the flight plan and is only relevant for FSX, Prepar3D, MSFS 
 
 .. note::
 
-  Note that the VFR/IFR selection affects flight plan loading in MSFS simulators. You cannot load a VFR flight plan in MSFS which uses procedures, for example.
+  Note that the VFR/IFR selection affects flight plan loading in MSFS simulators.
+  You cannot load a VFR flight plan in MSFS which uses procedures, for example.
 
 .. _clear-selection-button-flightplan:
 
@@ -339,21 +362,21 @@ Same as :ref:`show-information-map` in the map context menu.
 
 Show either the airport diagram or zooms to the navaid on the map. The
 zoom distance can be changed in the options dialog on the page
-:ref:`options-map-navigation`.
+:ref:`options-page-mapnavigation`.
 
 .. _set-departure-runway-flightplan:
 
 |Departure Runway| Set Departure Runway
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Same as :ref:`set-departure-runway-map` in the map context menu.
+Same as :ref:`set-as-flight-plan-destination` in the map context menu.
 
 .. _set-destination-runway-flightplan:
 
 |Destination Runway| Set Destination Runway
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Same as :ref:`set-destination-runway-map` in the map context menu.
+Same as :ref:`set-as-flight-plan-departure` in the map context menu.
 
 .. _show-procedures-flightplan:
 
@@ -378,7 +401,7 @@ Legs of a missed approach procedure are activated automatically if the procedure
 
 
 |Undo| |Redo| Undo and Redo Flight Plan
-''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Allows undo and redo of all flight plan changes. The last action is shown in the menu item like ``Add Waypoint``, for example.
 Also in main menu ``Flight Plan`` -> :ref:`undo-redo`.
@@ -420,10 +443,13 @@ the flight plan. See :doc:`EDITFPPOSITION`.
 Also allows to add a remark to any flight plan waypoint which is not an alternate and not a part of
 a procedure. See :doc:`EDITFPREMARKS`.
 
+Files
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
 .. _insert-flight-plan:
 
 |Insert Flight Plan before| Insert Flight Plan before
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 
 Inserts a flight plan before the selected leg into the current plan.
 
@@ -445,7 +471,7 @@ The inserted legs are selected after loading the flight plan.
 .. _append-plan-flightplan:
 
 |Append Flight Plan| Append Flight Plan
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 
 Adds departure, destination and all waypoints of another flight plan to
 the end of the current plan.
@@ -457,7 +483,7 @@ plan are added to the current one, if any.
 The appended legs are selected after loading the flight plan.
 
 |Save selected range as Flight Plan| Save selected range as Flight Plan
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 
 Extracts a part of the current flight plan and saves a new flight plan file
 which contains all legs between the first and last selected including.
@@ -495,7 +521,7 @@ Otherwise, the same as :ref:`map-context-menu`.
 
 .. _show-traffic-pattern-flightplan:
 
-|Add Airport Traffic Pattern| Add Airport Traffic Pattern
+|Add Airport Traffic Pattern| Add Traffic Pattern
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Same as :ref:`show-traffic-pattern-map`.
@@ -533,17 +559,6 @@ Follow Selection
 The map view will be centered - not zoomed in - on the selected airport
 or navaid when this function is enabled.
 
-.. _copy-0:
-
-|Copy| Copy
-^^^^^^^^^^^
-
-Copy the selected entries in CSV format to the clipboard. The CSV will
-include a header. This will reflect changes of the table view like
-column order. Columns which are hidden or shrunk to minimum width are excluded.
-
-Import the CSV text into spreadsheet programs using UTF-8 encoding and a semicolon as a separator.
-
 .. _select-all-0:
 
 Select All
@@ -559,36 +574,73 @@ Select all flight plan legs.
 Deselect all currently selected flight plan legs and remove any
 highlight circles from the map.
 
-.. _reset-view-0:
-
-|Reset View| Reset View
-^^^^^^^^^^^^^^^^^^^^^^^
-
-Reset the column order, visibility and widths if the table back to default.
-
-.. _set-center-for-distance-search-1:
-
-|Set Center for Distance Search| Set Center for Distance Search
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Same as :ref:`map-context-menu`.
 
 |Flight Plan Table Display Options| Flight Plan Table Display Options
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 See chapter :ref:`flight-plan-table-columns-select` above.
 
+More
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. _flight-plan-convert-to-waypoints:
+
+|Convert Procedure to Waypoints| Convert Procedure to Waypoints
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+Same as map context menu ``More`` -> :ref:`convert-to-waypoints`
+
+.. _reset-view-0:
+
+|Reset View| Reset View
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+Reset the column order, visibility and widths if the table back to default.
+
+.. _copy-0:
+
+|Copy| Copy Selection as CSV
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+Copy the selected entries in CSV format to the clipboard. The CSV will
+include a header. This will reflect changes of the table view like
+column order or collapsed columns. Columns which are hidden or shrunk to minimum width are excluded.
+
+Import the CSV text into spreadsheet programs using UTF-8 encoding and a semicolon as a separator.
+
+.. _copy-flightplan-csv:
+
+Export Flight Plan as CSV
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+Saves the whole flight plan table into a CSV file. The CSV will
+include a header. All columns are exported independent of visibility in the flight plan table
+using the default column order.
+
+Import the CSV text into spreadsheet programs using UTF-8 encoding and a semicolon as a separator.
+
+This is the same function as ``File`` -> ``Export Flight Plan to Other Formats`` -> :ref:`export-flight-plan-as-csv`.
+
+.. _set-center-for-distance-search-1:
+
+|Set Center for Distance Search| Set Center for Distance Search
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+Set the center point for the distance search function.
+
+See :ref:`set-center-for-distance-search`.
+
 
 Flight Plan Remarks
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-Adds a free text remarks field for the flight plan.
+This tab allows to add free text remarks to the flight plan.
 
 Shows the loaded performance file and selected scenery data that was used when saving the flight plan file.
 
 Note that this field saved is saved only when using the *Little Navmap* LNMPLN format (:ref:`flight-plan-formats-lnmpln`).
 
-The text size can be changed in options on page :ref:`options-display-and-text`.
+The text size can be changed in options on page :ref:`options-page-displayandtext`.
 
 See also chapter :doc:`REMARKS` for more information.
 
@@ -622,3 +674,4 @@ See also chapter :doc:`REMARKS` for more information.
 .. |Show Procedures| image:: ../images/icon_approach.png
 .. |Show on Map| image:: ../images/icon_showonmap.png
 .. |Undo| image:: ../images/icon_undo.png
+.. |Convert Procedure to Waypoints| image:: ../images/icon_approachconvert.png

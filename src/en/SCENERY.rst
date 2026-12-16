@@ -15,15 +15,12 @@ and continue to plan a flight while loading.
 From this dialog window you can select all detected  Flight Simulators and load their scenery
 libraries into the database of *Little Navmap*.
 
-An ``Empty Database`` indication is shown in the statusbar and a ``(empty)`` suffix is added in the related menu item if you skip this step and *Little Navmap* automatically selects :ref:`navigraph-all` in the scenery library menu.
+An ``Empty Database`` indication is shown in the statusbar and a ``(empty)`` suffix is added in the
+related menu item if you skip this step and *Little Navmap* automatically selects
+:ref:`navigraph-all` in the scenery library menu.
 
 One database is kept for each simulator and can be changed on the fly in :ref:`scenery-library-menu`.
 One disabled menu item is kept as an indicator in the ``Scenery Library`` menu if only one simulator is available.
-
-Scenery library databases may need to be updated when you
-install a new version of *Little Navmap*. A question dialog will pop up
-prompting you to erase the now incompatible database. You can reload the
-scenery in :doc:`SCENERY` after erasing the databases.
 
 *Little Navmap* uses two database sources and data is merged if needed. See :doc:`NAVDATA` for more information.
 
@@ -31,12 +28,9 @@ See :doc:`AIRSPACELOAD` for information about loading airspaces into the *Little
 
 .. important::
 
-  Selecting the right scenery library for the simulator while flying is crucial since the selection
+  Selecting the right scenery library for the simulator while flying is important since the selection
   also affects other functions of *Little Navmap*. The selected scenery library
-  defines which weather files are read, for example.
-
-  Some functions like access to weather source files depend on the selected scenery library database.
-  X-Plane 11 weather files are read if the X-Plane 11 scenery library is selected, for example.
+  defines which weather files are read from X-Plane, for example.
 
 See :ref:`scenery-library-menu` for information on the scenery library menu and the following chapters for more details.
 
@@ -50,16 +44,10 @@ See :ref:`scenery-library-menu` for information on the scenery library menu and 
 .. note::
 
   *Little Navmap* does not keep you from using a X-Plane scenery
-  database while being connected to FSX, Prepar3D, MSFS or vice versa, for example. You will
-  get unwanted effects like wrong weather information if using such a setup.
+  database while being connected to MSFS or vice versa, for example. You will
+  get unwanted effects like wrong weather information or wrong airport layouts if using such a setup.
 
   An orange warning message is shown in the connect dialog (:doc:`CONNECT`) if a mismatch is detected.
-
-.. note::
-
-  Parking positions in flight plans might change when switching between scenery library databases.
-  This can happen if airports have parking positions with different names or missing parking positions.
-
 
 .. _load-scenery-library-when:
 
@@ -99,27 +87,22 @@ See the chapter :doc:`NAVDATA` for more information.
 FSX, Prepar3D, Microsoft Flight Simulator 2020 and Microsoft Flight Simulator 2024
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-*Little Navmap* is compatible with navdata updates from
-the `FSX/P3D Navaids
-update <http://www.aero.sors.fr/navaids3.html>`__ and
-the Navigraph update for Microsoft Flight Simulator 2020 and 2024.
+*Little Navmap* is compatible with navdata updates from Navigraph update for Microsoft Flight Simulator 2020 and 2024.
 
-See :ref:`load-scenery-library-dialog-msfs-apt-navdata` for more information on MSFS and navdata
-updates.
+See :ref:`load-scenery-library-dialog-msfs-apt-navdata` for more information on MSFS and navdata updates.
 
 See also :ref:`files-databases-scenery-library-msfs24` if you're missing navaids from add-ons in the *Little Navmap* scenery library.
 
 X-Plane
 ^^^^^^^^^^^^^^^^
 
-*Little Navmap* will use navdata updates that are installed in the
-directory ``Custom Data``.
+*Little Navmap* will use navdata updates that are installed in the directory ``Custom Data``.
 
 User defined data from the files ``user_fix.dat`` and ``user_nav.dat``
-is read and merged into the simulator database if found. Note that you have to disable the Navigraph database to see the user navaids from the X-Plane files.
+is read and merged into the simulator database if found. Note that you have to disable the Navigraph
+database to see the user navaids from the X-Plane files.
 
-Note that neither ARINC nor the FAACIFP files are supported.
-Updates installed in the GPS directories are not used.
+Note that neither ARINC nor the FAACIFP files are supported. Updates installed in the GPS directories are not used.
 
 .. _load-scenery-library:
 
@@ -135,6 +118,7 @@ The dialog window ``Load Scenery Library`` has the following controls:
   base directory of the selected flight simulator. This usually the
   directory containing the ``FSX.exe``, ``Prepar3D.exe`` or ``x-plane.exe``. For MSFS this is the
   directory ``Packages`` containing ``Community``.
+  You can change this path to switch between different X-Plane installations.
 - ``Scenery Configuration File`` and ``Select ...`` (only FSX and P3D):
   The file ``scenery.cfg`` of the simulator. You can also create copies
   of the original file, modify them by removing or adding sceneries and
@@ -153,7 +137,8 @@ The dialog window ``Load Scenery Library`` has the following controls:
 - ``Close``: Keep all settings and changes in the dialog and close it
   without loading anything.
 
-This dialog will also show a hint if directories are excluded or included in loading.
+This dialog will also show a hint if directories are excluded or included in loading or if
+a Navigraph update was detected in MSFS.
 This helps to avoid issues by unintended directory exclusions.
 
 **FSX and Prepar3D:** The base path and the ``scenery.cfg`` path will be
@@ -166,8 +151,7 @@ directories ``Community`` and ``Official``
 is detected automatically. You can change the path manually if needed.
 
 **Microsoft Flight Simulator 2024:** The installation path of MSFS 2024 is detected automatically to recognize the simulator.
-The path cannot be changed and is not required since airports and navaids are loaded using the SimConnect
-interface while the simulator is running. You have to start the simulator before loading the scenery library.
+The path is not used for loading and shown empty and disabled. Note that you have to start the simulator before loading the scenery library.
 
 **X-Plane:** The base path of the first X-Plane installation is
 added. Select the base path manually if you like to read the scenery
@@ -180,17 +164,12 @@ library of another X-Plane installation.
 Loading a scenery library can take from 2 to 10 minutes depending on
 your setup and amount of scenery add-ons. You can speed this up by
 excluding directories containing neither airport nor navigation data in
-the options dialog on the page :ref:`options-scenery-library-database`.
+the options dialog on the page :ref:`options-page-scenerylibrarydatabase`.
 
 You can put the progress dialog window into the background and continue flight planning while loading.
 
 If you cancel the loading process or if the loading process fails, the
 previous scenery library database is restored immediately.
-
-The menu ``Scenery Library`` -> :ref:`flight-simulators-menu` is synchronized
-with the simulator selection in the dialog. Once a database is
-successfully loaded, the display, flight plan and search switch
-instantaneously to the newly loaded simulator data.
 
 .. note::
 
@@ -199,12 +178,6 @@ instantaneously to the newly loaded simulator data.
   in the progress dialog. After the data has been loaded, a
   separate process removes duplicates and deletes stock airports that were
   replaced by add-ons.
-
-An error dialog is shown after loading, if any files could not be read or
-directories were not found. In this case you should check if the
-airports of the affected sceneries display correctly and show the
-correct information. The error dialog allows copy and paste of formatted
-text which is useful for error reporting.
 
 The ``Load Scenery Library`` dialog shows the last time of loading
 (``Last Update:``), the program and the database version. Major database
@@ -227,6 +200,20 @@ compatible changes where a reload is recommended but not required.
 
   Progress dialog shown while loading the scenery library into *Little Navmap*'s internal database.
 
+.. _scenery-errors:
+
+Scenery Loading Errors
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+An error dialog might be shown after loading, if any files could not be read or
+directories were not found. In this case you should check if the
+airports of the affected sceneries display correctly and show the
+correct information. The error dialog allows copy and paste of formatted
+text which is useful for error reporting.
+
+This dialog window also shows hints about encrypted airports which cannot be shown correctly. You
+can still use these airports for flight planning but the airport layout (runways, taxiways, parking
+and more) can differ.
 
 .. _load-scenery-library-links:
 
@@ -243,7 +230,7 @@ Linking Scenery
 Note that this functionality is limited to
 the MSFS 2020 ``Community`` and X-Plane ``Custom Scenery`` directories.
 
-Any directories added in the options dialog on the page :ref:`options-scenery-library-database` also support linking
+Any directories added in the options dialog on the page :ref:`options-page-scenerylibrarydatabase` also support linking
 
 .. _load-scenery-library-addons:
 
@@ -261,7 +248,7 @@ directory and the ``Official\OneStore`` or ``Official\Steam`` are considered to 
 Exceptions are ``fs-base``, ``fs-base-genericairports`` and ``fs-base-nav``.
 
 Add-on airports are highlighted on the map with a yellow ring which can be disabled
-in the options dialog on page :ref:`options-map-display`.
+in the options dialog on page :ref:`options-page-mapdisplayairports`.
 
 Using emphasized (bold and underlined) text highlights add-on airports in the search result table,
 flight plan table, information windows and map tooltips.
@@ -270,7 +257,7 @@ If an add-on only corrects airport elevations or navigation data, it
 might be undesirable to display the updated airports as add-on airports
 on the map. You can exclude directories populated by this add-on from
 the add-on recognition in the options dialog on the
-page :ref:`options-scenery-library-database`.
+page :ref:`options-page-scenerylibrarydatabase`.
 
 **Microsoft Flight Simulator 2024**: Add-on airports cannot be detected.
 
@@ -287,17 +274,11 @@ The mode ``Select automatically`` follows the recommendations below:
 - **If you use the Navigraph update for MSFS:** Update the *Little Navmap* database with the FMS
   Data Manager as well to keep the program in sync with the MSFS scenery library.
 
-  The scenery mode :ref:`navdata-navigraph-navaid-proc` in the menu ``Scenery Library`` -> ``Navigraph``
-  is enabled to get access to all procedures in *Little Navmap*.
-
-  Also check the selection in menu ``Scenery Library`` -> ``Airspace Libraries``. Select
+  Check the selection in menu ``Scenery Library`` -> ``Airspace Libraries``. Select
   ``Navigraph`` and deselect ``Simulator`` there.
 
 - **If you do not use the Navigraph update for MSFS:** The scenery mode :ref:`navdata-navigraph-none`
   is enabled to keep the navigation database in sync and to avoid issues with missing or changed navaids.
-
-  The selection in menu ``Scenery Library`` -> ``Airspace Libraries`` should have ``Simulator``
-  checked. Deselect ``Navigraph`` there.
 
 See :doc:`NAVDATA` and :ref:`load-scenery-library-p3d-fsx-airspaces` for more background
 information on these settings.
@@ -336,6 +317,16 @@ will look like:
 Additionally the files ``user_fix.dat`` and ``user_nav.dat`` in the
 X-Plane directory ``Custom Data`` are read.
 
+.. _scenery-countries:
+
+Countries
+~~~~~~~~~~~~~~~~~~~~
+
+*Little Navmap* corrects missing or wrongly spelled country names based on a timezone database
+for all simulators when loading the scenery library database.
+
+Note that the corrected country names are only available English.
+
 .. _magnetic-declination:
 
 Magnetic Declination
@@ -358,12 +349,6 @@ FSX, Prepar3D and Microsoft Flight Simulator 2020
 The magnetic declination used to calculate the magnetic
 course is taken from the ``magdec.bgl`` file in the scenery database of
 FSX, Prepar3D or MSFS.
-
-*Little Navmap* falls back to the world magnetic model if the file
-``magdec.bgl`` is not available for some reason.
-
-Updates for this file in FSX and P3D are available here: `FSX/P3D Navaids
-update <http://www.aero.sors.fr/navaids3.html>`__.
 
 X-Plane and Flight Simulator 2024
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

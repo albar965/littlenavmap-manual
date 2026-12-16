@@ -3,106 +3,16 @@ Map Legend
 
 By default, all speeds are given in knots (kts), distances in nautical miles (NM),
 altitudes and elevations in feet (ft). The units can be set to imperial or
-metric in the options dialog on page :ref:`options-units`.
+metric in the options dialog on page :ref:`options-page-units`.
 
 Colors, size and text labels of map elements can be changed in the options
-dialog on pages :ref:`options-map-display`, :ref:`options-map-flight-plan`, :ref:`options-map-user` and :ref:`options-map-labels`.
-This legend shows the default values.
+dialog on pages :ref:`options-page-mapdisplayairports`,
+:ref:`options-page-mapflightplan`, :ref:`options-page-mapaircrafttrail`, :ref:`options-page-mapuser`,
+:ref:`options-page-mapdisplayfeatures` and :ref:`options-page-mapoptions`. This legend shows the default values.
 
 Heading and course are suffixed with ``°T`` for true course or ``°M`` for magnetic course. ``°T/M`` is shown if both courses are equal.
 
-See also :doc:`MAPDISPLAY`.
-
-
-.. _mouse-clicks-legend:
-
-Mouse Clicks
-~~~~~~~~~~~~
-
-The display of a map feature class will be enabled if you use on of
-these mouse clicks. A ``Shift+Click`` will enable display of range
-rings after adding one, for example. A second ``Shift+Click`` into the center (active point)
-will remove the range rings.
-
-You can enable or disable visibility in menu
-``View`` -> :ref:`user-features` or the toolbar.
-
-A click in the map on the active spot (:ref:`mouse-click-hotspots`) of a feature like a range ring
-removes it. The cursor changes to a hand symbol to indicate an active
-spot which allows to remove a feature by click or remove/edit it in the
-context menu.
-
-+----------------------+------------------------------------------------+
-| Mouse                | Description                                    |
-+======================+================================================+
-| ``Single Click``     | Show information about all                     |
-|                      | features near the cursor                       |
-|                      | position.                                      |
-+----------------------+------------------------------------------------+
-| ``Double Click``     | Zooms to the clicked feature and               |
-|                      | shows information.                             |
-+----------------------+------------------------------------------------+
-| ``Shift+Click``      | Add or remove range rings or                   |
-|                      | navaid range rings.                            |
-+----------------------+------------------------------------------------+
-| ``Ctrl+Click``       | Start great circle line                        |
-|                      | measurement or delete measurement              |
-|                      | line.                                          |
-+----------------------+------------------------------------------------+
-| ``Ctrl+Shift+Click`` | Add or edit a userpoint.                       |
-+----------------------+------------------------------------------------+
-| ``Ctrl+Alt+Click``   | Insert airport, navaid, userpoint              |
-|                      | or position into the nearest                   |
-|                      | flight plan leg.                               |
-+----------------------+------------------------------------------------+
-| ``Shift+Alt+Click``  | Append airport, navaid, userpoint              |
-|                      | or position to flight plan.                    |
-+----------------------+------------------------------------------------+
-| ``Wheel``            | Zoom in or out.                                |
-+----------------------+------------------------------------------------+
-| ``Shift+Wheel``      | Zoom in or out in small steps.                 |
-+----------------------+------------------------------------------------+
-| ``Ctrl+Wheel``       | Increase or decrease map details.              |
-|                      | See :ref:`map-details` in menu ``Map``.        |
-+----------------------+------------------------------------------------+
-| ``Ctrl+Shift+Wheel`` | Increase or decrease label density.            |
-|                      | See :ref:`map-label-details` in menu ``Map``.  |
-+----------------------+------------------------------------------------+
-
-.. _key-commands-legend:
-
-Key Commands
-~~~~~~~~~~~~
-
-You have to activate the map window (i.e. click into it or press the key ``F2``) before you can use the keyboard shortcuts.
-
-See :doc:`SHORTCUTS` for a complete list of shortcuts.
-
-+-------------------------------+----------------------------------+
-| Key                           | Description                      |
-+===============================+==================================+
-| Cursor keys                   | Scroll the map.                  |
-+-------------------------------+----------------------------------+
-| ``+`` and ``-``               | Zoom in and out.                 |
-+-------------------------------+----------------------------------+
-| ``*`` and ``/``               | Zoom in and out in small steps.  |
-+-------------------------------+----------------------------------+
-| ``Alt+Left`` and ``Alt+Right``| Go forward or backward in the map|
-|                               | position history.                |
-+-------------------------------+----------------------------------+
-| ``Ctrl++`` and ``Ctrl+-``     | Increase or decrease map details.|
-+-------------------------------+----------------------------------+
-| ``Ctrl+Home``                 | Go to home position.             |
-+-------------------------------+----------------------------------+
-| ``Ctrl+End``                  | Go to center for distance search.|
-+-------------------------------+----------------------------------+
-| ``Ctrl+PgUp``                 | Jump to user aircraft.           |
-+-------------------------------+----------------------------------+
-| ``Ctrl+PgDown``               | Center flight plan.              |
-+-------------------------------+----------------------------------+
-| ``Ctrl+Shift+Home``           | Jump to coordinates.             |
-+-------------------------------+----------------------------------+
-
+See also :doc:`MAPDISPLAY`, :ref:`mouse-clicks-legend` and :ref:`key-commands-legend`.
 
 .. _highlights-legend:
 
@@ -112,8 +22,8 @@ Highlights
 Selecting a row in the flight plan table or a search result table causes the related feature to be highlighted on the map.
 Hovering the mouse over the elevation profile will highlight the related flight plan position on the map.
 
-Highlights can be customized in the options dialog on page :ref:`options-map-user`.
-See also :ref:`highlights-map`.
+Note that the table below shows a default configuration. Highlights can be customized in the options dialog on page
+:ref:`options-page-mapuser`. See also :ref:`highlights-map`.
 
 +---------------------------------+-----------------------------------------------------------------------------------+
 | Symbol                          | Description                                                                       |
@@ -122,13 +32,14 @@ See also :ref:`highlights-map`.
 |                                 | The position can be set in context menu -> ``More`` -> :ref:`set-home`            |
 +---------------------------------+-----------------------------------------------------------------------------------+
 | |Mark|                          | Center point that will be used for distance searches.                             |
-|                                 | Can be set in context menu -> ``More`` -> :ref:`set-center-for-distance-search`.  |
+|                                 | Can be set in context                                                             |
+|                                 | menu -> ``More`` -> :ref:`map-set-center-for-distance-search`.                    |
 +---------------------------------+-----------------------------------------------------------------------------------+
 | |Center|                        | Shows map center. Useful for                                                      |
 |                                 | ``Click and Center`` navigation                                                   |
 |                                 | mode. Also shows map navigation                                                   |
 |                                 | click/touch areas if enabled.                                                     |
-|                                 | Can be enabled in the options dialog on page :ref:`options-map-labels`.           |
+|                                 | Can be enabled in the options dialog on page :ref:`options-page-mapoptions`.      |
 +---------------------------------+-----------------------------------------------------------------------------------+
 | |Search Highlight|              | A highlighted airport or navaid                                                   |
 |                                 | selected in the search result                                                     |
@@ -190,15 +101,15 @@ See also :doc:`LOGBOOK`.
 
 .. _user-features-legend:
 
-User Features
+Map Markers
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-User features are all objects which can be added to the map by the user. This includes
+Map markers are all objects which can be added to the map by the user. This includes
 :ref:`holding-legend`, :ref:`pattern-legend` and more.
 
-User features can be customized in the options dialog on page :ref:`options-map-user`.
+Map markers can be customized in the options dialog on page :ref:`options-page-mapuser`.
 
-Display of user features can be enabled or disabled in menu ``View`` -> :ref:`user-features`.
+Display of map markers can be toggled in menu ``View`` -> :ref:`user-features`.
 
 +---------------------------------+---------------------------------------------------------------+
 | |Range|                         | Range rings labeled with                                      |
@@ -224,7 +135,7 @@ Display of user features can be enabled or disabled in menu ``View`` -> :ref:`us
 |                                 | The width of distance measurement                             |
 |                                 | lines can be changed in the                                   |
 |                                 | options dialog on page                                        |
-|                                 | :ref:`options-map-labels`.                                    |
+|                                 | :ref:`options-page-mapuser`.                                  |
 |                                 | The labels                                                    |
 |                                 | can be changed in the tree view                               |
 |                                 | on the right side of the                                      |
@@ -241,7 +152,7 @@ Display of user features can be enabled or disabled in menu ``View`` -> :ref:`us
 |                                 | This feature can be added from the map context menu           |
 |                                 | using :ref:`measure-gc-distance-from-here`.                   |
 +---------------------------------+---------------------------------------------------------------+
-| |MSA Diagram|                   | MSA diagram to scale. Right click on a MSA                    |
+| |MSA Diagram|                   | MSA diagram to scale. Right-click on a MSA                    |
 |                                 | symbol and select :ref:`add-msa-map` to show this.            |
 |                                 | See :doc:`MSA` for more information.                          |
 +---------------------------------+---------------------------------------------------------------+
@@ -252,11 +163,11 @@ Compass Rose
 ~~~~~~~~~~~~
 
 Line thickness can be changed in options dialog on the pages
-:ref:`options-map-user` and :ref:`options-map-labels`.
+:ref:`options-page-mapuser` and :ref:`options-page-mapoptions`.
 
 The colors for flight plan leg course and heading indicator depend on
 settings for active flight plan leg which can be changed in the options dialog
-on pages :ref:`options-map-flight-plan`.
+on pages :ref:`options-page-mapflightplan`.
 
 +-----------------------------------+-------------------------------------+
 | Symbol                            | Description                         |
@@ -292,12 +203,12 @@ on pages :ref:`options-map-flight-plan`.
 Aircraft and Ships
 ~~~~~~~~~~~~~~~~~~
 
-Labels for the user and AI aircraft can be configured in options on the page :ref:`options-map-labels`.
+Labels for the user and AI aircraft can be configured in options on the page :ref:`options-page-mapoptions`.
 
 Note that AI/multiplayer aircraft labels have a ``…`` appended if label texts are suppressed due to higher
 zoom distances or lower detail levels.
 
-Display of traffic can be enabled or disabled in menu :ref:`view-menu`.
+Display of traffic can be toggled in menu :ref:`view-menu`.
 
 +------------------------------------------+------------------------------------------------------------------------------------------+
 | Symbol                                   | Description                                                                              |
@@ -317,7 +228,8 @@ Display of traffic can be enabled or disabled in menu :ref:`view-menu`.
 +------------------------------------------+------------------------------------------------------------------------------------------+
 | |Aircraft Track Needle|                  | Needle showing the current ground                                                        |
 |                                          | track of the aircraft. Aircraft                                                          |
-|                                          | nose shows heading. Can be disabled in the options on page :ref:`options-map-labels`.    |
+|                                          | nose shows heading. Can be disabled in the options on page                               |
+|                                          | :ref:`options-page-mapoptions`.                                                          |
 +------------------------------------------+------------------------------------------------------------------------------------------+
 | |Aircraft Altitude|                      | Selected altitude range arc.                                                             |
 |                                          | Position where the selected autopilot altitude will be reached.                          |
@@ -350,7 +262,7 @@ Display of traffic can be enabled or disabled in menu :ref:`view-menu`.
 | |Small GA| |Jet| |Helicopter|            | AI or multiplayer aircraft.                                                              |
 | |Small GA Ground| |Jet Ground|           | Labels vary and can be customized                                                        |
 | |Helicopter Ground| |Ship|               | in the options dialog on the page                                                        |
-|                                          | :ref:`options-map-display`. The symbol                                                   |
+|                                          | :ref:`options-page-mapoptions`. The symbol                                               |
 |                                          | depends on aircraft type (jet,                                                           |
 |                                          | piston/turboprop, helicopter or                                                          |
 |                                          | ship).                                                                                   |
@@ -375,73 +287,73 @@ The symbol is shown smaller if an airport has no runways. This is the
 case for some add-on airports that use another techniques like photo
 scenery to display runways.
 
-Labels and diagram elements for airports can be configured in options on the page :ref:`options-map-labels`.
+Labels and diagram elements for airports can be configured in options on the page :ref:`options-page-mapdisplayairports`.
 
-Display of airports can be enabled or disabled in menu ``View`` -> :ref:`airports-menu`.
+Display of airports can be toggled in menu ``View`` -> :ref:`airports-menu`.
 
-+-----------------------------------+--------------------------------------+
-| Symbol                            | Description                          |
-+===================================+======================================+
-| |Large Airport Tower|             | Airports with hard surface           |
-| |Large Airport|                   | runways longer than 8,000 ft or      |
-|                                   | 2,400 m. All runways longer          |
-|                                   | than 4,000 ft or about 1,200         |
-|                                   | m                                    |
-|                                   | are shown. Only for lower zoom       |
-|                                   | distances.                           |
-+-----------------------------------+--------------------------------------+
-| |Airport with Tower| |Airport|    | Airports with hard surface           |
-|                                   | runways. White line shows heading    |
-|                                   | of longest runway.                   |
-+-----------------------------------+--------------------------------------+
-| |Airport with soft runways and    | Airports with soft surface           |
-| Tower| |Airport with soft         | runways.                             |
-| Runways|                          |                                      |
-+-----------------------------------+--------------------------------------+
-| |Airport Empty| |Airport Empty    | Empty airports shown in gray. No     |
-| Soft|                             | taxiways, no parking spots and no    |
-|                                   | aprons.                              |
-+-----------------------------------+--------------------------------------+
-| |Seaplane Base with Tower|        | Seaplane base having only water      |
-| |Seaplane Base|                   | runways.                             |
-+-----------------------------------+--------------------------------------+
-| |Military Airport with Tower|     | Military airport.                    |
-| |Military Airport|                |                                      |
-+-----------------------------------+--------------------------------------+
-| |Heliport|                        | Heliport having only helipads and    |
-|                                   | no runways.                          |
-+-----------------------------------+--------------------------------------+
-| |Closed Airport with Tower|       | Abandoned airport. All runways       |
-| |Closed Airport|                  | are closed.                          |
-+-----------------------------------+--------------------------------------+
-| |Airport with Fuel| |Airport with | Airports that have fuel              |
-| soft Runways and Fuel|            | available.                           |
-+-----------------------------------+--------------------------------------+
-| |Add-on Airport|                  | Add-on airports are always           |
-|                                   | highlighted.                         |
-|                                   | You can disable this in              |
-|                                   | the options dialog on page           |
-|                                   | :ref:`options-map-display` by        |
-|                                   | deselecting                          |
-|                                   | ``Highlight add-on airports``.       |
-+-----------------------------------+--------------------------------------+
-| |Airport Weather|                 | Weather at airport. See chapter      |
-|                                   | :ref:`airport-weather-legend`        |
-|                                   | below.                               |
-+-----------------------------------+--------------------------------------+
-| |Airport Text|                    | Airport label showing name,          |
-|                                   | ident, ATIS frequency, elevation,    |
-|                                   | lighted runways (``L``) and          |
-|                                   | length of longest runway. The        |
-|                                   | text labels for airports can be      |
-|                                   | changed in the options dialog        |
-|                                   | on the page                          |
-|                                   | :ref:`options-map-labels`.           |
-+-----------------------------------+--------------------------------------+
-| |Airport Overview|                | Airport runway overview shown        |
-|                                   | before the full airport diagram      |
-|                                   | when zooming in.                     |
-+-----------------------------------+--------------------------------------+
++-----------------------------------+----------------------------------------+
+| Symbol                            | Description                            |
++===================================+========================================+
+| |Large Airport Tower|             | Airports with hard surface             |
+| |Large Airport|                   | runways longer than 8,000 ft or        |
+|                                   | 2,400 m. All runways longer            |
+|                                   | than 4,000 ft or about 1,200           |
+|                                   | m                                      |
+|                                   | are shown. Only for lower zoom         |
+|                                   | distances.                             |
++-----------------------------------+----------------------------------------+
+| |Airport with Tower| |Airport|    | Airports with hard surface             |
+|                                   | runways. White line shows heading      |
+|                                   | of longest runway.                     |
++-----------------------------------+----------------------------------------+
+| |Airport with soft runways and    | Airports with soft surface             |
+| Tower| |Airport with soft         | runways.                               |
+| Runways|                          |                                        |
++-----------------------------------+----------------------------------------+
+| |Airport Empty| |Airport Empty    | Empty airports shown in gray. No       |
+| Soft|                             | taxiways, no parking spots and no      |
+|                                   | aprons.                                |
++-----------------------------------+----------------------------------------+
+| |Seaplane Base with Tower|        | Seaplane base having only water        |
+| |Seaplane Base|                   | runways.                               |
++-----------------------------------+----------------------------------------+
+| |Military Airport with Tower|     | Military airport.                      |
+| |Military Airport|                |                                        |
++-----------------------------------+----------------------------------------+
+| |Heliport|                        | Heliport having only helipads and      |
+|                                   | no runways.                            |
++-----------------------------------+----------------------------------------+
+| |Closed Airport with Tower|       | Abandoned airport. All runways         |
+| |Closed Airport|                  | are closed.                            |
++-----------------------------------+----------------------------------------+
+| |Airport with Fuel| |Airport with | Airports that have fuel                |
+| soft Runways and Fuel|            | available.                             |
++-----------------------------------+----------------------------------------+
+| |Add-on Airport|                  | Add-on airports are always             |
+|                                   | highlighted.                           |
+|                                   | You can disable this in                |
+|                                   | the options dialog on page             |
+|                                   | :ref:`options-page-mapdisplayairports` |
+|                                   | by deselecting                         |
+|                                   | ``Highlight add-on airports``.         |
++-----------------------------------+----------------------------------------+
+| |Airport Weather|                 | Weather at airport. See chapter        |
+|                                   | :ref:`airport-weather-legend`          |
+|                                   | below.                                 |
++-----------------------------------+----------------------------------------+
+| |Airport Text|                    | Airport label showing name,            |
+|                                   | ident, ATIS frequency, elevation,      |
+|                                   | lighted runways (``L``) and            |
+|                                   | length of longest runway. The          |
+|                                   | text labels for airports can be        |
+|                                   | changed in the options dialog          |
+|                                   | on the page                            |
+|                                   | :ref:`options-page-mapdisplayairports`.|
++-----------------------------------+----------------------------------------+
+| |Airport Overview|                | Airport runway overview shown          |
+|                                   | before the full airport diagram        |
+|                                   | when zooming in.                       |
++-----------------------------------+----------------------------------------+
 
 .. _airport-diagram-legend:
 
@@ -452,7 +364,7 @@ Runway, taxiway, helipad and apron colors indicate surface type. White
 is used for an unknown or invalid surface type given by an add-on
 developer.
 
-Diagram elements for can be enabled or disabled in the options dialog on the page :ref:`options-map-labels`.
+Diagram elements for can be enabled or disabled in the options dialog on the page :ref:`options-page-mapdisplayairports`.
 
 +-----------------------------------------------+---------------------------------------------------+
 | Symbol                                        | Description                                       |
@@ -582,7 +494,7 @@ Display of navaids can be enabled or disabled in menu ``View`` -> :ref:`navaids-
 | |Marker Outer| |Marker Middle|    | Marker with type and heading                                  |
 | |Marker Inner|                    | indicated by lens shape.                                      |
 +-----------------------------------+---------------------------------------------------------------+
-| |Jet Airway|                      | High airway (also Jet) with label showing                     |
+| |Jet Airway|                      | High altitude airway with label showing                       |
 |                                   | name, type (``H`` for high or ``B`` for both high and low),   |
 |                                   | minimum and maximum altitude. Text                            |
 |                                   | depends on zoom distance. A                                   |
@@ -590,7 +502,7 @@ Display of navaids can be enabled or disabled in menu ``View`` -> :ref:`navaids-
 |                                   | allowed direction if the airway                               |
 |                                   | is one-way.                                                   |
 +-----------------------------------+---------------------------------------------------------------+
-| |Victor Airway|                   | Low airway (also Victor) with label showing                   |
+| |Victor Airway|                   | Low altitude airway with label showing                        |
 |                                   | name, type (``L`` for low or ``B`` for both high and low),    |
 |                                   | minimum and maximum altitude.                                 |
 |                                   | Text depends on zoom distance. A                              |
@@ -616,7 +528,7 @@ Display of navaids can be enabled or disabled in menu ``View`` -> :ref:`navaids-
 +-----------------------------------+---------------------------------------------------------------+
 | |MSA|                             | MSA symbol (minimum sector altitude). Can be attached to an   |
 |                                   | airport, a runway or other navaids.                           |
-|                                   | Right click on this symbol to add a diagram which is to scale.|
+|                                   | Right-click on this symbol to add a diagram which is to scale.|
 |                                   | Labels shows ``MSA``, navaid ident and radius in NM.          |
 |                                   | Sector bearings shown in degree magnetic                      |
 |                                   | and sector safe altitudes in feet.                            |
@@ -635,7 +547,7 @@ Flight Plan
 ~~~~~~~~~~~~~
 
 Flight plan display labels can be changed in the options dialog on
-page :ref:`options-map-labels`. Look can be changed on page :ref:`options-map-flight-plan`.
+page :ref:`options-page-mapoptions`. The Look can be changed on page :ref:`options-page-mapflightplan`.
 
 Note that labels of procedure waypoints have a ``…`` appended if additional labels texts like restrictions
 are suppressed due to higher zoom distances or lower detail levels.
@@ -776,7 +688,7 @@ Elevation Profile
 ~~~~~~~~~~~~~~~~~
 
 The colors and symbols of the elevation profile follow the style of the
-main map as set in the options dialog on page :ref:`options-map-flight-plan`. Colors,
+main map as set in the options dialog on page :ref:`options-page-mapflightplan`. Colors,
 patterns and symbols for airports, navaids, procedures, active and
 passed flight plan legs are the same. The profile display also follows
 other map settings like visibility of flight plan line, aircraft and
@@ -821,7 +733,7 @@ See :doc:`PROFILE` for more information.
 |                                   | ft. The 1,000 ft buffer can be      |
 |                                   | changed in the options dialog       |
 |                                   | on the page                         |
-|                                   | :ref:`options-flight-plan`.         |
+|                                   | :ref:`options-page-flightplan`.     |
 +-----------------------------------+-------------------------------------+
 | |Profile Segment Safe Alt|        | Minimum safe altitude for a         |
 |                                   | flight plan segment. The same       |
@@ -864,6 +776,8 @@ See :doc:`PROFILE` for more information.
 |                                   | VASI. Opening angle has no          |
 |                                   | relation to actual slope            |
 |                                   | precision.                          |
+|                                   | Shows red/white VASI and            |
+|                                   | amber/green/red TRICOLOR VASI.      |
 +-----------------------------------+-------------------------------------+
 | |Vertical Path Angle|             | Calculated vertical descent         |
 |                                   | path angle during the descent phase.|
@@ -875,7 +789,7 @@ See :doc:`PROFILE` for more information.
 
 .. _pattern-legend:
 
-Airport Traffic Pattern
+Traffic Pattern
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 Color and indicators depend on user choice in :doc:`TRAFFICPATTERN` dialog.
@@ -1039,11 +953,11 @@ See also :ref:`wind`.
 +-----------------------------------+---------------------------------------------------------------+
 | |50 Knots Wind|                   | 50 knots wind.                                                |
 +-----------------------------------+---------------------------------------------------------------+
-| |25 Knots Wind|                   | Example: 25 knots.                                            |
+| |25 Knots Wind|                   | 25 knots wind.                                                |
 +-----------------------------------+---------------------------------------------------------------+
-| |65 Knots Wind|                   | Example: 65 knots.                                            |
+| |65 Knots Wind|                   | 65 knots wind.                                                |
 +-----------------------------------+---------------------------------------------------------------+
-| |15 Knots steady Wind gusting to  | Example: 15 knots steady wind                                 |
+| |15 Knots steady Wind gusting to  | 15 knots steady wind                                          |
 | 30 Knots|                         | (black) gusting to 30 knots                                   |
 |                                   | (red).                                                        |
 +-----------------------------------+---------------------------------------------------------------+

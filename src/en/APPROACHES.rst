@@ -38,19 +38,24 @@ transition only together with the respective procedure (although the SID
 may be empty and consist only of a transition). If you delete a
 procedure from the flight plan, its transition will be deleted too.
 
-Procedure information is saved together with a flight plan as an
-annotation in a LNMPLN file and will be restored by *Little Navmap* when
-loading the flight plan. Note that some export flight plan formats do not support saving of procedures.
+Procedure information is saved together with a flight plan in a LNMPLN file and will be restored by *Little Navmap* when
+loading the flight plan.
+Note that some export flight plan formats do not support saving of procedures.
 
 Procedure waypoints are excluded from all flight plan formats by
 default. You have to use the GPS or FMS in the simulator to select
 procedures.
 
-Some flight plan formats like X-Plane FMS allow saving and loading of procedures. See :ref:`flight-plan-formats-fms11`. for more information.
+Some flight plan formats like X-Plane FMS allow saving and loading of procedures.
+See :ref:`flight-plan-formats-fms11`. for more information.
 
 You can enable saving of waypoints by checking :ref:`export-flight-plan-approach-waypoints` and/or
 :ref:`export-flight-plan-sid-star-waypoints`. Procedure information will be omitted if this is enabled.
 **Note that these functions are normally not needed and can have side effects.**
+
+You can also convert a procedure inline to a list of waypoints from the map context menu
+``More`` -> :ref:`convert-to-waypoints` when right-clicking on a procedure fix or from the
+flight plan table context menu ``More`` -> :ref:`flight-plan-convert-to-waypoints`
 
 .. note::
 
@@ -60,8 +65,7 @@ You can enable saving of waypoints by checking :ref:`export-flight-plan-approach
 
 .. note::
 
-  FSX and Prepar3D stock
-  data provides only approaches and transitions. SIDs and STARs are not
+  FSX and Prepar3D stock data provides only approaches and transitions. SIDs and STARs are not
   available. These can be added by navdata updates.
 
 .. _procedures-departure-runway:
@@ -74,7 +78,7 @@ A departure and destination runway can be selected instead of an procedure.
 Selecting a destination runway adds a final approach leg (runway center line extension) which can be
 customized by changing altitude, length and offset angle. This allows *Little
 Navmap* to give vertical guidance and to show ILS and/or VASI slopes at
-the destination.
+the destination for VFR flights.
 
 Selecting a departure runway adds a departure flight plan leg depicting the extended runway center line.
 
@@ -86,19 +90,18 @@ Inserting a Procedure into a Flight Plan
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Right-click on an airport in the map, the airport search table, or the
-flight plan table, and select ``Show Procedures`` (or
-``Show Departure Procedures`` or ``Show Arrival Procedures`` depending on airport) from the
+flight plan table, and select ``Show Procedures``,
+``Show Departure Procedures`` or ``Show Arrival Procedures`` depending on airport from the
 respective context menu. This will show the tab :doc:`SEARCHPROCS` in the dock window
 ``Search``.
 
-Insert a procedure into the flight plan using the context menu in the
-procedure tree view.
-Right click on a procedure, a procedure leg or a transition and select
+Insert a procedure into the flight plan using the context menu in the procedure tree view.
+Right-click on a procedure, a procedure leg or a transition and select
 ``Use airport and procedure as Departure``, ``Use airport and procedure as Destination`` or
 ``Insert Procedure into Flight Plan`` (substitute ``procedure`` and ``airport`` with the actual names).
 
 You can also add a procedure from the map if using :ref:`procedures-highlights` or :ref:`button-preview-all-procs`.
-Right click on any waypoint of a procedure (not the leg line) and select ``Use airport and procedure as Departure``,
+Right-click on any waypoint/fix of a procedure (not the leg line) and select ``Use airport and procedure as Departure``,
 ``Use airport and procedure as Destination`` or ``Insert Procedure into Flight Plan``.
 
 .. important::

@@ -18,13 +18,12 @@ How to export a flight plan:
 
 Alternatively you can click ``Copy web address to clipboard`` and open this later in a web browser.
 
-The information dialog will be skipped if you click ``Do not show this dialog again and open address in the browser instead``.
-You can reset this using :ref:`reset-messages` in menu ``Tools``.
+Additionally you can enter the aircraft type, airline code and the flight number to be sent to SimBrief.
 
 .. figure:: ../images/simbrief_export.jpg
 
   SimBrief export dialog.
 
-.. note::
+.. important::
 
-  You have to use the same or at least a close AIRAC cycle in SimBrief and *Little Navmap* to avoid issues when exchanging flight plans.
+  To avoid issues when exchanging flight plans, you have to use the same AIRAC cycle, or at least one close to it, in Little Navmap as in SimBrief.

@@ -53,7 +53,13 @@ Fuel flow data has to be entered in the performance profile to get a valid fuel 
 
 .. tip::
 
-  Lookup numbers at the `Aircraft Performance Database <https://contentzone.eurocontrol.int/aircraftperformance/default.aspx?>`__ or download a community made performance file from `Little Navmap Downloads - Aircraft Performance <https://www.littlenavmap.org/downloads/Aircraft%20Performance/>`__ which can be used as a starting point.
+  Lookup numbers at the `Aircraft Performance Database <https://contentzone.eurocontrol.int/aircraftperformance/default.aspx?>`__
+  or download a community made performance file from
+  `Little Navmap Downloads - Aircraft Performance <https://www.littlenavmap.org/downloads/Aircraft%20Performance/>`__ which can be used as a starting point.
+
+  You may also ask an AI like `ChatGPT <https://chatgpt.com>`__, `Claude <https://claude.ai>`__,
+  `DeepSeek <https://chat.deepseek.com>`__, `Duck.ai <https://duck.ai>`__ to create an initial profile.
+
 
 Start and load a flight with aircraft engines running or not. Connect
 *Little Navmap* to the simulator.

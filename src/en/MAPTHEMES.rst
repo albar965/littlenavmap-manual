@@ -6,8 +6,8 @@ Map Themes
 Installing Map Themes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Additional map themes can be installed in the directory set in options on page :ref:`options-cache-and-files`,
-section :ref:`options-mapthemes`. You have to enter a valid path there before using map themes.
+Additional map themes can be installed in the directory set in options on page :ref:`options-page-mapthemes`.
+You have to enter a valid path there before using map themes.
 
 New maps come as downloads with different directory structures. Some contain the base directory ``data\maps\earth``
 in the downloaded archive and some do not.
@@ -17,17 +17,16 @@ The name of the map directory and the ``.dgml`` file have to match. For example 
 Note that you have to restart *Little Navmap* to see the new map themes.
 
 The menu ``View`` -> :ref:`theme-menu` in the main menu and the toolbar drop
-down box will receive an entry for each additional map theme.
+down buttons |Map Themes| will receive an entry for each additional map theme.
 
 The option :ref:`show-country-and-city-names` is
 enabled for all additional map themes but might not work depending on
-properties defined in the map's DGML file.
+properties defined in the DGML file of the map.
 
 .. note::
 
   Some map themes require a user account and an API key or token to use them.
-  See options page :ref:`options-map-keys` for more information.
-
+  See options page :ref:`options-page-mapkeys` for more information.
 
 .. figure:: ../images/map_theme_options.jpg
   :scale: 70%
@@ -68,7 +67,7 @@ Creating Map Themes
 .. VERSION_NUMBER_TODO update branch in link
 
 See the comments in the included file ``...\Little Navmap\data\maps\earth\example\example.dgml``
-or here online `example.dgml <https://raw.githubusercontent.com/albar965/littlenavmap/release/3.0/marble/data/maps/earth/example/example.dgml>`__
+or here online `example.dgml <https://raw.githubusercontent.com/albar965/littlenavmap/release/3.2/marble/data/maps/earth/example/example.dgml>`__
 for more information.
 
 More maps and information about map configuration and DGML files can be
@@ -83,3 +82,4 @@ found here on the Marble and KDE pages:
   `How to create map themes based on OSM slippy maps <https://techbase.kde.org/Marble/OSMSlippyMaps>`__
 - How to create a historical map for Marble: `Historical Maps for Marble <https://techbase.kde.org/Marble/HistoricalMaps>`__
 
+.. |Map Themes| image:: ../images/icon_map.png

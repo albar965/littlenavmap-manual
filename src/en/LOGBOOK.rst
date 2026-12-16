@@ -2,30 +2,31 @@ Logbook
 -------
 
 *Little Navmap* creates logbook entries for each flight automatically
-when detecting a takeoff or landing. A logbook entry containing only
-departure is created on takeoff and finalized with destination and more
+when detecting a takeoff or a landing. A logbook entry containing only
+departure is created on takeoff and finalized with destination and en-route
 information on landing.
 
 :ref:`logbook-create-entries` has to be checked to enable this functionality.
 
-Note that fuel consumption and other values are measured between takeoff and landing, as it is not possible to reliably determine the beginning and end of a flight.
+Note that fuel consumption and other values are measured between takeoff and landing, as it is not
+possible to reliably determine the beginning and end of a flight.
 
 You can speed up the flight or to warp to another position without breaking the logbook record.
 
 *Little Navmap* remembers a takeoff across restarts and completes the logbook entry accordingly
-when landing.
+when landing. An incomplete takeoff only entry with the same aircraft is required for this to work.
 
-An incomplete takeoff only entry with the same aircraft is required for this to work.
-
-A coordinate in degrees/minutes format like ``N44124W122451`` is used if the flight is recorded by an off-airport takeoff or landing .
+A coordinate in degrees/minutes format like ``N44124W122451`` is used if the flight is recorded by
+an off-airport takeoff or landing .
 
 Use ``File`` -> :ref:`reset-for-new-flight` to be sure that the logbook flight detection is set up for a new flight.
 
-Editing functionality in the logbook is similar to the userpoints editing (:ref:`userpoints`).
+Editing functionality in the logbook is similar to the userpoints editing (:doc:`USERPOINT`).
 
 .. tip::
 
-  See :ref:`files-backup-important` for more information about backing up the logbook and other information of *Little Navmap*.
+  See :ref:`files-backup-important` for more information about backing up the logbook and other
+  information of *Little Navmap*.
 
 .. _logbook-create:
 
@@ -36,12 +37,12 @@ Create Logbook Entries
 this menu item :ref:`logbook-create-entries` is checked. A logbook entry containing only departure is
 created on takeoff and finalized with destination, track and more information on landing.
 
-The content of the field ``Simulator`` in the logbook entries is determined by the
+Note that the content of the field ``Simulator`` in the logbook entries is determined by the
 selected scenery library and not by the connected simulator.
 
 .. note::
 
-  Always use ``File`` -> :ref:`reset-for-new-flight` before doing a flight.
+  Using ``File`` -> :ref:`reset-for-new-flight` before doing a flight is strongly recommended.
 
 .. _logbook-files:
 
@@ -49,14 +50,17 @@ Logbook Files
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Each logbook entry has a reference using the full path to the used flight plan and aircraft
-performance files. Keep in mind that these references break if the files are moved or renamed. Update them manually if needed.
+performance files. Keep in mind that these references break if the files are moved or renamed.
+Update them manually if needed.
 
 Additionally, the flight plan file, the aircraft performance file and the flown track are directly inserted into
-logbook entry. These attachments can be saved as LNMPLN, LNMPERF or GPX files.
+a logbook entry. These attachments can be saved as LNMPLN flight plans, LNMPERF aircraft performance
+files or GPX files for the aircraft trail.
 
 See :ref:`flight-plan-formats-lnmpln` for information about the LNMPLN format.
 
-The GPX trail contains coordinates, flown altitude and time as well as the simplified flight plan with airport and navaid idents, coordinates and calculated altitude.
+The GPX trail contains coordinates, flown altitude and time as well as the simplified flight plan
+with airport and navaid idents, coordinates and calculated altitude.
 
 The flight plan file contains all plan information like procedures or remarks just as the loaded LNMPLN file.
 
@@ -168,12 +172,16 @@ change for all selected entries.
 See :ref:`logbook-dialog-edit` below for more information about the
 add/edit dialog.
 
+Same functionality as :ref:`edit-feature` in the map context menu.
+
 .. _logbook-delete:
 
 |Delete Logbook Entry| Delete Logbook Entry
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 
 Removes the selected logbook entries. The action can be undone in the main menu ``Logbook``.
+
+Same functionality as :ref:`delete-feature` in the map context menu.
 
 .. _logbook-cleanup:
 
@@ -187,12 +195,14 @@ Shorter than 5 NM
   Removes all entries where the distance flown is below 5 NM.
 
 Departure and destination ident equal
-  Delete all entries where departure ident is the same as the destination ident (which can happen when doing pattern work).
+  Delete all entries where departure ident is the same as the destination ident
+  (which can happen when doing pattern work).
   Airport names or other attributes are not compared.
 
 Either departure or destination ident empty
   Remove all entries where departure or destination is empty or
-  off-airport. Off-airport departures or landings show coordinates like ``2956N10702E`` or ``4831N12255W`` instead of an airport ident.
+  off-airport. Off-airport departures or landings show coordinates like
+  ``2956N10702E`` or ``4831N12255W`` instead of an airport ident.
   This can happen when running simulator replay, redoing landings or interrupting flights.
 
 Show a preview before deleting logbook entries
@@ -225,7 +235,7 @@ Sub-menu for departure and destination airport.
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 These menu items are only enabled for a right click on a departure or destination airport name or airport ident.
-Same functionality as in :ref:`map-context-menu` and in :ref:`flight-plan-table-view-context-menu`.
+This is the same functionality as in :ref:`map-context-menu` and in :ref:`flight-plan-table-view-context-menu`.
 
 
 Files
@@ -335,9 +345,10 @@ Tab Logbook Entry
 
 Additional notes about some fields on this page:
 
-- ``Departure`` and ``Destination``: These are automatically resolved to an airport. Coordinates (not shown and not editable) are assigned
-  to the departure or destination airport if found. The dialog will show the airport name and elevation if the airport ident can be
-  resolved. Otherwise an error message is shown.
+- ``Departure`` and ``Destination``: These are automatically resolved to an airport.
+  Coordinates (not shown and not editable) are assigned
+  to the departure or destination airport if found. The dialog will show the airport name and
+  elevation if the airport ident can be resolved. Otherwise an error message is shown.
 - ``Date and Time in Simulator UTC``: Time set in the simulator on takeoff or touchdown. Always UTC.
 - ``Real local Time``: Real world time on takeoff or touchdown. Stored in your local time.
 - ``Route Description``: :doc:`ROUTEDESCR` extracted from the flight plan.
@@ -418,8 +429,8 @@ Import and Export
 ~~~~~~~~~~~~~~~~~
 
 The full logbook or selected logbook entries can be imported and exported to a CSV (comma separated
-value) text file which can be loaded in `LibreOffice Calc <https://www.libreoffice.org>`__ or Microsoft Excel. All data can be
-exported and imported which allows to use this function for backup purposes.
+value) text file which can be loaded in `LibreOffice Calc <https://www.libreoffice.org>`__ or Microsoft Excel.
+All data can be exported and imported which allows to use this function for backup purposes.
 
 Export and import can be done by using the menu items :ref:`logbook-import-csv` and
 :ref:`logbook-export-csv`.
@@ -431,8 +442,7 @@ See chapter :ref:`logbook-csv` below for more information on the format.
 X-Plane Import
 ~~~~~~~~~~~~~~
 
-Imports the X-Plane logbook file
-``.../X-Plane 11/Output/logbooks/X-Plane Pilot.txt`` into the *Little
+Imports the X-Plane logbook file ``.../X-Plane 11/Output/logbooks/X-Plane Pilot.txt`` into the *Little
 Navmap* logbook database. Note that the X-Plane logbook format is
 limited and does not provide enough information to fill all *Little
 Navmap* logbook fields.
@@ -506,91 +516,46 @@ exported CSV.
 
 The first line of the CSV contains the field names if chosen for export.
 
-+-----------------------------------+-----------------------------------+
-| Field name                        | Description                       |
-+===================================+===================================+
-| Aircraft Name                     | Free name like ``Cessna 172``     |
-+-----------------------------------+-----------------------------------+
-| Aircraft Type                     | ICAO type descriptor like         |
-|                                   | ``B732``                          |
-+-----------------------------------+-----------------------------------+
-| Aircraft Registration             | e.g. ``N12345``                   |
-+-----------------------------------+-----------------------------------+
-| Flightplan Number                 | Flight number if available        |
-+-----------------------------------+-----------------------------------+
-| Flightplan Cruise Altitude        | Flight plan cruise altitude in    |
-|                                   | feet                              |
-+-----------------------------------+-----------------------------------+
-| Flightplan File                   | Full path to flight plan file     |
-+-----------------------------------+-----------------------------------+
-| Performance File                  | Full path to performance file     |
-+-----------------------------------+-----------------------------------+
-| Block Fuel                        | From aircraft performance - lbs   |
-+-----------------------------------+-----------------------------------+
-| Trip Fuel                         | As above                          |
-+-----------------------------------+-----------------------------------+
-| Used Fuel                         | As above                          |
-+-----------------------------------+-----------------------------------+
-| Is Jetfuel                        | Calculated from aircraft fuel,    |
-|                                   | ``1`` is jet fuel                 |
-+-----------------------------------+-----------------------------------+
-| Grossweight                       | Weight at takeoff, lbs            |
-+-----------------------------------+-----------------------------------+
-| Distance                          | Flight plan distance in NM        |
-+-----------------------------------+-----------------------------------+
-| Distance Flown                    | Actual flown distance in NM       |
-+-----------------------------------+-----------------------------------+
-| Departure Ident                   | Airport ident                     |
-+-----------------------------------+-----------------------------------+
-| Departure Name                    | Airport name                      |
-+-----------------------------------+-----------------------------------+
-| Departure Runway                  | Runway if available               |
-+-----------------------------------+-----------------------------------+
-| Departure Lonx                    | Coordinates if available and      |
-|                                   | airport resolves                  |
-+-----------------------------------+-----------------------------------+
-| Departure Laty                    | As above                          |
-+-----------------------------------+-----------------------------------+
-| Departure Alt                     | Elevation in ft                   |
-+-----------------------------------+-----------------------------------+
-| Departure Time                    | Real world departure time in      |
-|                                   | local time                        |
-+-----------------------------------+-----------------------------------+
-| Departure Time Sim                | Simulator departure time in UTC   |
-+-----------------------------------+-----------------------------------+
-| Destination Ident                 | Same as above for destination     |
-+-----------------------------------+-----------------------------------+
-| Destination Name                  | As departure                      |
-+-----------------------------------+-----------------------------------+
-| Destination Runway                | As departure                      |
-+-----------------------------------+-----------------------------------+
-| Destination Lonx                  | As departure                      |
-+-----------------------------------+-----------------------------------+
-| Destination Laty                  | As departure                      |
-+-----------------------------------+-----------------------------------+
-| Destination Alt                   | As departure                      |
-+-----------------------------------+-----------------------------------+
-| Destination Time                  | As departure                      |
-+-----------------------------------+-----------------------------------+
-| Destination Time Sim              | As departure                      |
-+-----------------------------------+-----------------------------------+
-| Route string                      | ICAO route description            |
-+-----------------------------------+-----------------------------------+
-| Simulator                         | ``X-Plane 11``, ``Prepar3D v4``,  |
-|                                   | etc.                              |
-+-----------------------------------+-----------------------------------+
-| Description                       | Free text by user                 |
-+-----------------------------------+-----------------------------------+
-| Flightplan                        | The flight plan in LNMPLN         |
-|                                   | XML format                        |
-+-----------------------------------+-----------------------------------+
-| Aircraft Perf                     | The aircraft performance in       |
-|                                   | LNMPERF XML format                |
-+-----------------------------------+-----------------------------------+
-| Aircraft Trail                    | The flown trail and flight plan   |
-|                                   | preview in GPX format             |
-+-----------------------------------+-----------------------------------+
-
+========================== =====================================================
+Field name                 Description
+========================== =====================================================
+Aircraft Name              Free name like ``Cessna 172``
+Aircraft Type              ICAO type descriptor like ``B732``
+Aircraft Registration      e.g. ``N12345``
+Flightplan Number          Flight number if available
+Flightplan Cruise Altitude Flight plan cruise altitude in feet
+Flightplan File            Full path to flight plan file
+Performance File           Full path to performance file
+Block Fuel                 From aircraft performance - lbs
+Trip Fuel                  As above
+Used Fuel                  As above
+Is Jetfuel                 Calculated from aircraft fuel, ``1`` is jet fuel
+Grossweight                Weight at takeoff, lbs
+Distance                   Flight plan distance in NM
+Distance Flown             Actual flown distance in NM
+Departure Ident            Airport ident
+Departure Name             Airport name
+Departure Runway           Runway if available
+Departure Lonx             Coordinates if available and airport resolves
+Departure Laty             As above
+Departure Alt              Elevation in ft
+Departure Time             Real world departure time in local time
+Departure Time Sim         Simulator departure time in UTC
+Destination Ident          Same as above for destination
+Destination Name           As departure
+Destination Runway         As departure
+Destination Lonx           As departure
+Destination Laty           As departure
+Destination Alt            As departure
+Destination Time           As departure
+Destination Time Sim       As departure
+Route string               ICAO route description
+Simulator                  ``X-Plane 11``, ``Prepar3D v4``, etc.
+Description                Free text by user
+Flightplan                 The flight plan in LNMPLN XML format
+Aircraft Perf              The aircraft performance in LNMPERF XML format
+Aircraft Trail             The flown trail and flight plan preview in GPX format
+========================== =====================================================
 
 .. |Add Logbook Entry| image:: ../images/icon_logdata_add.png
 .. |Edit Logbook Entry| image:: ../images/icon_logdata_edit.png
@@ -605,8 +570,8 @@ The first line of the CSV contains the field names if chosen for export.
 .. |Show Information| image:: ../images/icon_globals.png
 .. |Show on Map| image:: ../images/icon_showonmap.png
 .. |Set as Flight Plan Alternate| image:: ../images/icon_airportroutealt.png
-.. |Set as Flight Plan Departure| image:: ../images/icon_airportroutedest.png
-.. |Set as Flight Plan Destination| image:: ../images/icon_airportroutestart.png
+.. |Set as Flight Plan Departure| image:: ../images/icon_airportroutestart.png
+.. |Set as Flight Plan Destination| image:: ../images/icon_airportroutedest.png
 .. |Undo| image:: ../images/icon_undo.png
 .. |Redo| image:: ../images/icon_redo.png
 

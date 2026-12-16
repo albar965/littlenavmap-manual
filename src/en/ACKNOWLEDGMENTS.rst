@@ -5,6 +5,17 @@ A big thank-you for all people supporting me, sending me their log
 files, screen shots, ideas for improvements, friendly messages,
 donations and more.
 
+First big thanks to Dave Britzius for making the excellent Flying-Low Handbook for Little Navmap
+`flying-low.net <https://www.flying-low.net/>`__
+
+Thanks to Ricardo Vitor for the translation to Brazilian Portuguese.
+
+The French translation of the program was done by Patrick JUNG alias
+Patbest. Thank you!
+
+Many thanks to Valerio Messina and Flavio Borgna for the Italian
+program translation.
+
 A huge Thank you! to Paul Watts for his support, for testing, tips,
 links to incredible tools and for all his work on the manual.
 
@@ -17,32 +28,17 @@ in the download. Thanks for Richard Stefan for his great support.
 Current AIRAC cycles can be purchased from
 `Navigraph <http://www.navigraph.com>`__.
 
-A big Thank you! to Jean Luc from `Reality
-XP <http://www.reality-xp.com>`__ for his great support.
+A big Thank you! to Jean Luc from `Reality XP <http://www.reality-xp.com>`__ for his great support.
 
 Thanks to Jose from fsAerodata for his kind support.
-
-The French translation of the program was done by Patrick JUNG alias
-Patbest. Thank you!
-
-Thanks to Karl Wichelmann, Stephan Leukert and merspieler for the German
-translation of the user manual.
-
-Thanks to Ricardo Vitor for the translation to Brazilian Portuguese.
 
 Thanks to Daniel "Wolf"
 (`wolfinformatica.com <http://wolfinformatica.com>`__) for the Spanish
 translation.
 
-A thank you! to Flavio Borgna and Andrea Deplano PVI, Italian virtual pilots for the
-Italian translation.
-
 Thanks to Alfredo alias *fred*, Josemi alias *aquileo* and Emilio alias
 *zxplane* from `X-PLANE.es <http://www.x-plane.es/>`__ for the Spanish
 translation of the manual.
-
-Many thanks to Valerio Messina and Flavio Borgna for the Italian
-program translation.
 
 Thank you! to Eddy Crequie for doing the Dutch translation.
 
@@ -71,7 +67,7 @@ generally pointing me into the right direction.
 Another big Danke! to Marc from Germany for all his great ideas and
 endless bug reports.
 
-Vielen Dank and die Herren vom `FSC.ev <http://fsc-ev.de/>`__ für
+Vielen Dank an alle Mitglieder vom `FSC.ev <http://fsc-ev.de/>`__ für
 Fehlerberichte, Vorschläge und neue Ideen!
 
 Danke für Karl Wichelmann und Zoltan für die Arbeit an der deutschen
@@ -85,9 +81,6 @@ Navmap*.
 
 Thanks to all in the forums who patiently supported me and gave
 invaluable feedback during the public beta:
-
-`SimOuthouse <http://www.sim-outhouse.com>`__,
-`FSDeveloper.com <https://www.fsdeveloper.com>`__.
 
 Thanks to `AVSIM <https://www.avsim.com>`__ for kindly hosting the
 support forum for *Little Navmap*.
@@ -106,11 +99,7 @@ allows me to access and display all the maps I would still be busy doing
 that myself for years.
 
 Let's not forget about all the services that provide us all the online
-maps for free:
-
-`Stamen Design <http://maps.stamen.com>`__,
-`OpenTopoMap <https://www.opentopomap.org>`__ and
-`CARTO <https://carto.com/>`__.
+maps for free: `OpenTopoMap <https://www.opentopomap.org>`__.
 
 And last but not least: If there were no
 `OpenStreetMap <https://www.openstreetmap.org>`__ and its thousands of

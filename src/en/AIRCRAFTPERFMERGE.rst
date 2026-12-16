@@ -35,8 +35,8 @@ Buttons
 ~~~~~~~
 
 - ``Set all operations to:``: ``Copy``, ``Ignore`` and ``Merge``: Changes the operations for all values.
-- ``Merge``: Applies the selected operations to the current profile.
-- ``Merge and Save``: As above but additionally saves the file.
+- ``Ok``: Applies the selected operations to the current profile.
+- ``Ok and Save``: As above but additionally saves the file.
 - ``Cancel``: Disregards all changes and closes the dialog.
 - ``Help``: Opens the online help in the default web browser.
 

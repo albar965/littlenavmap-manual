@@ -53,7 +53,7 @@ Default Aircraft Performance
 This tutorial does not cover creating or collecting aircraft performance
 files. See :doc:`TUTORIALPERF` if you like to do this.
 
-Therefore, we will simply use a slightly modified aircraft performance
+Therefore, simply use a slightly modified aircraft performance
 profile which allows to calculate the top of climb and top of descent.
 
 - Select ``Aircraft`` -> :ref:`aircraft-menu-new` |New Aircraft Performance ...|.
@@ -99,11 +99,11 @@ Assign Departure
 
 Now look for the departure airport:
 
-- Enter ``EGHJ`` in the ``ICAO Code`` search field on the top left
-  (case does not matter).
-- Right-click on the airport in the result table.
-- Choose ``Set as Departure`` |Set as Flight Plan
-  Departure|. This will assign the airport center point as a start position.
+- Enter ``EGHJ`` in the search field on the top left having ``Ident, name, city, state, province, country or area code`` as a placeholder.
+  (case does not matter). You will probably see more than one airport.
+- Right-click on the right airport in the result table.
+- Choose ``Select Airport as Departure ...`` |Set as Flight Plan Departure|. This will show a dialog window where your can
+  select a runway or assign the airport center point. Ignore the runways for now and double click on the airport to select it.
 
 |Assign Departure|
 
@@ -135,14 +135,14 @@ Search| to remove of all search criteria from the recent search.
 Now look for a suitable destination airport:
 
 - Right-click on ``EGHJ`` in the search result again.
-- Select ``Set Center for Distance Search`` |Set Center for Distance
+- Select ``More`` -> ``Set Center for Distance Search`` |Set Center for Distance
   Search|. You can also do this in the map. This is the center point
   for the spatial search.
-- Clear the ``Ident`` search field on the top left of the search window now. It is a common mistake to
-  leave the text fields filled when doing distance searches which will
-  give you an empty result table.
+- Clear the input search field containing ``EGHJ`` on the top left of the search window now.
+  It is a common mistake to leave the text fields filled when doing new searches. This can give
+  you an empty result table.
 
-We will now look for airports that are in range of the aircraft but not
+Now look for airports that are in range of the aircraft but not
 too close. Also, certain criteria have to be fulfilled, like a runway
 which is long enough and has the right surface.
 
@@ -150,15 +150,14 @@ You can also find airports in aircraft range by using the range rings
 where you can right-click into the map on your departure airport and
 select :ref:`show-range-rings` |Show Range Rings|.
 
-We will use the spatial search instead of range rings since we'd like to
+Use the spatial search instead of range rings to
 see only suitable airports for out aircraft.
 
 Check the following in the airport search tab:
 
-#. ``Rating``: We'd like to get airports that are either add-ons or have
+#. ``Rating``: Get airports that are either add-ons or have
    basic scenery requirements as taxiways, parking spots and more.
-   Select the one with at least four stars.
-   You can also select ``3D`` if you fly X-Plane.
+   Select ``★★★★☆`` to get at least four of five stars.
 #. ``Procedures``: Show only airports that have procedures like SID, STAR or approaches.
 #. Deselect ``Military`` and ``Closed`` (click the checkboxes twice):
    This will return only civilian airports and avoid airports that have
@@ -194,7 +193,7 @@ though we are not there yet:
   ``Best runways for wind`` to get an idea of the expected landing
   runway. Start any third party weather programs before if you use these.
 
-For this tutorial we assume that the winds favor runway 13.
+For this tutorial the assumption is that the winds favor runway 13.
 
 See also :doc:`WEATHER` for general information about weather display in *Little Navmap*.
 
@@ -203,7 +202,7 @@ See also :doc:`WEATHER` for general information about weather display in *Little
 Select an Approach Procedure
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-We'll select an approach procedure now:
+Now select an approach procedure:
 
 - Go back to the search result.
 - Right-click on the airport Wick again. Select ``Show Procedures for``
@@ -212,15 +211,13 @@ We'll select an approach procedure now:
   approaches for 13.
 - Select ``Expand All`` in the context menu to see also the transitions
   for each approach.
-- Choose ``Approach VORDME 13 FD13`` using ``Transition (Full) CHINN``
+- Choose approach ``VORDME 13 FD13 (D13)`` using transition ``CHIN1``
   since we expect to land on runway 13. You can also use any other approach for this runway
   if VORDME 13 is not available.
 
 The top label in the procedure search shows
-``Wick (EGPC) Approach VORDME 13 FD13 Transition (Full) CHINN`` for the
+``Wick (EGPC) Approach VORDME 13 FD13 (D13) via transition CHIN1. From CHINN to 13.`` for the
 selected approach and/or transition. You can also see a preview on the map.
-
-|Procedure Search Tree|
 
 Right-click on the transition and select
 :ref:`procedure-show-on-map` (text might be different depending on selection)
@@ -232,8 +229,8 @@ legs in the procedure tree to see the start and end points of a leg highlighted 
 See also :doc:`SEARCHPROCS` and :doc:`APPROACHES`.
 
 If you like what you see right-click again on the transition and select
-:ref:`procedure-insert` (text might be different depending on selection) |Use EGPC and
-Approach and Transition as Destination|.
+:ref:`procedure-insert` (text might be different depending on selection)
+|Use EGPC and Approach and Transition as Destination|.
 
 This will do two things:
 
@@ -245,7 +242,7 @@ This will do two things:
    black. Any previous procedure is replaced with this new one.
 
 **About adding transition and approaches:** Approaches and transitions
-are closely related which is already indicated by the tree structure in
+are very closely related which is already indicated by the tree structure in
 the procedure search tab. You can add an approach without transition but a transition
 always belongs to an approach.
 
@@ -267,7 +264,7 @@ of the flight plan:
 
   The flight plan cruise altitude is automatically adjusted according to
   the hemispherical rule (the rule can be changed in ``Tools`` ->
-  :doc:`OPTIONS` |Options| on the page :ref:`options-flight-plan`), the altitude
+  :doc:`OPTIONS` |Options| on the page :ref:`options-page-flightplan`), the altitude
   restrictions of the airways and the flight plan type (``VFR`` or
   ``IFR``). You can see the minimum altitude for each airway segment in
   the flight plan table in the column ``Restriction`` (see :ref:`flight-plan-table-columns`).
@@ -285,10 +282,11 @@ The top label in the flight planning dock window reads now:
 
 .. code-block:: none
 
-  Bembridge (EGHJ) / Parking 7 to Wick (EGPC)
-  Arrive via CHINN and VORDME FD13 (D13).
-  Land at 13, 129°M, 5.215 ft, 126 ft elevation, PAPI4.
-  Distance 538 NM, time 4 h 35 m.
+  Bembridge (EGHJ) / Runway 12 to Wick (EGPC)
+  Distance 539 NM, time 2 h 12 m.
+  Arrive via CHIN1 and VORDME FD13 (D13).
+  Land at 13, 128°M, 5.165 ft, 125 ft elevation, PAPI4.
+
 
 The text can be slightly different depending on the used version of *Little Navmap*.
 
@@ -329,18 +327,20 @@ Saving
 
 Save the plan in the *Little Navmap* format LNMPLN using ``File`` ->
 :ref:`save-flight-plan` |Save Flight Plan|.
-The program usually finds the right directory for the flight plans suggests a name
+The program usually finds the right directory for the flight plans and suggests a name
 based on departure and destination.
 
 The format LNMPLN is only understood by *Little Navmap*. You cannot load these files
-into another program. Therefore, we have to export the flight plan.
+into another program. Therefore, you have to export the flight plan.
 
 Now open the multiexport options dialog by selecting ``File`` -> :ref:`multiexport-flight-plan-options`.
 
-Right click on the simulator format you'd like to export and select :ref:`multiexport-export-now` |Export Flight Plan now|.
+Right-click on the simulator format you'd like to export and select :ref:`multiexport-export-now` |Export Flight Plan now|.
 Save the file to the right place. The default path is based on best guess.
 
 See here :ref:`multiexport-quick-setup` for information how to quickly configure the multiexport.
+
+Alternatively you can also export the flight to one of the common formats in the menu ``File``.
 
 .. _tutorial-ifr-flying:
 
@@ -356,22 +356,14 @@ Follow the steps below to get a moving map and see your aircraft in
    *Little Navmap* will find the simulator no matter if it is already
    started or will be started later.
 -  Click on the tab which corresponds to your simulator.
-   Image below shows the tab for FSX, P3D or MSFS on the left
-   and the tab for X-Plane on the right.
-
-   |Connect Dialog|
 -  Click ``Connect`` which will close the dialog.
 -  Enable ``Map`` -> ``Center Aircraft`` |Center Aircraft|. The map will
    jump to the simulator aircraft and keep it centered if an active flight
    is loaded, i.e. the simulator is not in the opening screen.
 -  Start the simulator if not already done, load the flight plan and go flying.
 
-.. important::
 
-  Make sure you use the right build of *Little Navmap*.
-  The 64-bit version shows only ``MSFS`` in the connection tab while the 32-bit version shows ``FSX and P3D``.
-
-See also :doc:`CONNECT`.
+See also :doc:`CONNECT` for more information and :ref:`connect-fsx-p3d` if you use FSX or P3D.
 
 .. _tutorial-ifr-top-of-descent:
 
@@ -406,15 +398,15 @@ Now the weather has changed requiring an approach to runway 31:
    plan table.
 -  Select ``Show Procedures for`` |Show Procedures|.
 -  Then change the runway filter to ``Runway 31``.
--  Expand the approach ``VORDME 31`` to see the transition.
--  Select the transition.
+-  Expand the approach ``VORDME 31`` to see the transitions.
+-  Select the transition ``CHINN``.
 
 The label on top of the window shows now
-``Approach VORDME 31 FD31 Transition (Full) CHINN``.
+``Approach VORDME 31 FD31 (D31) via transition CHINN. From CHINN to 31.``.
 
 -  Right-click on the selected transition.
--  Select ``Use EGPC and Approach and Transition as Destination`` |Use
-   EGPC and Approach and Transition as Destination| from the context
+-  Select ``Insert Approach VORDME 31 FD31 via Transition CHINN into Flight Plan``
+   |Use EGPC and Approach and Transition as Destination| from the context
    menu which will replace the current procedure in your flight plan
    with the new one.
 
@@ -437,7 +429,7 @@ To remove a procedure from the flight plan:
    whole procedure.
 
 Alternatively right click on any fix/waypoint of the procedure on the map
-and select :ref:`delete-from-flight-plan` |Delete from Flight Plan|.
+and select :ref:`delete-feature` |Delete from Flight Plan|.
 
 If ATC clears you to the initial fix of the procedure:
 Right-click on the starting waypoint of the procedure (initial fix) and select :ref:`direct-to-here` |Direct to Here|.
@@ -447,7 +439,7 @@ a direct flight plan leg to the start of the procedure.
 You can now to get the course and distance to the initial fix.
 
 **Below:** After changing the approach procedure and adding a user defined
-waypoint at the aircraft position to the flight plan. Now we get course
+waypoint at the aircraft position to the flight plan. Now there are course
 and altitude indications for a direct leg to the start of the transition
 (43 NM and 314 degrees magnetic course).
 

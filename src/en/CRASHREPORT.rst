@@ -4,24 +4,18 @@ Crash Report
 *Little Navmap* creates a crash report file and shows
 a notification dialog if it detects an improper shutdown of the last session, i.e. a crash.
 
-Note that there is no need to collect the log and other files for a bug report.
-
-You can then choose to start *Little Navmap* in clean mode which will skip loading last used files such as the
+You can then choose to start *Little Navmap* in restricted mode which can skip loading last used files such as the
 flight plan or window layout that may have caused the crash.
 
-Loading of files and settings optionally skipped in clean mode:
+No databases like the logbook or userpoints are affected.
 
--  Flight plan
--  Aircraft performance
--  All search terms
--  Information content
--  Aircraft trail
--  Window layout
--  KML files.
+Note that there is no need to collect the log and other files for a bug report since all is packed into one Zip file.
 
-No user files are modified or removed. User features like measurement lines or traffic patters are not affected.
+.. figure:: ../images/crashreport.jpg
 
-
+  Crash detection dialog window with default settings. The default is a conservative selection which does not clear
+  the most important user settings. Click on the blue underlined links to open the file and to show the contact page
+  in your web browser.
 
 **See** :doc:`ISSUEREPORT` **for more information about the report and contact information.**
 

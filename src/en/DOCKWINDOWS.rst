@@ -3,31 +3,30 @@ Dock Windows
 
 The user interface of *Little Navmap* consists of a main window and
 several dock windows which can be detached from the main window or
-arranged within the main window.
+arranged within.
 
-The docked windows can be moved around in their docked position and can
-be detached from the main window by simply dragging them outside of the
-main window (click the title bar to drag), by double-clicking their
-title bar or by clicking on the window symbol on the top right.
+The docked windows can be moved around in their docked position and can be detached from the main
+window by simply dragging them outside of the main window (click the title bar to drag), by
+double-clicking their title bar or by clicking on the window symbol on the top right.
 
 Double click on the docked window's title bar or click on the window
 symbol again to move the windows back into their docked position
-in the main window.
+into the main window.
 
-All docked windows, except the map window, can be closed if they are not
-needed. You can also drop docked windows on each other to create a
-tabbed view. The tabs will appear at the bottom of the dock stack in
-this case.
+All docked windows, except the map window, can be closed if they are not needed. You can also drop
+docked windows on each other to create a tabbed view. The tabs will appear at the bottom of the dock
+stack in this case.
 
-Note that related dock windows open automatically when selecting functions like
-``Show Information`` or clicking on the user aircraft, for example.
+Note that related dock windows can open automatically when selecting functions like
+``Show Information`` or clicking on the user aircraft, for example. You can change this behavior
+in options on page :ref:`options-page-userinterface`.
 
 You can save and load dock window layouts in the ``Window`` menu. See also :doc:`LAYOUT` for
 details.
 
 Note that the windows ``Flight Plan Calculation`` (:doc:`FLIGHTPLAN`),
 ``Flight Plan Route Description`` (:doc:`ROUTEDESCR`) and ``Logbook Statistics`` (:ref:`statistics`)
-cannot be docked into the mai window and are independent and do not block the main application.
+cannot be docked into the main window, are independent and do not block the main application.
 
 **Dock window related menu items in menu** ``Window`` **:**
 
@@ -44,11 +43,7 @@ on page :ref:`user-interface`.
 
 .. tip::
 
-  Hold ``Ctrl`` while clicking on the window title bar to prevent a window
-  from going back into the docked state in the main window and keep it
-  floating.
-
-  You can also deselect ``Window`` -> :ref:`allow-window-docking` in the main menu to prevent the dock
+  Deselect ``Window`` -> :ref:`allow-window-docking` in the main menu to prevent the dock
   windows from snapping back into the main window.
 
 .. note::
@@ -56,8 +51,8 @@ on page :ref:`user-interface`.
   Use the ``Window`` menu in the in the main menu to save, load or restore
   closed windows, toolbars and tabs.
 
-  The  menu item :ref:`reset-layout-menu` in the menu ``Window`` can be used to reset the state and positions of all dock
-  windows and toolbars back to their default.
+  The  menu item :ref:`reset-layout-menu` in the menu ``Window`` can be used to reset the state
+  and positions of all dock windows and toolbars back to their default.
 
   Use :ref:`reset-tabs-menu` to reset the tab visibility and order back to default.
 

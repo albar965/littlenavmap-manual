@@ -9,12 +9,12 @@ Functions
 .. figure:: ../images/overview.jpg
   :scale: 50%
 
-  A quick overview of *Little Navmap* showing the most important functions. *Click image to enlarge.*
+  A quick overview of *Little Navmap* showing the most important functions. Image based on *Little Navmap* 3.0.18. *Click image to enlarge.*
 
 .. figure:: ../images/overview2.jpg
   :scale: 50%
 
-  A quick overview of *Little Navmap* showing configuration options and aircraft progress. *Click image to enlarge.*
+  A quick overview of *Little Navmap* showing configuration options and aircraft progress. Image based on *Little Navmap* 3.0.18. *Click image to enlarge.*
 
 Context Menus
 ~~~~~~~~~~~~~~~~~~~~~~~~

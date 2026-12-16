@@ -6,13 +6,14 @@ Time, actual flown altitude and coordinates are stored in the trail.
 
 Three types of trails are stored:
 
-- The most important aircraft trail on the map which can be exported to GPX and loaded in menu :ref:`menu-gpx`. It can be cleared using the menu item :ref:`delete-aircraft-trail`.
-- A trail recording all movements between takeoff and landing is attached to each logbook entry and can be saved there using the context menu item
-  :ref:`logbook-menu-save-gpx`.
+- The most important aircraft trail on the map which can be exported to GPX and loaded in menu :ref:`menu-gpx`.
+  It can be cleared using the menu item :ref:`delete-aircraft-trail`.
+- A trail recording all movements between takeoff and landing is attached to each logbook entry and can be saved from there using
+  the context menu item :ref:`logbook-menu-save-gpx`.
 - The elevation profile stores a temporary trail which is deleted on takeoff and landing to avoid cluttering up the display.
   This cannot be saved. You can clear it manually using the context menu item :ref:`delete-aircraft-trail-profile`.
 
-The GPS exchange format can be read by Google Earth and most other GIS
+The GPS exchange format (GPX) can be read by Google Earth and most other GIS
 applications.
 
 Trail points are created dynamically depending on aircraft flight path to result in a trail
@@ -21,7 +22,10 @@ helps to improve map display performance. As a result, the trail points are not 
 
 The length of the visible trail is limited for performance reasons. If it
 exceeds the maximum length, the shown trail is truncated but the stored trail is left intact.
-The maximum number of shown points can be changed in options on page :ref:`options-map-aircraft-trail`.
+The maximum number of shown points can be changed in options on page :ref:`options-page-mapaircrafttrail`.
+The default is 5,000 points.
+
+Internally a maximum of 5,000,000 points are stored. Above this value points are deleted.
 
 .. tip::
 
@@ -47,8 +51,7 @@ The track contains the simulator time, altitude and coordinates.
 
 .. note::
 
-  Saving a trail stores the current trail which can be longer than the trail visible on the map window.
-  The maximum length of the visible trail can be changed
+  Saving a trail stores the currently stored trail which can be longer than the trail visible on the map window.
 
 .. tip::
 
@@ -63,23 +66,16 @@ Aircraft Trail Display
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 An option to use color or black and white gradients for aircraft trail indicating flown altitude besides line pattern can be changed
-options on page :ref:`options-map-aircraft-trail`. The gradient is also used in the elevation profile.
+options on page :ref:`options-page-mapaircrafttrail`. The gradient is also used in the elevation profile.
 
 The gradient maximum altitude is either the maximum stored in the trail or the flight plan cruise altitude if present.
 
 Tooltips are shown for aircraft trail and logbook trail preview if enabled. This is off per default. You can enable the trail tooltips
-in options on page :ref:`options-map-tooltips-and-clicks`.
+in options on page :ref:`options-page-maptooltipsandclicks`.
 
 .. figure:: ../images/trail.jpg
   :scale: 70%
 
   Flown trail with tooltip and color gradient ``Yellow, Green, Cyan to Blue``. *Click image to enlarge.*
 
-.. note::
-
-  Long aircraft trails having too many points can reduce the performance of map display significantly even more
-  when using the gradient color option.
-
-  Clear trails after flying and use the trails stored in the :doc:`LOGBOOK` if you like to see the trails of previous flights.
-
-.. |Aircraft Trail| image:: ../images/icon_aircrafttrail.png
+  .. |Aircraft Trail| image:: ../images/icon_aircrafttrail.png

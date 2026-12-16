@@ -5,8 +5,8 @@ The setup procedure is different for local connections and remote
 (networked) connections to a flight simulator (:ref:`remote-connection`).
 
 *Little Navmap* can connect directly to a flight simulator running on the
-same computer. The *Little Navconnect* agent is needed if *Little
-Navmap* is used on a remote computer.
+same computer. The *Little Navconnect* agent is only needed if *Little
+Navmap* is used on a remote computer or if you plan to use FSX or P3D.
 
 The *Little Xpconnect* plugin has to be installed in X-Plane to allow both *Little Navmap* and
 *Little Navconnect* to connect to X-Plane.
@@ -23,10 +23,13 @@ a parking position or a runway close to your aircraft position.
 This is the same as selecting a departure airport and then using the function
 :ref:`select-a-start-position-for-departure` in menu ``Flight Plan``.
 
-This function can be disabled in options on page :ref:`options-files`.
+This function can be disabled in options on page :ref:`options-page-simulatoraircraft` in section
+``While flying - Flight Plan Table``.
 
 Local Connection
 ~~~~~~~~~~~~~~~~
+
+.. _connect-all-sims:
 
 All Simulators
 ^^^^^^^^^^^^^^
@@ -34,15 +37,6 @@ All Simulators
 Open the connection dialog in *Little Navmap* by selecting ``Tools`` ->
 :ref:`flight-simulator-connection` in the main menu and choose the
 simulator to which the connection should be established.
-
-.. figure:: ../images/connectlocal.jpg
-
-  *Little Navmap* connect dialog set up for a local
-  connection to FSX, P3D, MSFS 2020 or MSFS 2024 on the left and X-Plane on the right.
-  The connection will be established automatically.
-
-  Note that the tab heading differs in the 32-bit (``FSX or Prepar3D``) and 64-bit (``MSFS``) build versions to indicate the
-  supported simulators.
 
 Click on the tab corresponding to the simulator you want to connect to.
 
@@ -66,25 +60,36 @@ Navmap*.
 
 This option also affects the frigate and carrier in X-Plane.
 
-FSX, P3D, MSFS 2020 and MSFS 2024
+.. _connect-msfs:
+
+MSFS 2020 and MSFS 2024
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 .. role:: warning-style
 
 No plugin or separate SimConnect installation is needed since *Little Navmap* comes with its own copy of the SimConnect library.
 
-You will see an :warning-style:`orange warning message` if you use a X-Plane scenery library when trying to connect to FSX, P3D or MSFS.
+You will see an :warning-style:`orange warning message` if you use a X-Plane scenery library when trying to connect to MSFS.
 
-.. VERSION_NUMBER_TODO Update downloads below.
+.. _connect-fsx-p3d:
 
-.. important::
+FSX and P3D
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-  Note that there are two builds of Little Navmap and Little Navconnect for Windows available:
+You have to connect to FSX or P3D using the 32-bit version of *Little Navconnect*. No plugin or
+separate SimConnect installation is needed since *Little Navconnect* comes with its own copy of the
+SimConnect library.
 
-  -  **Windows 64-bit:** For MSFS 2020, MSFS 2024 and all X-Plane versions. Download file is ``LittleNavmap-win64-3.0.18-Install.exe``, for example.
-  -  **Windows 32-bit:** For FSX and Prepar3D. Download file is ``LittleNavmap-win32-3.0.18-Install.exe``, for example.
+Download the archive ``LittleNavconnect-win32-3.0.17.zip`` which is included in all releases and
+extract it into a suitable folder. Run *Little Navconnect* and it will connect to the simulator
+automatically. See the included file ``README.txt``
 
-  Make sure you use the right build. The 64-bit version shows only ``MSFS`` in the connection tab while the 32-bit version shows ``FSX and P3D``. You can see the Windows build type in :ref:`about-little-navmap` and in the :ref:`window-title` (``64-bit`` or ``32-bit``).
+Open the connection dialog window in *Little Navmap* and click on the tab ``Network (also FSX and
+P3D)``. Enter ``localhost`` in the field ``Hostname or IP Address`` and click connect.
 
+You will see an :warning-style:`orange warning message` if you use a X-Plane scenery library when
+trying to connect to FSX or P3D.
+
+.. _connect-xplane:
 
 X-Plane
 ^^^^^^^
@@ -95,11 +100,13 @@ You have to install the included *Little Xpconnect* plugin to use
 The plugin is bundled with *Little Navmap*. Do not try to download it from other places.
 See :doc:`XPCONNECT` for more information and installation instructions.
 
-Select the X-Plane tab to connect.
+Install the plugin from the *Little Navmap* menu ``Tools`` using the menu item :ref:`install-xpconnect`.
+
+Select the X-Plane tab in the connection dialog window to connect.
 
 You will see an :warning-style:`orange warning message` if you use a FSX, P3D or MSFS scenery library when connecting to X-Plane.
 
-You will also see a warning message if you use an outdated version.
+You will also see a warning message if you use an outdated version of *Little Xpconnect*.
 
 .. _remote-connection:
 
@@ -112,12 +119,16 @@ flying computer.
 
 .. note::
 
+  Note that IP addresses can change on reboot depending on router configuration. Always try to use the computer name first.
+
+.. note::
+
   Airport weather information and winds aloft cannot be transferred across a remote
   connection from X-Plane. You can only see the current weather around the user aircraft in
   the ``Simulator Aircraft`` window on the :ref:`progress-info`.
 
   Share files and directories for X-Plane across computers and adjust loading
-  path in options on page :ref:`options-weather-files` for remote setups.
+  path in options on page :ref:`options-page-weatherfiles` for remote setups.
   *Little Navmap* watches the X-Plane 11 ``METAR.rwx`` and ``global_winds.grib``
   files as well as the X-Plane 12 ``Output/real weather`` directory for changes and
   applies updates immediately.
@@ -130,7 +141,8 @@ Start *Little Navconnect* on the Flying Computer
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 *Little Navconnect* is bundled together with the *Little Navmap*
-download archive. Do not try to download it separately. Start *Little Navconnect* (``littlenavconnect.exe`` in Windows)
+download archive. Do not try to download it separately.
+Start *Little Navconnect* (``littlenavconnect.exe`` in Windows)
 on the computer running the simulator and take note of the message that
 is printed in the logging window. You only need the colored values which
 tell you the name and address of the computer running the simulator. You

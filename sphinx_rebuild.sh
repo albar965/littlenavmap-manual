@@ -5,7 +5,7 @@
 # The results are stored in the folder ``build``. Run ``sphinx_build.sh html en`` to generate the English HTML
 # documents, for example.
 
-set -e
+set -euo pipefail
 
 TARGET=$1
 BUILD=../build-littlenavmap-manual

@@ -34,6 +34,11 @@ Note that flight plans can be loaded without the options ``--flight-plan`` or ``
 The program will not start if the command line option ``--quit`` / ``-q`` was set,
 even if no other instance was found.
 
+.. note::
+
+  While windows and dialogs disappear immediately, *Little Navmap* can run for a few seconds up to half a minute in the
+  background after quitting the program. Keep this in mind when building scripts.
+
 Examples
 ~~~~~~~~~~~~~~~
 
@@ -60,50 +65,58 @@ Options
 
 Both short and long options are available.
 
-  -h, --help                                     Displays help on command line
-                                                 options.
-  --help-all                                     Displays help including Qt
-                                                 specific options.
-  -v, --version                                  Displays version information.
-  -q, --quit                                     Quit an already running instance.
-                                                 The running instance might still
-                                                 ask about exiting or saving files.
-  -p, --settings-path <settings-path>            Use <settings-path> to store
-                                                 options and databases into the
-                                                 given directory.
-                                                 <settings-path> can be relative
-                                                 or absolute. Missing
-                                                 directories are created. Path
-                                                 can be on any drive.
-  -l, --log-path <settings-path>                 Use <log-path> to store log
-                                                 files into the given directory.
-                                                 <log-path> can be relative or
-                                                 absolute. Missing directories
-                                                 are created. Path can be on any
-                                                 drive.
-  -c, --cache-path <cache-path>                  Use <cache-path> to store
-                                                 tiles from online maps. Missing
-                                                 directories are created. Path
-                                                 can be on any drive.
-  -f, --flight-plan <flight-plan>                Load the given <flight-plan>
-                                                 file on startup. Can be one of
-                                                 the supported formats like
-                                                 ``.lnmpln``, ``.pln``, ``.fms``,
-                                                 ``.fgfp``, ``.fpl``, ``.gfp`` or
-                                                 others.
-  -d, --flight-plan-descr <flight-plan-descr>    Parse and load the given
-                                                 <flight-plan-descr> flight plan
-                                                 route description on startup.
-                                                 Example ``EDDF BOMBI LIRF``.
-  -a, --aircraft-perf <aircraft-perf>            Load the given <aircraft-perf>
-                                                 aircraft performance file
-                                                 ``.lnmperf`` on startup.
-  -y, --layout <layout>                          Load the given <layout> window
-                                                 layout file ``.lnmlayout`` on
-                                                 startup.
-  -g, --language <language>                      Use language code <language>
-                                                 like ``de`` or ``en_US`` for the
-                                                 user interface. The code is not
-                                                 checked for existence or
-                                                 validity and is saved for the
-                                                 next startup.
+  -h, --help                                   Displays help on commandline
+                                               options.
+  --help-all                                   Displays help, including generic
+                                               Qt options.
+  -v, --version                                Displays version information.
+  -p, --settings-path <settings-path>          Use <settings-path> to store
+                                               options and databases into the
+                                               given directory. <settings-path>
+                                               can be relative or absolute.
+                                               Missing directories are created.
+                                               Path can be on any drive.
+  -l, --log-path <log-path>                    Use <log-path> to store log
+                                               files into the given directory.
+                                               <log-path> can be relative or
+                                               absolute. Missing directories are
+                                               created. Path can be on any
+                                               drive.
+  -c, --cache-path <cache-path>                Use <cache-path> to store tiles
+                                               from online maps. Missing
+                                               directories are created. Path can
+                                               be on any drive.
+  -f, --flight-plan <flight-plan>              Load the given <flight-plan>
+                                               file on startup. Can be one of
+                                               the supported formats like
+                                               ".lnmpln", ".pln", ".fms",
+                                               ".fgfp", ".fpl", ".gfp" or
+                                               others.
+  -d, --flight-plan-descr <flight-plan-descr>  Parse and load the given
+                                               <flight-plan-descr> flight plan
+                                               route description on startup.
+                                               Example "EDDF BOMBI LIRF".
+  -a, --aircraft-perf <aircraft-perf>          Load the given <aircraft-perf>
+                                               aircraft performance file
+                                               ".lnmperf" on startup.
+  -y, --layout <layout>                        Load the given <layout> window
+                                               layout file".lnmlayout" on
+                                               startup.
+  -x, --gpx <gpx>                              Load the given <gpx> GPX file
+                                               ".gpx" on startup.
+  -m, --marker <marker>                        Load the given <marker> map
+                                               marker file ".lnmmarker" on
+                                               startup.
+  --force                                      Force overwriting of files
+                                               without asking. Be careful with
+                                               this option.
+  -q, --quit                                   Quit an already running
+                                               instance. The running instance
+                                               might still ask about exiting or
+                                               saving files.
+  -g, --language <language>                    Use language code <language>
+                                               like "de" or "en_US" for the user
+                                               interface. The code is not
+                                               checked for existence or validity
+                                               and is saved for the next
+                                               startup.

@@ -1,32 +1,38 @@
 Customize
 -------------------
 
-*Little Navmap* creates multiple configuration files in the directory
-``C:\Users\YOURUSERNAME\AppData\Roaming\ABarthel`` when started. These allow extended customization of the program.
+.. VERSION_NUMBER_TODO update branches in links
 
-.. _note:
+*Little Navmap* allows to overload internal settings by placing configuration files into the settings folder.
+These allow extended customization of the program.
+
+.. note::
 
   This chapter shows the Windows file locations. See :doc:`FILES` for locations on Linux and macOS.
+
+The default files which are also embedded in *Little Navmap* can be downloaded from GitHub.
+
+Download files from
+`GitHub - littlenavmap/resources/config <https://github.com/albar965/littlenavmap/tree/release/3.2/resources/config>`__
+and copy this to the settings directory ``C:\Users\YOURUSERNAME\AppData\Roaming\ABarthel``.
 
 The files use the Windows-INI style that has groups in square brackets and ``key=value`` lines. See
 `INI (Wikipedia) <https://en.wikipedia.org/wiki/INI_file>`__ for more information
 about this type of configuration files.
 
-To undo all changes simply delete a file. It will be created again
-containing the default values when *Little Navmap* is started.
-
 Single lines can also be deleted and will be restored with the default
 value when *Little Navmap* is started.
 
-Keys and values are case sensitive. Order in the files is not important
-if the keys remain in their respective sections. The program might
-reorder the keys when saving or updating the files.
+Keys and values are case sensitive. The order in the files is not important
+if the keys remain in their respective sections.
 
 .. important::
 
-  You have to restart *Little Navmap* to see any changes. Also,
-  do not edit the files while *Little Navmap* is running since it might
-  overwrite your changes.
+  Note that you have to check and probably update your own configuration for updates when a new
+  version of *Little Navmap* is released. Copy any missing key from the default configuration over
+  to your own.
+
+  You have to restart *Little Navmap* to see any changes.
 
 .. include:: include/HIDDENFILE.rst
 
@@ -41,22 +47,14 @@ Some of the INI files contain a section ``[Options]`` with a key
 .. code-block:: ini
 
   [Options]
-  Version=2.0.1
+  Version=3.2.5
 
 .. warning::
 
   Do not delete the version since *Little Navmap* relies on this information when updating
-  the file. It will reset the file occasionally whenever the default
-  settings change. A backup will be created to save your user
-  customizations
+  the file.
 
   Keep this version section in all files. Otherwise, *Little Navmap* might reset the content.
-
-Examples for backup files: ``little_navmap_mapstyle_backup_2.0.0.ini``
-or ``little_navmap_mapstyle_backup.ini``.
-
-The file will be backed up and reset if you delete or change the
-version.
 
 .. _customize-gui:
 
@@ -66,22 +64,19 @@ GUI
 Two user interface styles can be customized. These are ``Fusion`` and ``Dark``.
 These two styles are available on all operating systems.
 
-Two files are generated that allow the customization for all window,
-button and dialog colors. These are:
+Download the default files from
+`GitHub - little_navmap_fusionstyle.ini <https://github.com/albar965/littlenavmap/blob/release/3.2/resources/config/little_navmap_fusionstyle.ini>`__ and
+`GitHub - little_navmap_darkstyle.ini <https://github.com/albar965/littlenavmap/blob/release/3.2/resources/config/little_navmap_darkstyle.ini>`__ .
 
-Fusion
-  ``C:\Users\YOURUSERNAME\AppData\Roaming\ABarthel\little_navmap_fusionstyle.ini``
-
-Dark
-  ``C:\Users\YOURUSERNAME\AppData\Roaming\ABarthel\little_navmap_nightstyle.ini``
+Copy the files to the settings folder ``C:\Users\YOURUSERNAME\AppData\Roaming\ABarthel``
 
 The key names in these files are derived from the palette options of the Qt library.
 Each key consists of the group and role name separated by an underscore.
 See below for more information on the color formats used.
 
 See here for more information about
-`groups <https://doc.qt.io/qt-5/qpalette.html#ColorGroup-enum>`__ and
-`roles <https://doc.qt.io/qt-5/qpalette.html#ColorRole-enum>`__.
+`groups <https://doc.qt.io/qt-6/qpalette.html#ColorGroup-enum>`__ and
+`roles <https://doc.qt.io/qt-6/qpalette.html#ColorRole-enum>`__.
 
 .. _customize-map-display:
 
@@ -94,14 +89,8 @@ to the settings directory to override the default styles.
 
 See chapter :doc:`FILES` for settings locations on different operating systems.
 
-Note that your current ``little_navmap_mapstyle.ini`` is automatically backed up after updating
-*Little Navmap*.
-
-.. VERSION_NUMBER_TODO update branch in link
-
-Download the file from
-`GitHub - little_navmap_mapstyle.ini <https://raw.githubusercontent.com/albar965/littlenavmap/release/3.0/resources/config/little_navmap_mapstyle.ini>`__
-and copy this to the settings directory.
+Download the stock file from
+`GitHub - little_navmap_mapstyle.ini <https://github.com/albar965/littlenavmap/blob/release/3.2/resources/config/little_navmap_mapstyle.ini>`__ .
 
 The file allows to customize various aspects of the map display and is currently
 limited to colors and pens. Most key names are self explaining. See
@@ -169,10 +158,8 @@ Level Configuration
 
 Labels, symbols and zoom layer settings can be changed in the file ``maplayers.xml``.
 
-.. VERSION_NUMBER_TODO update branch in link
-
 You can download the map layer configuration here:
-`GitHub - maplayers.xml <https://raw.githubusercontent.com/albar965/littlenavmap/release/3.0/resources/config/maplayers.xml>`__ .
+`GitHub - maplayers.xml <https://raw.githubusercontent.com/albar965/littlenavmap/release/3.2/resources/config/maplayers.xml>`__ .
 
 Put a copy of this file into the *Little Navmap* settings directory
 (``C:\Users\YOURUSERNAME\AppData\Roaming\ABarthel\`` on Windows) to override the stock settings.
@@ -189,12 +176,8 @@ See the comments inside the file for more explanations.
 Icons
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-.. VERSION_NUMBER_TODO update branch in link
-
 To change an icon download it from the GitHub source repository
-`GitHub - Icon Resources <https://github.com/albar965/littlenavmap/tree/release/3.0/resources/icons>`__
-or download a Zip archive containing all the stock icons here
-`Little Navmap - Downloads - Customization <https://www.littlenavmap.org/downloads/Customization/>`__.
+`GitHub - Icon Resources <https://github.com/albar965/littlenavmap/tree/release/3.2/resources/icons>`__.
 
 See below for information and file prefixes to identify the icons.
 
@@ -206,8 +189,7 @@ The formats are limited to PNG, JPG, GIF and SVG (`Scalable Vector Graphics (SVG
 where advanced graphics effects like textures will not work.
 
 You can use the free vector drawing program
-`Inkscape <https://inkscape.org>`__ to edit SVG icons. Restart *Little
-Navmap* to see the changes.
+`Inkscape <https://inkscape.org>`__ to edit SVG icons. Restart *Little Navmap* to see the changes.
 
 .. _customize-aircraft-icons:
 
@@ -219,6 +201,16 @@ User, AI and multiplayer aircraft icons are prefixed with ``aircraft_``.
 
 All icons for user, AI/multiplayer aircraft, helicopters and ships are
 stored in the program but can be overloaded by the user.
+
+The suffixes are chosen by vehicle type, status (ground or airborne) and
+user or AI/multiplayer. The icon is for airborne vehicles if ``ground``
+is missing and for AI/multiplayer vehicles if ``user`` is missing.
+
+All aircraft not suffixed with ``..._user.svg`` and not suffixed with ``..._online.svg`` are AI aircraft.
+
+Suffix ``user`` is user aircraft.
+Suffix ``online`` is VATSIM, IVAO and others.
+Others are AI.
 
 The icons are:
 
@@ -258,11 +250,6 @@ Only used in X-Plane:
 -  ``aircraft_frigate_ground.svg``
 -  ``aircraft_frigate_ground_user.svg``
 -  ``aircraft_frigate_user.svg``
-
-The suffixes are chosen by vehicle type, status (ground or airborne) and
-user or AI/multiplayer. The icon is for airborne vehicles if ``ground``
-is missing and for AI/multiplayer vehicles if ``user`` is missing. For
-historical reasons all icons are prefixed with ``aircraft``.
 
 .. _customize-userpoint-icons:
 

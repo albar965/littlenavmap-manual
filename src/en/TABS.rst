@@ -38,9 +38,8 @@ Mouse actions
 
 -  Click and drag a tab to move it.
 -  Double click a tab to close it.
--  Right click a tab to open the context menu.
+-  Right-click a tab to open the context menu.
 -  Use the mouse wheel above a tab bar to cycle between tabs.
-
 
 .. figure:: ../images/tabs.jpg
   :scale: 50%

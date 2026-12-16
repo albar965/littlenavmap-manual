@@ -17,7 +17,7 @@ Procedures can be filtered by runway, name and type.
 Right-click on a procedure or a procedure leg to show a context menu.
 
 Use the context menu item :ref:`delete-selected-legs` of the flight plan table or the map context menu
-item :ref:`delete-from-flight-plan` to remove procedures from a flight plan.
+item :ref:`delete-feature` to remove procedures from a flight plan.
 
 Procedure legs are highlighted in red if one or more navaids could not
 be resolved. A warning dialog will be shown if you try to add this
@@ -29,7 +29,7 @@ names are slightly modified. However, this does not apply to procedures
 from a Navigraph or X-Plane scenery database.
 
 All information in the procedure search tab reloaded on startup if the setting ``Restore information window content``
-is enabled on the page :ref:`options-startup-and-updates` in options. The information is also kept when
+is enabled on the page :ref:`options-page-startupandupdates` in options. The information is also kept when
 switching between simulators in the :ref:`scenery-library-menu`, provided the airport exists and has procedures
 in the selected simulator database.
 
@@ -184,7 +184,7 @@ You can also click the button :ref:`clear-selection-button-procs` |Clear Selecti
 
   Previewing a SID at LIPO with tooltip information on procedure and related waypoint.
   The preview also uses the ``Transparent line`` setting for flight plans in the options dialog
-  on page :ref:`options-map-flight-plan`. *Click image to enlarge.*
+  on page :ref:`options-page-mapflightplan`. *Click image to enlarge.*
 
 .. _procedure-tree:
 
@@ -357,7 +357,7 @@ departure or destination airport of the current flight plan.
 A :doc:`RUNWAYSELECTION` dialog might pop up for SID or STAR procedures which are applicable for more than one runway.
 
 Use the context menu of the flight plan table or the map to remove procedures. See
-:ref:`delete-selected-legs` and :ref:`delete-from-flight-plan`.
+:ref:`delete-selected-legs` and :ref:`delete-feature`.
 
 If a transition is selected, the corresponding procedure (approach, SID
 or STAR) is added or replaced as well.
@@ -403,7 +403,7 @@ Same as :ref:`show-information-map` in map context menu.
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Show the airport on the map. The zoom distance can be changed in the options
-dialog on the page :ref:`options-map-navigation`.
+dialog on the page :ref:`options-page-mapnavigation`.
 
 .. _show-in-search-procs:
 
@@ -432,7 +432,7 @@ preview from the map context menu (right click on a navaid) or the :ref:`procedu
 
   Previewing all SID at LIPO from runway 14. Context menu open to add SID and airport as departures.
   The preview also uses the ``Transparent line`` setting for flight plans in
-  the options dialog on page :ref:`options-map-flight-plan`. *Click image to enlarge.*
+  the options dialog on page :ref:`options-page-mapflightplan`. *Click image to enlarge.*
 
 
 Follow Selection

@@ -39,7 +39,7 @@ You have to use :ref:`search-result-table-view-context-menu`,
 
 .. note::
 
-  You can exit *Little Navmap* without saving the current plan. All will be restored on next startup.
+  You can exit *Little Navmap* without saving the current plan. The flight plan will be restored on next startup.
   See :ref:`load-last-flight-plan` for more information and how to disable this behavior.
 
 .. note::
@@ -50,7 +50,8 @@ You have to use :ref:`search-result-table-view-context-menu`,
   This is the same as selecting a departure airport and then using the function :ref:`select-a-start-position-for-departure`
   in menu ``Flight Plan``.
 
-  This function can be disabled in options on page :ref:`options-files`.
+  This function can be disabled in options on page :ref:`options-page-simulatoraircraft` in section
+  ``While flying - Flight Plan Table``.
 
 .. _open-flight-plan:
 
@@ -72,16 +73,16 @@ The file type is determined by content and not file extension. See :doc:`FLIGHTP
 Additionally other supported file formats can be loaded:
 
 - LNMPERF: Aircraft performance files. See :doc:`AIRCRAFTPERF` for more information.
+- LNMMARKER: Map Marker (range rings, measurement lines and more) files. See :doc:`MAPMARKER` for more information.
 - LNMLAYOUT: Saved window layouts LNMLAYOUT. See :doc:`LAYOUT` or :doc:`DOCKWINDOWS`.
 - GPX: Saved user aircraft trails. See :doc:`AIRCRAFTTRAIL`.
 
-An opened flight plan file will be reloaded on start up (reload and centering can be switched off
-in the options dialog on page :ref:`options-startup-and-updates` and :ref:`user-interface`).
-
 You can also drag and drop files from a file manager like Windows
 Explorer or macOS Finder into the *Little Navmap* main window to load
-them. Single flight plan files of all allowed formats as well as aircraft performance files
-are accepted.
+them. All of the above types are recognized.
+
+An opened flight plan file will be reloaded on startup (reload and centering can be switched off
+in the options dialog on page :ref:`options-page-startupandupdates` and :ref:`user-interface`).
 
 *Little Navmap* has to guess or correct the cruise altitude if it is invalid or cannot be read from the flight plan.
 This is needed to avoid restriction violations and resulting error messages in the :ref:`flight-plan-table-err-footer`.
@@ -133,7 +134,7 @@ Recent Flight Plans
 Shows all recently loaded flight plans for quick access. You can clear
 the list by selecting ``Clear Menu``.
 
-*Little Navmap* will show an error message if you try to load a deleted file.
+*Little Navmap* will show an error message and remove the menu entry if you try to load a deleted file.
 
 .. _save-flight-plan:
 
@@ -147,7 +148,7 @@ Navmap*. Disabled if flight plan is empty.
 destination or any other value used in the flight plan name has changed. This helps to avoid
 overwriting LNMPLN files with wrong plans after reversing direction, for example.
 
-You can disable this behavior in the options dialog on page :ref:`options-files` by deselecting
+You can disable this behavior in the options dialog on page :ref:`options-page-files` by deselecting
 :ref:`flight-plan-avoid-overwrite`.
 
 .. tip::
@@ -176,7 +177,7 @@ See :ref:`flight-plan-formats-lnmpln` for information about this format.
 *Little Navmap* which means that all further saves will go into the new
 LNMPLN file.
 
-*Little Navmap* proposes a new file name based on the pattern set in options on page :ref:`options-files`.
+*Little Navmap* proposes a new file name based on the pattern set in options on page :ref:`options-page-files`.
 
 .. tip::
 
@@ -219,6 +220,16 @@ MSFS flight plans can be saved to and loaded from any location but the default d
 - Steam installation: ``C:\Users\USER\AppData\Roaming\Microsoft Flight Simulator 2024\LocalState``
 
 See also :doc:`FLIGHTPLANFMT` and :ref:`flight-plan-formats-msfs-pln`.
+
+.. note::
+
+  - Start MSFS 2024 and wait until you see the opening screen.
+  - Do *not* start the flight yet
+  - Open the EFB
+  - Scroll all way down inside the EFB
+  - Select "load flight plan"
+  - Then send the plan to the avionics.
+
 
 .. _export-msfs-flight-plan:
 
@@ -327,13 +338,13 @@ Load Aircraft Trail from GPX
 '''''''''''''''''''''''''''''''
 
 Loads and replaces the current aircraft trail after asking the user. Routes in the GPX file are ignored.
-GPX track is centered after loading if enabled in options on page :ref:`options-files`.
+GPX track is centered after loading if enabled in options on page :ref:`options-page-files`.
 See :doc:`AIRCRAFTTRAIL` for more information.
 
 .. note::
 
   This saves the currently stored trail which can be longer than the trail visible on the map window.
-  The maximum length of the visible trail can be changed in options on page :ref:`options-map-aircraft-trail`.
+  The maximum length of the visible trail can be changed in options on page :ref:`options-page-mapaircrafttrail`.
 
 .. _append-gpx:
 
@@ -341,7 +352,7 @@ Append Aircraft Trail from GPX
 '''''''''''''''''''''''''''''''
 
 Loads and appends to the current aircraft trail. Routes in the GPX file are ignored.
-GPX track is centered after loading if enabled in options on page :ref:`options-files`.
+GPX track is centered after loading if enabled in options on page :ref:`options-page-files`.
 See :doc:`AIRCRAFTTRAIL` for more information.
 
 .. _export-gpx:
@@ -368,7 +379,7 @@ See :doc:`AIRCRAFTTRAIL` for more information.
   Do not forget to clear the aircraft trail (``Map`` -> :ref:`delete-aircraft-trail` or ``File`` -> :ref:`reset-for-new-flight`)
   before a flight to avoid
   old trail segments in the exported GPX file. Or, disable the reloading
-  of the trail in the options dialog on page :ref:`options-startup-and-updates`.
+  of the trail in the options dialog on page :ref:`options-page-startupandupdates`.
 
 
 Export Flight Plan to Other Formats
@@ -400,7 +411,14 @@ a web browser. Icons are embedded in the page. Disabled if flight plan is empty.
 The exported file will reflect changes of the flight plan table view like
 column order. Columns which are hidden or shrunk to minimum width are excluded.
 
+.. _export-flight-plan-as-csv:
 
+Export Flight Plan as CSV
+'''''''''''''''''''''''''''''''
+
+Saves the complete flight plan table with columns in the default order and including hidden columns. Disabled if flight plan is empty.
+
+See :ref:`flight-plan-formats-csv` for a format description.
 
 .. _flight-plan-export-vpilot:
 
@@ -508,9 +526,9 @@ See :doc:`ROUTEEXPORTALL` for details.
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Allows addition of one or more Google Earth KML or KMZ files to the map
-display. All added KML or KMZ files will be reloaded on start up. Reload
+display. All added KML or KMZ files will be reloaded on startup. Reload
 and centering can be switched off in the options dialog on
-pages :ref:`options-startup-and-updates` and :ref:`options-files`.
+pages :ref:`options-page-startupandupdates` and :ref:`options-page-files`.
 
 Due to the variety of KML files it is not guaranteed that all files will
 show up properly on the map.
@@ -597,20 +615,19 @@ Exits the application. Will ask for confirmation if there are unsaved files.
 Flight Plan Menu
 ~~~~~~~~~~~~~~~~
 
-Flight Plan
-^^^^^^^^^^^
+Toggle Flight Plan
+^^^^^^^^^^^^^^^^^^^^
 
-Opens and raises the flight planning dock window and flight plan tab.
+Toggle the flight planning dock window and flight plan tab.
 Also activates the flight plan table for quick navigation. Same as
 ``Window`` -> ``Shortcuts`` -> ``Flight Plan`` or pressing ``F7``.
 
-See :ref:`shortcuts-main-window` for
-a full list or shortcuts.
+See :ref:`shortcuts-main-window` for a full list or shortcuts.
 
-Fuel Report
-^^^^^^^^^^^
+Toggle Fuel Report
+^^^^^^^^^^^^^^^^^^^^^^
 
-Opens and raises the flight planning dock window and Fuel Report tab.
+Toggle flight planning dock window and fuel report tab.
 Same as ``Window`` -> ``Shortcuts`` -> ``Fuel Report`` or pressing
 ``F8``.
 
@@ -630,8 +647,8 @@ The undo information is cleared when restarting *Little Navmap*.
 |Select a Start Position for Departure| Select a Start Position
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Select a parking spot (airport center, gate, ramp, fuel box), a runway or a helipad as a start position at the departure airport. A parking
-position can also be selected in the map context menu item :ref:`set-as-flight-plan-departure`
+Select a parking spot (airport center, gate, ramp, fuel box), a runway end or a helipad as a start position at the departure airport. A parking
+position or a runway end can also be selected in the map context menu item :ref:`set-as-flight-plan-departure`
 when right-clicking on the center of a parking position. If no position is selected
 the airport center is automatically selected as a start position.
 
@@ -642,10 +659,10 @@ See :doc:`PARKINGPOSITION` for more information.
 |Select Departure Runway| Select Departure Runway or Procedure
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Same as :ref:`set-departure-runway-map` in the map context menu. Only active if the current flight plan has a departure airport.
+Same as :ref:`set-as-flight-plan-departure` in the map context menu. Only active if the current flight plan has a departure airport.
 See more about this in chapter :doc:`CUSTOMPROCEDURE`.
 
-The button ``Show Departure Procedures`` jumps directly to :doc:`SEARCHPROCS`
+The button ``Ok and Show Departure Proc.`` confirms the selection, applies it and jumps directly to :doc:`SEARCHPROCS`
 where you can view and select a SID.
 
 .. _select-destination-runway:
@@ -653,29 +670,21 @@ where you can view and select a SID.
 |Select Destination Runway| Select Destination Runway or Procedures
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Same as :ref:`set-destination-runway-map` in the map context menu. Only active if the current flight plan has a departure airport.
+Same as :ref:`set-as-flight-plan-destination` in the map context menu. Only active if the current flight plan has a departure airport.
 See more about this in chapter :doc:`CUSTOMPROCEDURE`.
 
-The button ``Show Arrival Procedures`` jumps directly to :doc:`SEARCHPROCS`
+The button ``Ok and Show Arrival Proc.`` confirms the selection, applies it and jumps directly to :doc:`SEARCHPROCS`
 where you can view and select a STAR or an approach.
-
-
-.. _edit-flight-plan-on-map:
-
-|Edit Flight Plan on Map| Edit Flight Plan on Map
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Toggles the flight plan click-and-drag edit mode on the map. See :doc:`MAPFPEDIT`.
 
 .. _calculate-flight-plan:
 
 |Calculate Flight Plan| Flight Plan Calculation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Opens the flight plan calculation dialog window which allows to automatically generate a flight plan by various criteria.
+Opens the flight plan calculation dialog window where a flight plan route can be  automatically calculated by various criteria.
 The window is pulled into foreground if already open.
 
-The altitude from the current flight plan is transferred to the calculation window but not vice versa.
+Note that the altitude from the current flight plan is transferred to the calculation window but not vice versa.
 
 See chapter :doc:`ROUTECALC` for more information.
 
@@ -730,7 +739,7 @@ the nearest even 1,000 ft (or meter) for westerly flight plans or odd
 1,000 ft (or meter) for easterly flight plans. Adds 500 ft for VFR
 flight plans.
 
-The rule can be changed in the options on page :ref:`options-flight-plan`.
+The rule can be changed in the options on page :ref:`options-page-flightplan`.
 
 .. _new-flight-plan-from-description:
 
@@ -748,14 +757,14 @@ that also allows to modify the current flight plan or enter a new one.
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Copies the route description of the current flight plan to the clipboard
-using the current settings from :doc:`ROUTEDESCR`.
+using the current settings from dialog window :doc:`ROUTEDESCR`.
 
 .. _download-tracks-startup:
 
 Download Oceanic Tracks on Startup
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Downloads tracks immediately and instructs *Little Navmap* download tracks on startup.
+Downloads NAT tracks immediately and instructs *Little Navmap* download tracks on startup.
 
 See :doc:`TRACKS` for more information.
 
@@ -769,7 +778,7 @@ Downloads NAT tracks.
 Tracks are shown on the map and a message is shown in the :doc:`STATUSBAR` once the download is finished.
 
 Tracks are removed when closing the program. Use the function ``Download Tracks on Startup``
-above to always have tracks available.
+above to always have the latest tracks available.
 
 See :doc:`TRACKS` for more information.
 
@@ -779,6 +788,7 @@ Delete Oceanic Tracks
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Remove downloaded Oceanic and other tracks from the track database.
+Note that this can cause warning and error messages in flight plans using tracks.
 
 .. =======================================================================================================================
 .. =======================================================================================================================
@@ -789,27 +799,27 @@ Remove downloaded Oceanic and other tracks from the track database.
 Search Menu
 ~~~~~~~~~~~~~~~~
 
-This provides a shortcut to jump to the respective search window and tabs.
+This provides shortcuts toggle the respective search window and tabs on and off.
 See :doc:`SEARCH` for more general information about airport, navaid and other search functions.
 
-Airport Search and Navaid Search
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Toggle Airport Search and Toggle Navaid Search
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 See :doc:`SEARCH` for general information about these two search tabs.
 
-Procedure Search
-^^^^^^^^^^^^^^^^^^^^^
+Toggle Procedure Search
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 See :doc:`SEARCHPROCS` for more information about procedure search and display as well as
 :doc:`APPROACHES` for general information about SID, STAR and approaches.
 
-Userpoint Search
-^^^^^^^^^^^^^^^^^^^^^
+Toggle Userpoint Search
+^^^^^^^^^^^^^^^^^^^^^^^^
 
 See :doc:`USERPOINT` for more information about userpoints.
 
-Logbook Search
-^^^^^^^^^^^^^^^^^^^^^
+Toggle Logbook Search
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 See :doc:`LOGBOOK` for more information about the logbook.
 
@@ -830,7 +840,7 @@ It will show the map using the saved position and zoom distance. The center of t
 
 Note that the symbol is only an indicator for the home view center position and does not have any context menu or mouse actions attached.
 
-The symbol cannot be hidden. Set it at a remote position if you like to hide it.
+The symbol can be hidden in menu ``View`` -> :ref:`view-home`.
 
 .. _goto-user-aircraft:
 
@@ -852,20 +862,33 @@ Centers the whole flight plan on the map.
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Go to the center point used for distance searches. See :ref:`set-center-for-distance-search`.The
-center for the distance search is highlighted by a |Distance Search
-Symbol| symbol.
+center for the distance search is highlighted by a |Distance Search Symbol| symbol.
 
-The center symbol cannot be hidden. Set it at a remote position if you like to hide it.
-
+The symbol can be hidden in menu ``View`` -> :ref:`view-distance-center`.
 
 .. _jump-coordinates:
 
-|Jump to Coordinates| Jump to Coordinates
+|Jump to Coordinates| Go to Coordinates
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Opens a dialog allowing to place the map at the given coordinates at the given zoom distance.
 
 See :doc:`JUMPCOORDINATE` about the dialog and :doc:`COORDINATES` about the accepted formats.
+
+.. _go-to-last-trail:
+
+|Go to Last Trail| Go to last User Aircraft Trail Position
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Move the map to the last flown position of the user aircraft trail.
+See :doc:`AIRCRAFTTRAIL` for more information about the user aircraft trail.
+
+.. _view-map-drag-and-drop:
+
+|Map Drag and Drop Edit| Map Drag and Drop Edit Mode
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Toggles the map drag and drop edit mode. See :doc:`MAPFPEDIT`.
 
 .. _center-aircraft:
 
@@ -909,55 +932,7 @@ in the window :doc:`SEARCHPROCS`.
 
 Use this to get a clean view of the map while flying.
 
-.. _remove-range-rings:
-
-|Remove all Range Rings| Remove all Range Rings
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Removes the respective user features which are range rings, navaid range rings,
-measurement lines, airport traffic patterns, user placed MSA diagrams and user holdings from the map.
-
-This cannot be undone.
-
-A warning dialog is shown before removing the user features.
-
-The options are disabled if the respective features are not present the map.
-
-See also :doc:`RANGERINGS`.
-
-.. _remove-measurement-lines:
-
-|Remove all Measurement Lines| Remove all Measurement Lines
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-See also :doc:`MEASURE`.
-
-.. _remove-traffic-patterns:
-
-|Remove all Traffic Patterns| Remove all Traffic Patterns
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-See also :doc:`TRAFFICPATTERN`.
-
-.. _remove-traffic-holdings:
-
-|Remove all Holdings| Remove all Holdings
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-See also :doc:`HOLD`.
-
-.. _remove-traffic-msa-diagrams:
-
-|Remove all MSA Diagrams| Remove all MSA Diagrams
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-See also :doc:`MSA`.
-
 .. _map-details:
-.. _more-details:
-
-|More Details| More Details
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. _default-details:
 
@@ -966,9 +941,10 @@ See also :doc:`MSA`.
 
 This resets the map detail as well as the label detail level back to default.
 
+.. _more-details:
 .. _less-details:
 
-|Less Details| Less Details
+|More Details| More Details and |Less Details| Less Details
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Increases or decreases the detail level for the map. More details means
@@ -999,14 +975,10 @@ The detail level is shown in the :doc:`STATUSBAR`. Range is -2 for least detail 
 .. _map-label-details:
 
 .. _more-label-details:
-
-|More Label Details| More Map Labels
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
 .. _less-label-details:
 
-|Less Label Details| Less Map Labels
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+|More Label Details| More Map Labels and |Less Label Details| Less Map Labels
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 These change the number and size of map labels. More means
 more labels, increased label sizes and more information in the labels.
@@ -1028,6 +1000,120 @@ The label level has a range is -5 for least and smallest labels to +5 for bigges
 .. =======================================================================================================================
 .. =======================================================================================================================
 
+.. _markers-menu:
+
+Markers Menu
+~~~~~~~~~~~~~~
+
+This menu contains all file operations for markers like measurement lines, range rings, holdings and more.
+
+See chapter :doc:`MAPMARKER` for more information.
+
+.. _markers-menu-load:
+
+Load Markers
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Load map markers from a LNMMARKER file. A dialog windows allows to select which marker types are
+loaded from the file.
+
+This will overwrite the current markers.
+
+.. _markers-menu-load-append:
+
+Load and append Markers
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Load map markers from a LNMMARKER file and add them to the current markers on the map.
+A dialog windows allows to select which marker types are
+loaded and added to the map.
+
+.. _markers-menu-save:
+
+Save Markers
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Saves all markers currently on the map to a LNMMARKER file. Note that all types are saved,
+
+.. _markers-menu-recent:
+
+Recent Marker Files
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Shows all recently loaded marker files for quick access. You can clear the list by selecting ``Clear Menu``.
+
+*Little Navmap* will show an error message if you try to load a deleted file.
+
+.. _remove-all-map-markers:
+
+|Remove all Map Markers| Delete all Markers
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Deletes all map markers which are range rings, navaid range rings,
+measurement lines, airport traffic patterns, user placed MSA diagrams and holding markers from the map.
+
+You cannot undo this action. A warning dialog is shown before removing the user features.
+The option is disabled if there are no map markers.
+
+.. _remove-range-rings:
+
+|Remove all Range Rings| Delete all Range Rings
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Delete all range rings and navaid range rings from the map.
+
+You cannot undo this action. A warning dialog is shown before removing the user features. The option is disabled if there are no range rings.
+
+See also :doc:`RANGERINGS`.
+
+.. _remove-measurement-lines:
+
+|Remove all Measurement Lines| Delete all Measurement Lines
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Delete all measurement lines from the map.
+
+You cannot undo this action. A warning dialog is shown before removing the user features. The option is disabled if there are no measurement lines.
+
+See also :doc:`MEASURE`.
+
+.. _remove-traffic-patterns:
+
+|Remove all Traffic Patterns| Delete all Traffic Patterns
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Deletes all airport traffic patterns from the map.
+
+You cannot undo this action. A warning dialog is shown before removing the user features. The option is disabled if there are no traffic patterns.
+
+See also :doc:`TRAFFICPATTERN`.
+
+.. _remove-holdings:
+
+|Remove all Holdings| Delete all Holdings
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Deletes all holding markers from the map.
+
+You cannot undo this action. A warning dialog is shown before removing the user features. The option is disabled if there are no holdings.
+
+See also :doc:`HOLD`.
+
+.. _remove-msa-diagrams:
+
+|Remove all MSA Diagrams| Delete all MSA Diagrams
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Deletes all user placed MSA diagrams from the map.
+
+You cannot undo this action. A warning dialog is shown before removing the user features. The option is disabled if there are no MSA diagrams.
+
+See also :doc:`MSA`.
+
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
+
 .. _view-menu:
 
 View Menu
@@ -1041,7 +1127,7 @@ View Menu
 Resets all map display settings which can be changed in the menu ``View`` back to default. This covers the map theme,
 the map projection and all detail levels.
 
-Disabling the setting ``Load the map display saved settings`` on the options page :ref:`options-startup-and-updates`
+Disabling the setting ``Load the map display saved settings`` on the options page :ref:`options-page-startupandupdates`
 will reset all view settings back to default after each restart.
 
 .. _airports-menu:
@@ -1050,15 +1136,16 @@ Airports
 ^^^^^^^^^^^^^^^^^^^
 
 This sub-menu has an equivalent button |Airport Menu| on the toolbar containing the same items as
-this sub-menu. The toolbar buttons additionally allows to limit the display of airports to a minimum runway length.
-The drop down menu of the toolbar button can be torn off by clicking on the dashed line in the menu (:ref:`tear-off-menu`).
+this sub-menu. The toolbar buttons additionally allow to limit the display of airports to a minimum
+and a maximum runway length. The drop down menu of the toolbar button can be torn off by clicking
+on the dashed line in the menu (:ref:`tear-off-menu`).
 
 Note that airports might be hidden on the map depending on zoom distance and airport type.
 
 ILS and GLS/RNP feathers are hidden with the related airports too.
 
 Display, labels and airport diagram features can be
-changed in options on the pages :ref:`options-map-display` and :ref:`options-map-labels`.
+changed in options on the pages :ref:`options-page-mapdisplayairports`.
 
 .. _add-on:
 
@@ -1070,13 +1157,13 @@ See :ref:`add-on-no-override`, :ref:`add-on-override-zoom`, :ref:`add-on-overrid
 :ref:`show-only-add-on-airports` for information and examples of the related functions.
 
 Add-on airports are highlighted with a yellow ring which is independent of these filter functions.
-You can disable the yellow ring in the options dialog on page :ref:`options-map-display` by deselecting ``Highlight add-on airports``.
+You can disable the yellow ring in the options dialog on page :ref:`options-page-mapdisplayairports` by deselecting ``Highlight add-on airports``.
 
 You can also mark airports as add-on using the map context menu :ref:`mark-airport-addon-map` which will overlay an
 userpoint over the airport. Note that this userpoint will not adhere to the filters mentioned here.
 
 Further add-on related scenery library functions to exclude add-ons from recognition can be found in options on page
-:ref:`options-scenery-library-database`.
+:ref:`options-page-scenerylibrarydatabase`.
 
 .. _show-airports:
 
@@ -1145,7 +1232,7 @@ Show airports that have no runways but only helipads or are marked as a heliport
 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 
 Show empty airports. This button or menu item might be disabled
-depending on settings in the options dialog on page :ref:`options-map`.
+depending on settings in the options dialog on page :ref:`options-page-mapdisplayairports`.
 The status of this button is combined with the other airport
 buttons. This means, for example: You have to enable soft surfaced
 airport display and empty airports to see empty airports having only
@@ -1167,7 +1254,7 @@ X-Plane 11 and 3D airports
 The function can be extended to X-Plane 11 airports which are not marked as
 ``3D``. This can be done by checking
 ``X-Plane 11 2D airports are shown as empty`` in the options
-dialog on page :ref:`options-map`. All airports not being marked as
+dialog on page :ref:`options-page-mapdisplayairports`. All airports not being marked as
 ``3D`` will be shown in gray on the map and can be hidden like described
 above if enabled.
 
@@ -1180,7 +1267,7 @@ it may be a fully constructed major airport.
 
 .. note::
 
-  This function is disabled for X-Plane 12 since the 3D airport flag is broken there.
+  This function is disabled for X-Plane 12 since the 3D airport flag is not reliable there.
   Major airports like KSEA, KORD or EDDF do not have this flag set.
 
 .. _not-lighted:
@@ -1277,7 +1364,7 @@ Navaids
 
 Show or hide these navaids on the map. Navaids might be hidden on the map depending on zoom distance.
 
-Display and labels can be changed in options on the pages :ref:`options-map-display` and :ref:`options-map-labels`.
+Display and labels can be changed in options on the pages :ref:`options-page-mapdisplayfeatures` and :ref:`options-page-mapoptions`.
 
 .. note::
 
@@ -1371,14 +1458,14 @@ See :doc:`MSA` for more information.
 |Show Victor Airways| Show Low Airways
 '''''''''''''''''''''''''''''''''''''''''
 
-Toggles display of low airways (also Victor) and the attached waypoints.
+Toggles display of low altitude airways and the attached waypoints.
 
 .. _show-jet-airways:
 
 |Show Jet Airways| Show High Airways
 '''''''''''''''''''''''''''''''''''''''''''''''''''
 
-Toggles display of high airways (also Jet) and the attached waypoints.
+Toggles display of high altitude airways and the attached waypoints.
 
 .. _show-tracks:
 
@@ -1402,7 +1489,7 @@ Airspace data sources can be selected in menu ``Scenery Library`` -> :ref:`airsp
 
 The dropdown menu of the toolbar buttons can be torn off (:ref:`tear-off-menu`).
 
-Airspace display and labels can be changed in options on the pages :ref:`options-map-display` and :ref:`options-map-labels`.
+Airspace display and labels can be changed in options on the pages :ref:`options-page-mapdisplayfeatures` and :ref:`options-page-mapoptions`.
 
 .. figure:: ../images/airspacestoolbar.jpg
   :scale: 30%
@@ -1490,42 +1577,57 @@ Show or hide center, tower, mode C and other airspaces.
 
 .. _user-features:
 
-User Features
+Markers
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-The menu item has an equivalent button |User Features| on the map options toolbar.
-The dropdown menu of the toolbar button can be torn off (:ref:`tear-off-menu`).
+Marker visibility can also be toggled with the toolbar button |User Features|.
 
-The previous selection state is restored by clicking the ``All User Features`` or ``No User Features`` items a second time in
+The previous selection state is restored by clicking the ``All Markers`` or ``No Markers`` items a second time in
 the toolbar button dropdown menu.
+
+.. _view-home:
+
+|Goto Home| Show Home View Marker
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Toggles the symbol for the center of the home area (|Home Symbol|)
+that was set using :ref:`set-home` in the sub-menu ``More`` in the map context menu.
+
+.. _view-distance-center:
+
+|Go to Center for Distance Search| Show Distance Search Center Marker
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Toggles the symbol for center point (|Distance Search Symbol|) used for distance searches that was set using
+:ref:`set-center-for-distance-search`.
 
 .. _user-range-rings:
 
 |Range Rings| Range Rings
 ''''''''''''''''''''''''''''''''''''
 
-See also :doc:`RANGERINGS`.
+See below and :doc:`RANGERINGS`.
 
 .. _user-measurement-lines:
 
 |Measurement Lines| Measurement Lines
 ''''''''''''''''''''''''''''''''''''''
 
-See also :doc:`MEASURE`.
+See below and :doc:`MEASURE`.
 
 .. _user-traffic-patterns:
 
 |Traffic Patterns| Traffic Patterns
 ''''''''''''''''''''''''''''''''''''''
 
-See also :doc:`TRAFFICPATTERN`.
+See below and :doc:`TRAFFICPATTERN`.
 
 .. _user-holdings:
 
 |Holdings| Holdings
 ''''''''''''''''''''''''''''''''''''''
 
-See also :doc:`HOLD`.
+See below and :doc:`HOLD`.
 
 .. _user-msa:
 
@@ -1534,14 +1636,7 @@ See also :doc:`HOLD`.
 
 See also :doc:`MSA`.
 
-Hides or shows the respective user features.
-
-The respective option is automatically enabled after a user feature is added to the map.
-
-User features can also be toggled with the toolbar button |User Features|.
-
-The previous selection state is restored by clicking the ``All Userpoints`` or ``No Userpoints`` items a second time in
-the toolbar button dropdown menu.
+Hides or shows the respective map markers. The respective option is automatically enabled after a map marker is added to the map.
 
 .. _map-userpoints:
 
@@ -1554,7 +1649,7 @@ The menu item ``Unknown Types`` shows or hides all types which do not belong to 
 
 The type ``Unknown`` |Unknown| shows or hides all userpoints which are exactly of type ``Unknown``.
 
-User features can also toggled with the toolbar button |Userpoint|.
+Userpoints can also toggled with the toolbar button |Userpoint|.
 
 You can tear off the drop down menu from the toolbar by clicking on the dashed line on top of it.
 
@@ -1648,7 +1743,7 @@ aircraft is on ground (gray border on ground).
 A click on the user aircraft shows more information in the
 ``Simulator Aircraft`` dock window.
 
-More settings to change the map behavior while flying can be found on page :ref:`options-simulator-aircraft` in options.
+More settings to change the map behavior while flying can be found on page :ref:`options-page-simulatoraircraft` in options.
 
 .. _show-aircraft-trail:
 
@@ -1703,7 +1798,7 @@ The endurance can also be seen in :ref:`progress-info` when enabling ``Endurance
 
 Two circles are shown:
 
-#. A a black dotted circle shows the maximum endurance considering reserves around the user aircraft, if enabled.
+#. A a black dotted circle around the user aircraft shows the maximum endurance considering reserves.
    A label suffixed with ``(RSV)`` (reserves) displays endurance in NM and hours/minutes until the fuel level is down to reserves.
    The label turns orange if the endurance is below 45 minutes and to red if endurance is below 30 minutes.
    The endurance is based on fuel on board, current fuel flow and groundspeed considering reserves and contingency as set in the
@@ -1802,7 +1897,7 @@ All aircraft icons can be customized: :ref:`customize-aircraft-icons`.
 
 As :ref:`show-ai-and-multiplayer-aircraft` but shows online network aircraft on the map if enabled. This setting affects all traffic from online
 networks like IVAO, VATSIM or custom networks which can be enabled in the options dialog on page
-:ref:`options-online-flying`.
+:ref:`options-page-onlineflying`.
 
 See :doc:`ONLINENETWORKS` for an overview and :ref:`vehicles-legend` for information on aircraft colors and symbols.
 
@@ -1830,20 +1925,15 @@ the date line) on the map.
 
 A 30, 5 or 1 degree grid is shown depending on zoom distance.
 
-.. _show-map-grid-options:
-
-|Show Map Grid Options| Show Map Grid Options
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Shows a dialog window which allows to configure the map grid colors and labels.
-
 .. _show-country-and-city-names:
 
 |Show Country and City Names| Show Country and City Names
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Show country, city and other points of interest. Availability of these
-options depends on the selected map theme. See :ref:`map-themes` and :ref:`layers-map` for details.
+Show country, city and other points of interest. This function is only available for offline maps.
+See :ref:`map-themes` and :ref:`layers-map` for details.
+
+Note that this function is not related to :doc:`USERPOINT`.
 
 .. _show-mora-grid:
 
@@ -1889,7 +1979,7 @@ explanation of the symbols and :ref:`airport-weather` for more information.
 Wind levels
 ^^^^^^^^^^^^^^^^^^^^^^
 
-Enables or disables wind aloft display for different layers as well as
+Enables or disables the winds aloft forecast display for different layers as well as
 at flight plan waypoints. Select wind data source for display with :ref:`wind-source` below.
 
 See :ref:`high-alt-wind` for an
@@ -1905,7 +1995,7 @@ projections ``Mercator`` and ``Spherical``.
 
 You can change the time source with the ``Sun Shading Time`` menu below.
 The shadow darkness can be changed in the options dialog on page
-:ref:`options-map`.
+:ref:`options-page-mapdisplay`.
 
 Note that offline maps cannot display a sun shadow.
 
@@ -1972,11 +2062,12 @@ Note that some weather sources depend on the selected scenery library. For examp
 
 - **X-Plane 11 scenery selected:** X-Plane 11 ``METAR.rwx`` weather file and ``global_winds.grib`` wind file in the X-Plane 11 base path are loaded.
 - **X-Plane 12 scenery selected:** The directory ``Output/real weather`` in the X-Plane 12 base bath is checked for METAR and wind files.
+  Historical weather from X-Plane 12 is also shown depending on set simulator time.
 
 The same applies to ActiveSky weather files for X-Plane where the files are selected automatically.
 This does not apply to FSX and P3D simulators where the weather is loaded using the simulator connection.
 
-See also on options page :ref:`options-weather-files` for configuration of download addresses and file paths.
+See also on options page :ref:`options-page-weatherfiles` for configuration of download addresses and file paths.
 
 .. important::
 
@@ -1989,7 +2080,7 @@ Airport Weather Source
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Selects the source for the airport weather symbol display on the map.
-See also :ref:`airport-weather` and options page :ref:`options-weather`.
+See also :ref:`airport-weather` and options page :ref:`options-page-weather`.
 
 The selection in this menu also determines the source for runway and procedure
 wind display in :doc:`CUSTOMPROCEDURE` and :doc:`SEARCHPROCS`.
@@ -2012,6 +2103,8 @@ connections is slower and might cause stutters when scrolling.
 
 Display for X-Plane remote connections is not supported except by
 sharing the X-Plane 11 ``METAR.rwx`` weather file or the X-Plane 12 directory ``Output/real weather`` on the network.
+
+Historical weather from X-Plane 12 is shown depending on set simulator time.
 
 Active Sky
 ''''''''''
@@ -2041,7 +2134,7 @@ Wind source
 
 Choose the source for winds aloft forecast data here. This affects the
 calculation of top of descent, top of climb and fuel planning as well as display of wind barbs on the map.
-See also :ref:`wind` and options on page :ref:`options-weather`.
+See also :ref:`wind` and options on page :ref:`options-page-weather`.
 
 A manual wind setting on :ref:`fuel-report` for cruise altitude can also be used. See
 :ref:`aircraft-performance-buttons` on tab ``Fuel Report``.
@@ -2095,10 +2188,10 @@ See :doc:`USERPOINT` for more information on user defined waypoints.
 
 .. _userdata-menu-show-search:
 
-Userpoint Search
-^^^^^^^^^^^^^^^^
+Toggle Userpoint Search
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Raise the dock window ``Search`` and the tab ``Userpoints`` where you
+Toggle the dock window ``Search`` and the tab ``Userpoints`` where you
 can edit, add delete and search user-defined waypoints.
 
 .. _undo-userpoint:
@@ -2231,10 +2324,10 @@ BGL and how to add this to the simulator.
 Logbook Menu
 ~~~~~~~~~~~~
 
-Logbook Search
-^^^^^^^^^^^^^^
+Toggle Logbook Search
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Raise the dock window ``Search`` and the tab ``Logbook`` where you can
+Toggle dock window ``Search`` and the tab ``Logbook`` where you can
 edit, add delete and search logbook entries.
 
 See :doc:`LOGBOOK` for more information.
@@ -2288,14 +2381,6 @@ limited and does not provide enough information to fill all *Little
 Navmap* logbook fields.
 
 See :ref:`import-xplane`.
-
-.. _logbook-convert-userdata:
-
-Convert Log Entries from Userpoints
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Automatically converts all legacy log entries that were collected as
-userpoints and copies them to the new logbook.
 
 .. _logbook-create-entries:
 
@@ -2493,11 +2578,11 @@ will switch over to the newly loaded simulator data.
 Navigraph
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This sub-menu also shows the AIRAC cycle if a Navigraph
+This sub-menu also shows the AIRAC cycle and the end of the validity period if a Navigraph
 database is found in the database directory. Use this indication to verify if an database update was successful.
 See `Little Navmap - Install Navigraph Updates <https://albar965.github.io/littlenavmap_navigraph.html>`__ for installation options if you run into issues.
 
-The right navdata mode is selected automatically per default. See below for more information.
+The correct navdata mode is selected automatically per default. See below for more information.
 
 The recommended selection depends on the simulator setup. *Little Navmap* will show dialog windows
 describing the recommended modes after loading a scenery library database or after selecting :ref:`validate-scenery-library`
@@ -2708,7 +2793,7 @@ Run Web Server
 Starts or stops the internal web server of *Little Navmap*. Access the web page
 using the menu item ``Open Web server Page in Browser`` below.
 
-See chapter :doc:`WEBSERVER` for detailed information and options page :ref:`options-web-server` for configuration options.
+See chapter :doc:`WEBSERVER` for detailed information and options page :ref:`options-page-webserver` for configuration options.
 
 .. _open-webserver:
 
@@ -2721,6 +2806,14 @@ your default browser. The default address is like
 
 This function might not work depending on your network setup.
 Enter the computer name as above manually in your browser if this is the case.
+
+.. _open-webserver-qrcode:
+
+Show Web Server Address as QR Code
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Opens a dialog window showing the web server address as a QR code. You can chose between computer name or IP address.
+Take photo of the QR code with your smartphone or tablet to open the address.
 
 .. _reset-messages:
 
@@ -2743,7 +2836,7 @@ This will reset all options, window layout, dialog layout, aircraft
 trail, map position history and file histories back to default values
 and restart *Little Navmap* after showing a warning dialog.
 
-User features like range rings, traffic patterns, holds as well as
+Map markers like range rings, traffic patterns, holds as well as
 scenery, logbook and userpoint databases are not affected.
 
 A backup copy of the settings file ``little_navmap.ini`` is created in
@@ -2769,6 +2862,8 @@ Manually creates an issue report Zip archive containing all needed files to repr
 
 See chapter :doc:`ISSUEREPORT` for more information.
 
+.. include:: include/SAFEMODE.rst
+
 .. _files-and-directories:
 
 Files and Directories
@@ -2782,16 +2877,7 @@ Open Log File
 Shows the log file ``abarthel-little_navmap.log`` in the default text editor.
 This can be used to track down errors or crashes.
 
-
 See also :ref:`files-log` for details.
-
-.. note::
-
-  **This file combined with** :ref:`files-and-directories-ini` **below is the best way to report an issue.**
-
-  Immediately save this log to another file if you'd like to report problems with *Little Navmap*.
-  The log file might be overwritten if you continue your flight.
-  See :ref:`report-bug` for more information about reporting bugs.
 
 .. _files-and-directories-ini:
 
@@ -2838,7 +2924,6 @@ for more information on copying database files between different computers.
 
 See also :ref:`files-databases` for details about the different database files.
 
-
 .. _files-and-directories-globe:
 
 Show GLOBE offline elevation Data Installation
@@ -2846,6 +2931,33 @@ Show GLOBE offline elevation Data Installation
 
 Opens the installation directory of the offline elevation data.
 See :doc:`GLOBE` for installation instructions.
+
+
+.. _aircraft-progress-display-mapgrid:
+
+|Map Display Options| Show Map Grid Configuration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Shows a dialog window which allows to configure the map grid colors and labels.
+
+
+.. _aircraft-progress-display-help:
+
+|Map Display Options| Show Map Help Overlay Configuration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Configuration for the map help overlay which shows hints on map editing.
+
+See :ref:`overlays-map` and :ref:`map-overlays`.
+
+.. _aircraft-progress-display-overview:
+
+|Map Display Options| Show Overview Map Overlay Configuration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Configuration for the map overview overlay showing a small world map.
+
+See :ref:`overlays-map` and :ref:`map-overlays`.
 
 .. _flight-plan-table-display-options:
 
@@ -2902,6 +3014,8 @@ ICAO search when using ``Airport Search`` or pressing ``F4``. This
 allows to quickly look for an airport or other feature by just pressing
 a function key and entering the ICAO code.
 
+Press a shortcut a second time to close a window.
+
 .. _map-overlays:
 
 Map Overlays
@@ -2910,7 +3024,8 @@ Map Overlays
 Show or hide floating map overlays, like the overview on the top left or
 the compass on the top right corner of the map window.
 
-You can also right click on a map overlay to hide it from the context menu.
+You can also right-click on a map overlay to hide it from the context menu.
+Unlock an overlay from its context menu to allow moving it around on the map.
 
 See also :ref:`overlays-map` for more information about map overlays.
 
@@ -2919,20 +3034,24 @@ See also :ref:`overlays-map` for more information about map overlays.
 Style
 ^^^^^^^^^^^^^^^^
 
-Allows to switch the style of the graphical user interface on the fly. A
-restart is not needed.
+Changes the style of the graphical user interface on the fly.
 
-The user interface styles contain a mode ``Dark`` which can be used for
-flights in a dark environment. You can also dim the map and elevation
-profile display for this style in the options dialog on page
-:ref:`options-map` (scroll down to ``Map dimming in dark style`` at the bottom of the dialog).
+``Select Automatically`` adapts the style of *Little Navmap* to operating system settings being
+dark, bright or custom color settings.
+
+*Little Navmap* detects a dark style automatically and reduces the map brightness accordingly.
+
+The user interface styles also contains a mode ``Dark`` which can be used for
+flights in a dark environment and a bright style ``Fusion``. Both styles are
+independent of system settings.
+
+You can dim the map and elevation
+profile display for dark styles in the options dialog on page
+:ref:`options-page-mapdisplay` (scroll down to ``Map dimming in dark style`` at the bottom of the dialog).
 
 The colors for the styles ``Fusion`` and ``Dark`` can be changed by
 editing configuration files. See :doc:`CUSTOMIZE` for more
 information.
-
-The available styles depend on the operating system except for
-``Fusion`` and ``Dark`` which are always available.
 
 .. _window-layout-open:
 
@@ -2963,7 +3082,12 @@ See :doc:`LAYOUT` for more information.
 Recent Window Layouts
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-List of recently saved or loaded window layout files. Select one to load and apply the layout.
+List of recently saved or loaded window layout files. Select a file to load and apply the layout.
+
+*Little Navmap* can optionally load the layout on top of this list if ``Load Window Layout from last used File``
+on options page :ref:`options-page-startupandupdates` is enabled.
+
+Option to load on top of list.
 
 .. _reset-layout-menu:
 
@@ -2998,8 +3122,8 @@ See :doc:`TABS` for more information on tabs.
 
 .. _fullscreen-menu:
 
-|Fullscreen Map| Fullscreen Map
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+|Fullscreen Map| Toggle Fullscreen Mode
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Maximizes the map window and hides all dock windows as well as the toolbars.
 
@@ -3053,6 +3177,7 @@ windows can still be opened from the toolbar or using keyboard shortcuts.
 Enable this if you'd like to undock windows or drag them around. See :doc:`DOCKWINDOWS` for more information.
 
 .. _main-statusbar-options:
+.. _statusbar:
 
 Statusbar
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -3075,39 +3200,25 @@ You can also hide toolbars in the context menu that appears when right clicking 
 Dock Windows
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Open or close these dock windows. The map dock window cannot be closed.
+Open or close these dock windows.
 The whole dock window stack is closed if a dock window is part of a
 stack. See :doc:`DOCKWINDOWS` for more information about
 stacked dock windows.
 
-Note that the windows ``Flight Plan Calculation`` (:doc:`FLIGHTPLAN`),
-``Flight Plan Route Description`` (:doc:`ROUTEDESCR`) and ``Logbook Statistics`` (:ref:`statistics`)
-cannot be docked into the main window and are independent and do not block the main application.
-
 .. _window-flight-plan:
-
-|Flight Plan| Flight Planning
-'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-
 .. _window-search:
-
-|Search| Search
-'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-
 .. _window-simulator-aircraft:
-
-|Simulator Aircraft| Simulator Aircraft
-'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-
 .. _window-flight-plan-elevation-profile:
-
-|Flight Plan Elevation Profile| Flight Plan Elevation Profile
-'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-
 .. _window-information:
 
-|Information| Information
-'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+|Flight Plan| Flight Planning, |Search| Search, |Simulator Aircraft| Simulator Aircraft, |Flight Plan Elevation Profile| Flight Plan Elevation Profile and |Information| Information
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+The map dock window cannot be closed.
+
+Note that the windows ``Flight Plan Calculation`` (:doc:`FLIGHTPLAN`),
+``Flight Plan Route Description`` (:doc:`ROUTEDESCR`) and ``Logbook Statistics`` (:ref:`statistics`)
+cannot be docked into the main window, are independent and do not block the main application.
 
 .. =======================================================================================================================
 .. =======================================================================================================================
@@ -3197,29 +3308,12 @@ Opens chapter :doc:`MAPDISPLAY` which provides information about the map display
 
 Show the navigation related map legend in the default web browser.
 
-.. _help-contents-offline:
-
-|Help Icon| User Manual (Offline, PDF)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Show the included PDF user manual in the default PDF viewer.
-
-You can install additional language packs for *Little Navmap* which can include a translated PDF manual.
-
-This menu item is only shown if the PDF user manual is present in the directory ``help`` in the installation directory.
-
-You can download the user manual for offline user here: `Little Navmap - User Manuals <https://albar965.github.io/manuals.html>`__
-
 .. _help-faq:
 
 |Help Icon| Frequently asked Questions (Online)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Shows the page `Little Navmap - Frequently asked Questions <https://albar965.github.io/littlenavmap-faq.html>`__ in the web browser.
-
-.. tip::
-
-  Look at the frequently asked questions first if you have a question or problem.
 
 .. _help-downloads:
 
@@ -3242,11 +3336,10 @@ like PDF, ePUB, MOBI and a Zip archive of the HTML user manual.
 
 .. _help-changelog:
 
-|Help Icon| Changelog (Offline, Text)
+|Help Icon| Changelog (Online)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Opens the included file ``CHANGELOG.txt`` in a text editor.
-This file lists all changes made for each release. Refer to this file if you think that a function is missing or has been moved.
+Opens the changelog and release post on Github for this program version.
 
 .. _about-little-navmap:
 
@@ -3275,32 +3368,21 @@ framework <https://www.qt.io>`__ that is used by *Little Navmap*.
 
 .. _donate:
 
-|Donate for this Program| Donate for this Program
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+|Donate for this Program| Support Little Navmap with a Donation
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Opens the donation web page in your default browser.
 
 If you would like to show your appreciation you can donate using PayPal.
 
-Donations are purely optional but greatly appreciated.
+Donations are purely optional but greatly appreciated and keep the development
+of *Little Navmap* running.
 
 |Donate|
 
 .. |Donate| image:: ../images/donate.jpg
   :target: https://albar965.github.io/donate.html
 
-.. _check-updates:
-
-|Check for Updates| Check for Updates
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Allows to manually check for updates. This will also show updates that
-were recently ignored by pressing the ``Ignore this Update`` on the
-notification dialog.
-
-See :doc:`UPDATE` for more information.
-
-.. _statusbar:
 
 
 .. |New Flight Plan| image:: ../images/icon_filenew.png
@@ -3328,6 +3410,7 @@ See :doc:`UPDATE` for more information.
 .. |Select Departure Runway| image:: ../images/icon_runwaydepart.png
 .. |Select Destination Runway| image:: ../images/icon_runwaydest.png
 
+.. |Remove all Map Markers| image:: ../images/icon_routedeleteleg.png
 .. |Remove all Range Rings| image:: ../images/icon_rangeringsoff.png
 .. |Remove all Measurement Lines| image:: ../images/icon_distancemeasureoff.png
 .. |Remove all Traffic Patterns| image:: ../images/icon_trafficpatternoff.png
@@ -3462,8 +3545,9 @@ See :doc:`UPDATE` for more information.
 .. |About Little Navmap| image:: ../images/icon_littlenavmap.png
 .. |About Marble| image:: ../images/icon_marble.png
 .. |About Qt| image:: ../images/icon_qticon.png
-.. |Donate for this Program| image:: ../images/icon_about.png
+.. |Donate for this Program| image:: ../images/icon_donatehelp.png
 .. |Check for Updates| image:: ../images/icon_revert.png
+.. |Go to Last Trail| image:: ../images/icon_aircrafttrailgoto.png
 
 .. |Calculate Flight Plan| image:: ../images/icon_routecalc.png
 .. |User Features| image:: ../images/icon_userfeatures.png
@@ -3480,3 +3564,7 @@ See :doc:`UPDATE` for more information.
 .. |Flight Plan Table Display Options| image:: ../images/icon_settingsroute.png
 .. |Elevation Profile Display Options| image:: ../images/icon_settingsroute.png
 .. |Show Alternate Airports| image:: ../images/icon_alternate.png
+
+.. |Map Display Options| image:: ../images/icon_mapgridconfig.png
+.. |Map Drag and Drop Edit| image:: ../images/icon_mapedit.png
+

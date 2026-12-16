@@ -7,8 +7,8 @@ This chapter explains how to connect with a remote computer across the network t
 
   There is no need to share the scenery library or files of any simulator on the network.
 
-  You do not have to copy the simulator scenery library neither
-  do you have to install a second simulator on the client computer.
+  You do not have to copy the simulator scenery library and
+  there is no need to install a second simulator on the client computer.
 
 .. important::
 
@@ -53,11 +53,11 @@ Copy Databases using Scripts for Windows
 
 The best way to copy a scenery library database from the flying computer to the remote is a batch file or command script.
 
-Share the folder ``C:\Users\YOURUSERNAME\AppData\Roaming\ABarthel\little_navmap_db`` as ``little_navmap_db``
+Share the folder ``C:\Users\YOURUSERNAME\AppData\Roaming\ABarthel\little_navmap_db`` as ``little_navmap_db``
 on the flying computer using Windows Explorer. You can use the script below to create the network share.
 
 Create a command file ``create_little_navmap_share.cmd`` on your flying computer and add the content below.
-Run this script as administrator once to create the share permanently. Right click on the file ``create_little_navmap_share.cmd`` and
+Run this script as administrator once to create the share permanently. Right-click on the file ``create_little_navmap_share.cmd`` and
 select ``Run as Administrator`` in the context menu.
 
 .. code-block:: bat
@@ -105,7 +105,7 @@ Do the following to get access to X-Plane weather files:
 #. Share the weather directories on the flying computer.
    This is either the X-Plane 11 base directory containing the files ``global_winds.grib`` and ``METAR.rwx`` or
    the directory ``Output/real weather`` in the X-Plane 12 installation.
-#. Open the *Little Navmap* options dialog and go to page :ref:`options-weather-files`.
+#. Open the *Little Navmap* options dialog and go to page :ref:`options-page-weatherfiles`.
    Change the path to the network share containing the two X-Plane 11 files or the directory for the X-Plane 12 weather files.
 
 Weather should update automatically in *Little Navmap* once done.
@@ -126,3 +126,7 @@ See the two chapters below for more details:
 
 -  :doc:`RUNNOSIM`: Detailed explanation how to copy scenery library databases to a remote computer without a simulator installation.
 -  :doc:`CONNECT` and chapter :ref:`remote-connection` explains how to connect from a remote computer in detail.
+
+.. note::
+
+  Note that IP addresses can change on reboot depending on router configuration. Always try to use the computer name first.

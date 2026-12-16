@@ -132,15 +132,15 @@ All Airways
 
 Calculation will select any appropriate high or low airways for the route.
 
-High airways (Jet)
+High airways
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Limit calculation to Jet or high altitude airways. Calculation might fail if using a too low cruise altitude.
+Limit calculation to high altitude airways. Calculation might fail if using a too low cruise altitude.
 
-Low airways (Victor)
+Low airways
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Limit calculation to Victor or low altitude airways. Calculation might fail if using a too high cruise altitude.
+Limit calculation to low altitude airways. Calculation might fail if using a too high cruise altitude.
 
 .. _routecalc-rnav:
 

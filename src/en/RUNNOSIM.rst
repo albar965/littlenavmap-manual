@@ -27,8 +27,8 @@ These instructions apply to Windows, macOS and Linux computers equally.
    menu on the flying computer. This will open the directory containing
    the database files in a file manager like Windows Explorer or Apple
    Finder. You will find one or more database file like
-   ``little_navmap_fsx.sqlite``, ``little_navmap_p3dv3.sqlite`` or
-   ``little_navmap_xp11.sqlite``.
+   ``little_navmap_msfs.sqlite``, ``little_navmap_msfs24.sqlite`` or
+   ``little_navmap_xp12.sqlite``.
 #. Exit *Little Navmap* on the flying computer.
 #. Start *Little Navmap* on the client/remote computer and select
    ``Tools`` -> ``Files and Directories`` -> :ref:`files-and-directories-db`.
@@ -45,10 +45,10 @@ These instructions apply to Windows, macOS and Linux computers equally.
 
 X-Plane
   Share flight plan and weather directories for X-Plane across computers and adjust the loading path
-  in the options dialog on page :ref:`options-cache-and-files` for remote setups.
+  in the options dialog on page :ref:`options-page-weatherfiles` for remote setups.
 
-  *Little Navmap* watches the X-Plane 11 ``METAR.rwx`` and ``global_winds.grib`` files as well as the X-Plane 12 ``Output/real weather`` directory for changes and
-  applies updates immediately.
+  *Little Navmap* watches the X-Plane 11 ``METAR.rwx`` and ``global_winds.grib`` files as well as
+  the X-Plane 12 ``Output/real weather`` directory for changes and applies updates immediately.
 
 
 See :ref:`remote-connection` for information about

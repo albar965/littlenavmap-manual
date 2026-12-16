@@ -34,7 +34,7 @@ Airspace Boundaries for Online Flying
 *Little Navmap* normally shows online centers (like towers, departure, ground and more) from IVAO,
 VATSIM or other online services as circles since the boundary geometry is not available for these at first.
 The size of the circles and other settings can be changed in options on page
-:ref:`options-map-online`.
+:ref:`options-page-maponline`.
 
 User airspaces can be used to depict centers using real boundaries. This is done by matching the
 center callsign to a boundary id. See the chapters below for boundary sources.
@@ -70,7 +70,6 @@ IVAO
 '''''''''''''''''''''''''''
 
 IVAO boundaries in JSON format can be downloaded at `Little Navmap Downloads - Airspace Boundaries <https://www.littlenavmap.org/downloads/Airspace%20Boundaries/>`__.
-These files are updated twice a month.
 
 Extract the boundaries into a directory and load them from there into *Little Navmap*.
 
@@ -84,20 +83,13 @@ See :ref:`airspace-source` for more information on airspace sources.
 OpenAir
 '''''''''''''''''''''''''''
 
-*Little Navmap* can read OpenAir airspaces (`OpenAir airspace format <http://www.winpilot.com/UsersGuide/UserAirspace.asp>`__)
+*Little Navmap* can read OpenAir airspaces (`OpenAir airspace format <https://github.com/naviter/seeyou_file_formats/blob/main/OpenAir_File_Format_Support.md>`__)
 from X-Plane or a user defined directory.
 
 Note that the publicly available airspace files can contain errors which
 may prevent the loading of an airspace file. These hard errors are
 reported after loading the scenery library. Other errors only affecting
 single airspaces or the geometry are reported in the log file only.
-
-Additional airspace files can be downloaded from the `OpenAirspace
-Directory <http://www.winpilot.com/openair/index.asp>`__, `Soaring
-Services <http://soaringweb.org/>`__,
-`openAIP <https://www.openaip.net/>`__ or `Luftraumdaten
-Deutschland <https://www.daec.de/fachbereiche/luftraum-flugbetrieb/luftraumdaten>`__,
-for example.
 
 Airspace files must have a ``.txt`` extension and are loaded from the
 following directories by *Little Navmap*:
@@ -110,8 +102,8 @@ used. Special characters like umlauts or accents are not displayed
 correctly in names if the encoding is not correct. All other
 functionality is unaffected.
 
-You can convert the files using any advanced editor like
-`Notepad++ <https://notepad-plus-plus.org/>`__ for example.
+You can convert the files using advanced editors like
+`Notepad++ <https://notepad-plus-plus.org/>`__ or  `Kate <https://kate-editor.org/>`__ for example.
 
 Airspaces will appear as duplicates in the map if an airspace file is
 found in more than one of these directories or sources.
@@ -239,7 +231,7 @@ deleted on exit.
 
 *Little Navmap* can use real center boundaries instead of the circular
 airspaces. First you have to enable one or both options in the options dialog on
-page :ref:`options-map-online` under
+page :ref:`options-page-maponline` under
 ``Online Center Boundary Lookup in User Airspaces``. These are enabled
 per default.
 

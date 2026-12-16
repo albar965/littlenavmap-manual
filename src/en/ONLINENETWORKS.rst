@@ -12,7 +12,7 @@ frequencies, flight plans and much more are displayed world wide without
 limits like distance to the user aircraft.
 
 Access to online networks can be enabled and configured on
-options page :ref:`options-online-flying`.
+options page :ref:`options-page-onlineflying`.
 Predefined options for the well known networks are available as well as
 freely configurable ones.
 
@@ -21,7 +21,7 @@ places:**
 
 - Search dock window, tabs ``Online Clients``, ``Online Centers`` and ``Online Server``.
 - Information dock window, tabs ``Online Clients`` and ``Online Centers``.
-- Options dialog, page :ref:`options-online-flying`.
+- Options dialog, page :ref:`options-page-onlineflying`.
 
 See :doc:`SEARCH` for general information on the search tabs.
 
@@ -42,7 +42,7 @@ Therefore, the user aircraft and other client aircraft can appear
 duplicated on the map since there is no information to match the duplicates.
 *Little Navmap* removes these by matching the position,
 speed and other parameters against each other.
-The de-duplication can be disabled in the options dialog on page :ref:`options-online-flying` by deselecting
+The de-duplication can be disabled in the options dialog on page :ref:`options-page-onlineflying` by deselecting
 `Remove duplicate aircraft from online service and simulator`.
 
 .. note::
@@ -54,7 +54,7 @@ The de-duplication can be disabled in the options dialog on page :ref:`options-o
 
   If removing the duplicates does not work:
 
-  Deselect `Remove duplicate aircraft from online service and simulator` on options page :ref:`options-online-flying`.
+  Deselect `Remove duplicate aircraft from online service and simulator` on options page :ref:`options-page-onlineflying`.
   Then hide the online aircraft in menu `View` -> :ref:`show-ai-and-online-aircraft-menu` by disabling :ref:`show-online-aircraft`.
   This will hide the slowly updated online aircraft but keep the quickly updated aircraft from the simulator. Note that the simulator aircraft
   appear only in a radius of around 100 NM around the user aircraft.
@@ -126,7 +126,7 @@ menus on the airspace toolbar or sub-menu
 -  ``Departure:`` Uses the visual range.
 
 The size of the circle shapes and the lookup type can be changed in the options dialog.
-See options on page :ref:`options-map-online`.
+See options on page :ref:`options-page-maponline`.
 
 You can also assign centers to a boundary shape using imported OpenAir, JSON or GEOJSON
 airspaces from the user airspace database. See :ref:`load-scenery-library-online-airspaces` for more

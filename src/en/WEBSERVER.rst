@@ -10,10 +10,17 @@ The web interface is served by the web server which is not started per default.
 You can start it in the menu ``Tools`` -> :ref:`run-webserver` and then open its
 page by selecting :ref:`open-webserver` in the same menu.
 
+.. _qrcode:
+
+You can also show the address of the server as a QR code from menu ``Tools``.
+Use :ref:`open-webserver-qrcode` in menu ``Tools``.
+This opens a dialog window showing the web server address as a QR code. You can chose between computer name or IP address.
+Take photo of the QR code with your smartphone or tablet to open the address.
+
 Note that the functionality of the web interface is limited compared to the program.
 You cannot change map display settings or calculate a flight plan, for example.
 
-The used port and other settings can be changed in options on page :ref:`options-web-server`.
+The used port and other settings can be changed in options on page :ref:`options-page-webserver`.
 
 Normally you can access the *Little Navmap* web interface using `http://localhost:8965 <http://localhost:8965>`__.
 

@@ -112,6 +112,7 @@ Format Name                                              Ext.     Open Exp. Airw
 :highlight-style:`TDS GTNXi`                             GFP      X    X    X    0       0               0       0            0           X
 AivlaSoft EFB                                            EFBR     0    X    X    0       0               0       0            0           0
 BlackBox Simulations Airbus                              PLN      0    X    X    0       0               0       0            0           0
+CSV                                                      CSV      0    X    X    0       X               X       0            0           0
 FeelThere or Wilco                                       FPL      0    X    X    0       0               0       0            0           0
 FlightFactor Airbus                                      corte.in 0    X    X    0       0               0       0            X           X [2]_
 Garmin exchange format                                   GPX      \-   X    \-   \-      \-              \-      \-           \-          \-
@@ -347,6 +348,20 @@ You can export this format directly using :ref:`save-flight-plan-as-fgfp`.
 Flight plans of this format can be loaded into *Little Navmap* using menu ``File`` -> :ref:`open-flight-plan`.
 
 You can save the files into any directory and load it within FlightGear.
+
+.. _flight-plan-formats-csv:
+
+CSV
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Column headings are the same as the column headings in the table.
+
+``Ident;Region;Name;Procedure;Airway or Procedure;Restriction ft/kts/angle;Type;Freq. MHz/kHz/Cha.;Range NM;Course °M;Course °T;Distance NM;Remaining NM;Leg Time hh:mm;ETA hh:mm;Fuel Rem. lbs;Fuel Rem. gal;Wind °M/kts;Head- or Tailwind kts;Altitude ft;Leg Safe Alt. ft;Latitude;Longitude;Mag. Decl.°;Related Ident/Freq./Dist./Bearing;Remarks``
+
+Note that the header names change with the program translation. Switch the user interface language to English to generate a common file format.
+*Little Navmap* cannot read this format.
+
+You can edit this format with any spreadsheet program like `LibreOffice Calc <https://www.libreoffice.org>`__ or Microsoft Excel.
 
 FSC
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

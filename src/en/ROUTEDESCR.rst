@@ -103,7 +103,7 @@ Note that some buttons are now shown when opening this dialog from :doc:`LOADSIM
   menu buttons or after modifying the flight plan on the map or in the flight plan table.
 - ``IFR`` or ``VFR``: The flight plan type used when creating a plan. This setting will be taken over
   into the field :ref:`flight-plan-type` in the tab ``Flight Plan`` when clicking one of the ``Create Flight Plan ...`` buttons.
-- Menu Button |Menu Button|: ``Write`` denotes flight plan to
+- **Menu Button** |Menu Button|: ``Write`` denotes flight plan to
   description and ``Read`` denotes description to flight plan.
   You can tear off the drop down menu from the button by clicking on the dashed line on top of it.
   Note that the menus starting with ``Write`` are now shown when opening this dialog from :doc:`LOADSIMBRIEF`.
@@ -135,13 +135,17 @@ Note that some buttons are now shown when opening this dialog from :doc:`LOADSIM
       airports as intermediate waypoints and the last one as
       destination. See example below.
 
-  - ``Advanced``: Sub-menu with less often use options.
+  - ``More``: Sub-menu with less often use options.
 
     - ``Write waypoints instead of Airways``: Does not include airway names in the string
       but expands it and inserts the waypoints names only.
     - ``Write departure and destination airport``: Note that disabling
       this option will result in an invalid route description which cannot be read
       back into a flight plan.
+    - ``Read and write userpoints``: Matches userpoints besides normal navaids. Reading and writing
+      with this option enabled considers userpoints of type ``DME``, ``NDB``, ``Radio Range``,
+      ``TACAN``, ``VORDME``, ``VORTAC``, ``VOR``, ``VRP`` and ``Waypoint``
+      and uses the respective idents instead of coordinates.
     - ``Read: Match coordinates to waypoints``: Tries to matches coordinates to nearby waypoints.
       ``EICK 5000N00760W EDDF`` will result in ``EICK GAPLI EDDF`` if this is enabled, for example.
     - ``Read first and last item as navaid``: Does not require airports as start and destination and will

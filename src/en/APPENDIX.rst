@@ -6,23 +6,17 @@ Appendix
 Tips for slow Computers
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-- Dialog ``Options`` -> ``Map`` -> ``Details while scrolling ...``: Use ``Normal ...``
+- Dialog ``Options`` -> ``Map Navigation`` -> ``Details while scrolling ...``: Use ``Normal ...``
 - Dialog ``Options`` -> ``Simulator Aircraft`` -> ``Simulator Aircraft scroll box size ...``: Use a higher value to reduce map updates.
 - Close the window ``Flight Plan Elevation Profile``. It will stop all background processing when closed.
 - Avoid airspaces. Switch them off using the |Show Airspaces| button on the airspaces toolbar.
-- Switch off all AI traffic in the dialog ``Connect``. See :ref:`options`.
+- Switch off all AI traffic in the dialog ``Tools`` -> :ref:`flight-simulator-connection`.
 - Use the map projection ``Mercator``. It consumes less resources since it can use the downloaded image tiles as is and does not transform
   them to the spherical format.
-- Disable unneeded weather options in the :ref:`weather-menu` and in options on page :ref:`options-weather`.
+- Disable unneeded weather options in the :ref:`weather-menu` and in options on page :ref:`options-page-weather`.
 - Do no run the :doc:`WEBSERVER` if not needed. Disable it in menu ``Tools`` -> :ref:`run-webserver`.
 
 .. _troubleshoot:
-
-Troubleshoot
-^^^^^^^^^^^^^^^^^^^^^^^
-
-See also `Little Navmap - Frequently asked Questions <https://albar965.github.io/littlenavmap-faq.html>`__ which is updated regularly.
-
 .. _problems:
 .. _problems-general:
 .. _problems-msfs:
@@ -31,7 +25,7 @@ See also `Little Navmap - Frequently asked Questions <https://albar965.github.io
 Known Problems and Frequently asked Questions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-See also `Little Navmap - Frequently asked Questions <https://albar965.github.io/littlenavmap-faq.html>`__ which is updated regularly.
+See `Little Navmap - Frequently asked Questions <https://albar965.github.io/littlenavmap-faq.html>`__ which is updated regularly.
 
 .. _report-bug:
 

@@ -19,19 +19,12 @@ plan for weather.
 
 **Related chapters:**
 
-- :ref:`wind`: Information on winds
-  aloft.
-- :doc:`AIRCRAFTPERFCOLL`: Automatic
-  and permanent aircraft performance collection running in the
-  background.
-- :doc:`AIRCRAFTPERFEDIT`: Change
-  performance manually.
-- :doc:`AIRCRAFTPERFMERGE`: Merge
-  performance data collected from a flight or another file into the
-  currently loaded.
+- :ref:`wind`: Information on winds aloft.
+- :doc:`AIRCRAFTPERFCOLL`: Automatic and permanent aircraft performance collection running in the background.
+- :doc:`AIRCRAFTPERFEDIT`: Change performance manually.
+- :doc:`AIRCRAFTPERFMERGE`: Merge performance data collected from a flight or another file into the currently loaded.
 
-**Aircraft performance and the winds aloft situation is used for the
-functions below:**
+**Aircraft performance and the winds aloft situation is used for the functions below:**
 
 - Calculation of the flight time which is shown in flight plan header.
 - Calculation of top of climb and top of descent which are shown on the
@@ -50,7 +43,7 @@ Fuel is shown both as weight (``lbs`` or ``kg``) or as volume
 independent of the program settings.
 
 Additional display of other fuel units can be enabled in the options dialog
-on the page :ref:`options-units`.
+on the page :ref:`options-page-units`.
 
 See :ref:`toc-and-tod-paths` for details about the
 calculation of TOC and TOD.
@@ -92,6 +85,13 @@ A simple default profile for a Cessna C172 is default.
 while flying. The collected data can be merged or copied into the
 currently used profile or a new one which can be fine tuned manually.
 The merging can be done at any time. See :doc:`AIRCRAFTPERFCOLL`.
+
+.. important::
+
+  Note that all values in the performance collection are kept between restarts until
+  they are reset using the :ref:`aircraft-performance-coll-buttons` in the dock window ``Flight Planning``,
+  the menu item :ref:`reset-for-new-flight` in the main menu ``File`` or
+  the menu item :ref:`aircraft-menu-restart` in the main menu ``Aircraft``.
 
 .. tip::
 
@@ -203,7 +203,7 @@ See :doc:`AIRCRAFTPERFEDIT` for a
 detailed description of all fuel numbers.
 
 The text size of the report can be changed in the options dialog on
-page :ref:`options-display-and-text`.
+page :ref:`options-page-displayandtext`.
 
 Some sections and fields are only shown with a valid flight plan.
 Fields not set in the performance file are omitted.

@@ -44,8 +44,8 @@ Aircraft Type
 ^^^^^^^^^^^^^
 
 See
-`ICAO - Aircraft Type Designators <https://www.icao.int/publications/DOC8643/Pages/Search.aspx>`__ or
-`Wikipedia - List of ICAO aircraft type designators <https://en.wikipedia.org/wiki/List_of_ICAO_aircraft_type_designators>`__.
+`ICAO - Aircraft Type Designators <https://www.icao.int/operational-safety/doc-8643-aircraft-type-designators/search>`__ or
+`Wikipedia - List of ICAO aircraft type designators <https://en.wikipedia.org/wiki/List_of_aircraft_type_designators>`__.
 
 A warning message in the fuel report and the flight plan table footer will be shown if :ref:`aircraft-menu-warning` is enabled in the menu ``Aircraft`` and
 the simulator aircraft type does not match the loaded performance file. This helps to avoid

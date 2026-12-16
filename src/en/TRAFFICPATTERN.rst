@@ -4,22 +4,16 @@
 *Little Navmap* can display an airport traffic patterns for guidance on
 the map.
 
-Right click at the center of an airport symbol in the map, flight plan table or airport
+See :doc:`MAPMARKER` for general information about marker editing and :doc:`MAPFPEDIT` for
+information on the drag and drop edit mode you can use to move markers.
+
+Right-click at the center of an airport symbol in the map, flight plan table or airport
 search result table and select :ref:`show-traffic-pattern-map`.
 
 This will show a dialog where you can select a runway and customize the
 pattern.
 
-The display of traffic patterns is automatically enabled in menu ``View`` -> ``User Features`` ->
-:ref:`user-traffic-patterns` after using this function.
-
-*Little Navmap* shows a tooltip with information about the traffic
-pattern when hovering the mouse above the hotspot (white filled circle)
-at runway threshold.
-
-Traffic patterns can be removed by either selecting ``Map`` ->
-:ref:`remove-traffic-patterns`, ``File`` -> :ref:`reset-for-new-flight` or by right click on
-the hotspot (circle) at the runway threshold.
+See :ref:`user-features-legend` for details about the displayed numbers in the pattern.
 
 Create Traffic Pattern
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -45,13 +39,13 @@ Create Traffic Pattern
   is automatically updated when selecting a runway from FSX or P3D.
 - ``Entry and exit indicators``: Shows dashed lines and arrows giving
   hints for entry and exit points.
-- ``Line Color``: Color of the pattern lines and labels. Can be different for each traffic pattern.
+- ``Color``: Color of the pattern lines and labels. Can be different for each traffic pattern.
+- ``Help``: Shows this help page in the online user manual.
+- ``Ok``: Closes dialog and adds the marker. The dialog keeps all settings.
+- ``Cancel``: Closes the dialog without adding a marker and discards all settings.
 
 A click on ``OK`` or a double click into the list ``Runways`` closes the
 dialog and creates the traffic pattern.
-
-See :ref:`pattern-legend` in the map legend for details about the
-displayed numbers in the pattern.
 
 .. figure:: ../images/pattern_dialog.jpg
   :scale: 50%

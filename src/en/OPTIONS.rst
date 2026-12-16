@@ -1,12 +1,44 @@
 |Options| Options
 ------------------------
 
+.. "startupandupdates" "Startup and Updates" ":/littlenavmap/resources/icons/littlenavmap.svg"
+.. "userinterface" "User Interface" ":/littlenavmap/resources/icons/statusbar.svg"
+.. "displayandtext" "Display and Text" ":/littlenavmap/resources/icons/copy.svg"
+.. "units" "Units" ":/littlenavmap/resources/icons/units.svg"
+.. "files" "Files" ":/littlenavmap/resources/icons/fileopen.svg"
+.. "mapnavigation" "Map Navigation" ":/littlenavmap/resources/icons/mapnavigation.svg"
+.. "maptooltipsandclicks" "Map Tooltips and Clicks" ":/littlenavmap/resources/icons/mapclick.svg"
+.. "mapdisplay" "Map Display" ":/littlenavmap/resources/icons/mapfont.svg"
+.. "mapdisplayairports" "Map Display Airports" ":/littlenavmap/resources/icons/mapdisplay.svg"
+.. "mapdisplayfeatures" "Map Display Features" ":/littlenavmap/resources/icons/mapdisplaynavaid.svg"
+.. "mapflightplan" "Map Flight Plan" ":/littlenavmap/resources/icons/mapdisplayflightplan.svg"
+.. "mapaircrafttrail" "Map Aircraft Trail" ":/littlenavmap/resources/icons/aircrafttrail.svg"
+.. "mapuser" "Map User" ":/littlenavmap/resources/icons/mapdisplay2.svg"
+.. "mapoptions" "Map Options and Labels" ":/littlenavmap/resources/icons/mapdisplaylabels.svg"
+.. "mapthemes" "Map Themes" ":/littlenavmap/resources/icons/map.svg"
+.. "mapkeys" "Map Theme Keys" ":/littlenavmap/resources/icons/mapdisplaykeys.svg"
+.. "maponline" "Map Online" ":/littlenavmap/resources/icons/airspaceonline.svg"
+.. "elevationprofile" "Elevation Profile" ":/littlenavmap/resources/icons/profiledock.svg"
+.. "elevationdata" "Elevation Data" ":/littlenavmap/resources/icons/profiledata.svg"
+.. "simulatoraircraft" "Simulator Aircraft" ":/littlenavmap/resources/icons/aircraft.svg"
+.. "flightplan" "Flight Plan" ":/littlenavmap/resources/icons/route.svg"
+.. "weather" "Weather" ":/littlenavmap/resources/icons/weather.svg"
+.. "weatherfiles" "Weather Files" ":/littlenavmap/resources/icons/weatherurl.svg"
+.. "onlineflying" "Online Flying" ":/littlenavmap/resources/icons/aircraft_online.svg"
+.. "webserver" "Web Server" ":/littlenavmap/resources/icons/web.svg"
+.. "scenerylibrarydatabase" "Scenery Library Database" ":/littlenavmap/resources/icons/database.svg"
+.. "advanced" "Advanced" ":/littlenavmap/resources/icons/settings.svg"
+
 This options dialog contains the most important settings to change program behavior, map display and more.
 
-Further customization for tables and information displays can be done in menu ``Tools`` using the items
-:ref:`elevation-profile-display-options`, :ref:`aircraft-progress-display-options` and
-:ref:`flight-plan-table-display-options`.
+Further customization for tables and information displays can be done in menu ``Tools`` using the items below:
 
+- :ref:`aircraft-progress-display-mapgrid`
+- :ref:`aircraft-progress-display-help`
+- :ref:`aircraft-progress-display-overview`
+- :ref:`elevation-profile-display-options`
+- :ref:`aircraft-progress-display-options`
+- :ref:`flight-plan-table-display-options`.
 
 The button ``Restore Defaults`` restores only the options of this dialog
 back to default. Other settings like map display, table views or dock
@@ -21,24 +53,21 @@ Using the help button in the options dialog window jumps directly to the related
 
 .. tip::
 
-  Most options are self-explaining and tooltips contain more information in most cases.
+  Most options are self-explaining and tooltips contain more information often.
   Hover the mouse over a button or input field for a more detailed description.
-
-.. tip::
 
   You can immediately check the effect of your changes on the map display
   by moving the options dialog to the side and pressing ``Apply``.
 
 .. note::
 
-  If you use Apple macOS:
-
-  The menu entry which is referenced as ``Tools`` -> :doc:`OPTIONS` in this manual for Windows and Linux
-  can be found in the application menu at ``Little Navmap`` -> ``Preferences`` on macOS.
+  If you use Apple **macOS**: The menu entry which is referenced as ``Tools`` -> :doc:`OPTIONS`
+  in this manual for Windows and Linux can be found in the application menu at ``Little Navmap`` ->
+  ``Preferences`` on macOS.
 
 .. _options-pages:
 
-Options Pages
+Pages
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 This dialog consists of several pages with configuration options that
@@ -49,10 +78,11 @@ list has a tooltip for easier navigation.
 
   Note that scroll bars can show up at the right or the bottom of an options page.
   Scroll down or resize the dialog window to see hidden options.
+  See :ref:`ui-scrollarea`.
 
 .. _options-search:
 
-Options Search
+Search
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 You can search through all options pages using the input field on the top left.
@@ -61,6 +91,8 @@ ones containing the search text. Matching labels and buttons are highlighted on 
 
 Up to three words can be searched for. Partial matches are highlighted.
 
+You can also directly change settings in this view mode without cancelling the search.
+
 .. figure:: ../images/optionssearch.jpg
   :scale: 70%
 
@@ -68,25 +100,28 @@ Up to three words can be searched for. Partial matches are highlighted.
 
 .. _options-hints:
 
-Options Hints
+Hints
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Added hints prefixed with a light bulb in the options dialog pointing to other related settings.
-Some hints contain a link which directly opens the related page. Bold text is still an important
-note like ``Restart required``.
+Hints prefixed with a light bulb in the options dialog give more important information.
+
+Some hints contain blue underlined links which directly open the related page. Bold text is still an important
+note like **Restart required**.
 
 .. figure:: ../images/optionshint.jpg
 
   An important message in **bold text** plus a hint.
 
-.. _options-startup-and-updates:
-.. _page1:
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
 
-|Startup Icon| Startup and Updates
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. _options-page-startupandupdates:
 
-Allows to customize what should be loaded and shown on startup of
-*Little Navmap*.
+|Startup and Updates Icon| Startup and Updates
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Allows to customize what should be loaded and shown on startup of *Little Navmap*.
 
 Disable options to have a clean user interface after startup or leave options checked to
 be able to continue where you left the program.
@@ -102,7 +137,7 @@ Selected
   The last saved flight plan file or the last edited flight plan will be reloaded on startup.
 
   You can exit *Little Navmap* without saving a new plan. All changes will be saved to a
-  temporary file and are restored on next startup.
+  temporary file in the settings directory and are restored on next startup.
 
   *Little Navmap* will not ask to save an already saved but changed plan on exit.
   The changes and the last saved file will be restored on next startup.
@@ -111,7 +146,6 @@ Not selected
   The last saved flight plan will not be reloaded on startup.
 
   *Little Navmap* will ask to save a plan on exit if it has been changed.
-
 
 .. _update-check:
 
@@ -126,8 +160,11 @@ channels. See chapter :doc:`UPDATE` for more information.
   Always update *Little Navmap* to the latest version which usually contains many improvements and bug fixes.
   Older versions are not supported.
 
-.. _options-ui:
-.. _page2:
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
+
+.. _options-page-userinterface:
 
 |User Interface Icon| User Interface
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -142,11 +179,19 @@ Language
 Allows to choose the language freely among the supported translations. Note that some translations
 are incomplete which might result in a mix of English and translated phrases in the user interface.
 
-You have to restart *Little Navmap* for this change to take effect.
+*Little Navmap* will ask for a restart.
+
+Use English number and date formats
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Force English number (``.`` as decimal separator and ``,`` as thousands separator) and date formats
+independent of the language setting.
+
+*Little Navmap* will ask for a restart.
 
 .. _raise-on-related:
 
-Raise related windows on actions. Show flight plan after opening file, for example.
+Open and raise related windows on actions. Show flight plan after opening file, for example
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This will open related windows and raise tabs on actions like
@@ -158,22 +203,22 @@ Raise and activate docking windows when moving the mouse over it
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Raises dock windows when hovering the mouse over it. This can be helpful if you have multiple floating
-dock windows opened.
-
-See also :doc:`DOCKWINDOWS`.
+dock windows opened. See also :doc:`DOCKWINDOWS`.
 
 Raise and activate the main program window when moving the mouse over it
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Raises the main window of *Little Navmap* when hovering the mouse over it.
 This will steal the focus of other programs and activate *Little Navmap* which might cause unwanted effects.
-Therefore, try this out before using it.
+Try this out before using it.
 
 See also :doc:`DOCKWINDOWS`.
 
-.. _options-display-and-text:
-.. _page3:
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
 
+.. _options-page-displayandtext:
 
 |Display and Text Icon| Display and Text
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -185,36 +230,20 @@ User Interface Font
 
 You can change the font for the whole user interface of *Little Navmap*.
 
-The setting is applied immediately. Press ``Cancel`` or ``Reset Font to Default`` to revert back to previous.
-
-The font for map display is not affected by this value and can be set separately on page :ref:`options-map-display`.
+The font for map display can be set separately on page :ref:`options-page-mapdisplay` and for
+the elevation profile on page :ref:`options-page-elevationprofile`.
 
 .. note::
 
   *Little Navmap* remembers the size of dialog windows. In some cases you have to resize dialog windows
   after changing to a larger font to see all content.
 
+  See :ref:`ui-scrollarea`.
+
 .. warning::
 
-  Keep in mind that using a wrong or too large font can result in display issues.
-
-.. tip::
-
-  Try out the `B612 Font family <https://b612-font.com/>`__ which is an
-  open source font family designed and tested to be used on aircraft cockpit screens.
-
-.. _options-high-dpi:
-
-Enable high DPI monitor support
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Toggle this is you use user interface scaling on your system
-(125 %, 150 %, etc.) or if you have problems with scaled fonts or
-symbols on Windows, cannot shrink the main window or other issues.
-
-Switching this on while using a scaled user interface will result in smoother icon and text display.
-
-You have to restart *Little Navmap* after changing this option.
+  Keep in mind that using a wrong or too large font can result in display issues or
+  performance degradation.
 
 .. _options-freetype:
 
@@ -229,31 +258,39 @@ Enabling this option results in better and faster text display on the map, espec
 But as a result, the text will appear slightly blurred throughout the whole application.
 Deselect this to avoid the slightly blurred text in menus and application windows.
 
-.. note::
-
-  A restart is required after changing the font engine.
+*Little Navmap* will ask for a restart.
 
 .. _options-tooltips:
 
 Show tooltips in whole application
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Disables tooltips for the whole application if deselected except for the map window which
-has separate settings on page :ref:`options-map-tooltips-and-clicks`.
+Enables tooltips for the whole application except for the map window which
+has separate settings on page :ref:`options-page-maptooltipsandclicks`.
+
+.. _options-tooltips-hints:
+
+Add hints to tooltips and show tooltips for links
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Adds small extra messages to the top of tooltips for new users. Also enables or disable tooltips for
+blue underlined links in the program showing the related action like ``Show airport on the map``.
 
 Text Size
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Change default text size for various information displays and tables.
+Change default text size scale in percent for various information displays and tables.
 
 .. tip::
 
   You can temporarily resize the text in information windows by using ``Ctrl+Wheel``.
-  This change is temporary and not saved.
+  This change is not saved.
 
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
 
-.. _options-units:
-.. _page4:
+.. _options-page-units:
 
 |Units Icon| Units
 ~~~~~~~~~~~~~~~~~~
@@ -261,7 +298,6 @@ Change default text size for various information displays and tables.
 You can change all units that are used by *Little Navmap* on this page
 between nautical, imperial and metric. Mixed settings like Meter for
 altitude and Nautical Miles for distance are possible.
-
 
 - ``Show other fuel units too``: Shows kilogram and liter as small text
   besides main units if lbs and gallon are selected and vice versa.
@@ -289,8 +325,11 @@ altitude and Nautical Miles for distance are possible.
   feet to meter. This also applies to flight plan altitude. Therefore, do
   not forget to adapt these numbers after changing units.
 
-.. _options-files:
-.. _page5:
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
+
+.. _options-page-files:
 
 |Files Icon| Files
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -345,6 +384,7 @@ The following variables are recognized:
 -  ``DEPARTNAME``: Departure airport name
 -  ``DESTIDENT``: Destination airport ident
 -  ``DESTNAME``: Destination airport name
+-  ``AIRCRAFTTYPE``: ICAO aircraft designator like ``BE9L`` for a Beechcraft King Air C90.
 -  ``CRUISEALT``: Cruise altitude in selected unit (meter or feet).
 
 All variables have to be entered in upper case letters. Other characters are used as entered.
@@ -363,47 +403,20 @@ This button sets the flight plan file pattern to the long name ``PLANTYPE DEPART
 
 Example: ``IFR Frankfurt am Main (EDDF) to Fiumicino (LIRF).lnmpln``.
 
-.. _options-map:
-.. _page6:
+Full
+'''''''''''''''''''
 
-|Map Icon| Map
-~~~~~~~~~~~~~~~~~
+This button sets the flight plan file pattern to the long name
+``PLANTYPE DEPARTNAME (DEPARTIDENT) to DESTNAME (DESTIDENT) AIRCRAFTTYPE CRUISEALT``.
 
-Has map related customization options.
+Example: ``IFR Frankfurt am Main (EDDF) to Fiumicino (LIRF) BE58 30000.lnmpln``
 
-Hover the mouse above buttons and input fields to see more information.
 
-.. _options-map-undock:
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
 
-Allow to undock the map window
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Allows to undock and put the map window into a floating state which also results in more
-flexibility when positioning other dock windows.
-
-This can cause several unwanted effects when arranging dock windows.
-Deselect this if you do experience problems when resizing dock windows.
-
-You have to restart the program after changing this option.
-
-See :doc:`LAYOUT` for more information about window layouts which might be affected by this option.
-
-.. important::
-
-  You need to reset the window layout in case the map window is missing after a restart.
-  Use menu ``Window`` -> :ref:`reset-layout-menu` in the main menu to clean up the layout.
-
-.. _options-map-tooltips-and-clicks:
-.. _page7:
-
-|Map Tooltips and Clicks Icon| Map Tooltips and Clicks
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Allows to set the clicks/tooltips for various map features as well as the click/tooltip sensitivity.
-Hove the mouse over the buttons for more information.
-
-.. _options-map-navigation:
-.. _page8:
+.. _options-page-mapnavigation:
 
 |Map Navigation Icon| Map Navigation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -412,16 +425,73 @@ Contains all options for moving and zooming around in the map as well as zoom di
 
 Three navigation modes are available. Tooltips give more information about these.
 
-.. _options-map-display:
-.. _page9:
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
+
+.. _options-page-maptooltipsandclicks:
+
+|Map Tooltips and Clicks Icon| Map Tooltips and Clicks
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Allows to set the clicks/tooltips for various map features as well as the click/tooltip sensitivity.
+Hove the mouse over the buttons for more information.
+
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
+
+.. _options-page-mapdisplay:
 
 |Map Display Icon| Map Display
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-This page contains options for symbol sizes, text sizes, flight plan and more for airports, navaids,
+You can change the font for the map display separately from the whole application
+(page :ref:`options-page-mapdisplay`). This applies to all map features.
+
+The font for the elevation profile can be changed on page :ref:`options-page-elevationprofile`.
+
+The map display scale factor allows to change the size of all symbols, line widths and more.
+The scale factor for the web server can be set separately on page :ref:`options-page-webserver`.
+
+Map shading options can be used to dim the map when using a dark user interface style from menu ``Window`` -> :ref:`window-styles`.
+The darkness of the Earth shadow for the option ``View`` -> :ref:`show-sun-shading` can be set too.
+
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
+
+.. _options-page-mapdisplayairports:
+
+|Map Display Airports Icon| Map Display Airports
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+This page contains options for symbol sizes, text sizes and more for airports.
+
+Shown labels and airport diagram features can be changed in the tree element at the bottom.
+See :ref:`ui-tree` for more information about this type of input element.
+
+Use the scroll bar on the right to see more hidden options at the bottom of the window.
+
+``Symbol`` allows to adjust icon size of a feature type, ``Text`` can be used to adjust label size
+independent of the symbol, ``Text Background`` places the labels in a white rectangle if
+selected.
+
+Change colors by clicking on the colored buttons.
+
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
+
+.. _options-page-mapdisplayfeatures:
+
+|Map Display Features Icon| Map Display Features
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+This page contains options for symbol sizes, text sizes and more for navaids,
 airways, airspaces and aircraft.
 
-Shown labels and airport diagram features can be changed on page :ref:`options-map-labels`.
+Shown labels can be changed on page :ref:`options-page-mapoptions`.
 
 Use the scroll bar on the right to see more hidden options at the bottom of the window.
 
@@ -431,41 +501,40 @@ selected and ``Line Width`` adjusts flight plan and other line thickness.
 
 Change colors by clicking on the colored buttons.
 
-The option ``Hide aircraft on ground`` can be used to avoid hiding aircraft on ground at higher zoom levels. Disabling this can help
-to avoid hidden AI if traffic tools do not update the on-ground status of aircraft properly.
-
 The option ``Hide multiple code "Z" airspaces and FBZ areas`` allows to hide redundant airspaces and
 flight buffer zones which are usually not used in flight planning. These are hidden by default
 
-Map and Elevation Profile Font
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The option ``Hide aircraft on ground`` can be used to avoid hiding aircraft on ground at higher zoom levels. Disabling this can help
+to avoid hidden AI if traffic tools do not update the on-ground status of aircraft properly.
 
-You can change the font for the map display separately from the whole application (page :ref:`options-display-and-text`).
-The font will also be used in the elevation profile.
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
 
-.. _options-map-flight-plan:
-.. _page10:
+.. _options-page-mapflightplan:
 
-|Map Display Flight Plan Icon| Map Flight Plan
+|Map Display Flight Plan Icon| Map Display Flight Plan
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Change display options affecting flight plan display on the map and in the elevation profile.
 
-Input fields are the same types as on page :ref:`options-map-display` above.
+Input fields are the same types as on page :ref:`options-page-mapdisplayfeatures` above.
 
-Shown labels can be changed on page :ref:`options-map-labels`.
+Shown labels can be changed on page :ref:`options-page-mapoptions`.
 
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
 
-.. _options-map-aircraft-trail:
-.. _page11:
+.. _options-page-mapaircrafttrail:
 
-|Map Aircraftt Trail Icon| Map Aircraft Trail
+|Map Aircraft Trail Icon| Map Aircraft Trail
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 This page contains an option to use colored or black and white gradients for aircraft trail indicating flown altitude.
 The gradient is also used in the elevation profile.
 
-You can also enable a tooltip for the aircraft trail on page :ref:`options-map-tooltips-and-clicks`.
+You can also enable a tooltip for the aircraft trail on page :ref:`options-page-maptooltipsandclicks`.
 
 Maximum number of aircraft trail points
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -473,44 +542,71 @@ Maximum number of aircraft trail points
 Limits the number or shown aircraft trail points to avoid performance issues when using a too large number of
 trail points.
 
-.. note::
-
-  The number of stored trail points is not affected by this setting.
-  This means the stored trails are not deleted when reducing the number of visible trails.
+The number of stored trail points is not affected by this setting.
+This means the stored trail points are not deleted when reducing the number of visible trail points.
+The internal limit for saved points is 5,000,000. Everything above is silently truncated.
 
 See :doc:`AIRCRAFTTRAIL` for more information.
 
-.. _options-map-user:
-.. _page12:
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
 
-|Map Display User Icon| Map User
+.. _options-page-mapuser:
+
+|Map User Icon| Map User
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-More display options for user features like range rings, measurement lines, highlights, userpoints, compass rose and more.
+More display options for map markers like range rings, measurement lines, highlights, userpoints, compass rose, selection highlights and more.
 
-Input fields are the same types as on page :ref:`options-map-display`.
+Input fields are the same types as on page :ref:`options-page-mapdisplayfeatures` above.
 
-.. _options-map-labels:
-.. _page13:
+Shown labels can be changed on page :ref:`options-page-mapoptions`.
 
-|Map Display Labels Icon| Map Labels
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
+
+.. _options-page-mapoptions:
+
+|Map Options and Labels Icon| Map Options and Labels
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 This page contains a tree view that allows to select
-the text labels that should be shown at airports, navaids, airspaces, airways, user aircraft,
+the text labels that should be shown at navaids, airspaces, airways, user aircraft,
 AI/multiplayer aircraft and other map features.
-
-Besides text labels airport details like aprons or taxiways can be enabled or disabled in the branch ``Airport Details``.
 
 The dialog uses a tree. See :ref:`ui-tree` for more information about this type of input element.
 
-Note that some labels have a ``…`` appended if label texts are suppressed due to higher
-zoom distances or lower detail levels.
+See page :ref:`options-page-mapdisplayairports` if you like to change airport features or labels.
 
-.. _options-map-keys:
-.. _page14:
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
 
-|Map Display Keys Icon| Map Keys
+.. _options-page-mapthemes:
+
+|Map Themes Icon| Map Themes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+You can select a directory to lookup additional map themes for the background map layer.
+Each map theme has to consist of a directory containing the related ``.dgml`` and other files.
+See :doc:`MAPTHEMES` for installation instructions.
+
+External map themes are ignored if this field is empty.
+
+.. warning::
+
+  Do not use the path ``.../data/maps/earth`` in the installation directory to install maps.
+  This location is only for default map themes.
+
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
+
+.. _options-page-mapkeys:
+
+|Map Theme Keys Icon| Map Theme Keys
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 On this page you can enter login information, tokens or API keys for map services which need a user account.
@@ -519,34 +615,29 @@ The required keys shown are extracted from the installed map themes. See :doc:`M
 
 The following map themes requiring an account come with *Little Navmap*:
 
-- `Mapbox <https://account.mapbox.com>`__ also allows user customized maps in Mapbox Studio. See the Mapbox page for help.
+- `CARTO API Key Request <https://carto.com/basemaps/apikey/>`__
+- `Mapbox Account page <https://account.mapbox.com/>`__ also allows user customized maps in Mapbox Studio. See the Mapbox page for help.
   Click ``Add Mapbox User Map`` to add a user styled map to *Little Navmap*.
-- `Thunderforest <https://www.thunderforest.com/>`__
-- `Maptiler <https://www.maptiler.com/>`__
-- `Stadia StamenTerrain <https://stadiamaps.com/stamen/onboarding/create-account/>`__
+- `Maptiler Cloud Account API key page <https://cloud.maptiler.com/account/keys/>`__
+- `Stadia Maps / StamenTerrain <https://stadiamaps.com/stamen/onboarding/create-account/>`__
+- `Thunderforest Console <https://manage.thunderforest.com/dashboard>`__
+- `Top-O-Map <https://top-o-map.com/>`__
 
-A restart might be needed after changing keys.
+*Little Navmap* will ask for a restart after changing or adding a key.
 
 Click one of the following links to go directly to the account pages of the respective map services. You need to sign in.
-
-
-.. note::
-
-  All services are free to use at the time of writing these instructions. You do not have to enter
-  you credit card, account or other payment information to use these.
-  Simply ignore these sections when signing in or creating an account.
 
 .. note::
 
   Clear the map cache when changing configurable maps like ``MapBox User`` to see the changes. Map tiles are
-  images which are stored in the local disk cache and are kept for two weeks in most maps.
+  images which are stored in the local disk cache and are kept for two weeks for online maps.
 
   You can open the cache using the menu item ``Tools`` -> ``Files and Directories`` -> :ref:`files-and-directories-cache`.
   See also :ref:`disk-cache` for details.
 
 .. warning::
 
-  Do not show these keys publicly in forums on screenshots.
+  **Do not show these keys publicly in forums on screenshots.**
 
 Map Web Service Configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -586,11 +677,13 @@ Maptiler
   `Maptiler Cloud Account API key page <https://cloud.maptiler.com/account/keys/>`__.
   Use this as ``Value`` for ``MapTiler API Key``. *Click image to enlarge.*
 
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
 
-.. _options-map-online:
-.. _page15:
+.. _options-page-maponline:
 
-|Map Display Online Icon| Map Online
+|Map Online Icon| Map Online
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 This page allows to change the default center circle sizes for online
@@ -616,8 +709,38 @@ checked for the center type. If the visual range is not given the user entered s
 
 The user entered size is always used if ``Use Size`` is not checked.
 
-.. _options-simulator-aircraft:
-.. _page16:
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
+
+.. _options-page-elevationprofile:
+
+|Elevation Profile Icon| Elevation Profile
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Select the font for the elevation profile here.
+
+You can also set the buffer radius which is used to calculate the light green background in the elevation profile. This buffer defines the radius which is used to calculate the maximum elevation in the vicinity of the flight plan.
+See :doc:`PROFILE`.
+
+Note that this display is only available when using the :doc:`GLOBE`.
+
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
+
+.. _options-page-elevationdata:
+
+|Elevation Data Icon| Elevation Data
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+See :doc:`GLOBE` for more information about the offline elevation data and how to download and install it.
+
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
+
+.. _options-page-simulatoraircraft:
 
 |Simulator Aircraft Icon| Simulator Aircraft
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -632,7 +755,7 @@ will use more CPU and can potentially induce stutters in the simulator.
 
 .. _aircraft-center-options:
 
-Aircraft Centering Options
+Map Movement
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This chapter explains the various options to modify the map updates while flying.
@@ -682,6 +805,10 @@ often. Larger values will update the map only when aircraft reaches map
 boundary.
 
 This setting is only applicable if :ref:`simulator-aircraft-center-wp` above is disabled.
+
+
+While flying - map
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Allow scrolling and zooming in the map and jump back to aircraft after
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
@@ -737,11 +864,23 @@ Zoom in on touchdown
 
 Zooms in to a fixed zoom distance to show airport details when a takeoff is detected.
 
-Scroll flight plan table back to active leg after
+While flying - Flight Plan Table
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Add departure and start position to flight plan after connecting to simulator
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+*Little Navmap* automatically adds your current position to the flight plan if your plan is empty
+after connecting to the simulator. The flight plan is initialized with the nearest airport,
+a parking position or a runway close to your aircraft position.
+
+This is the same as selecting a departure airport and then using the function
+:ref:`select-a-start-position-for-departure` in menu ``Flight Plan``.
+
+Highlight active flight plan legs
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 
-The active (magenta) leg will be moved to the top of the flight plan table
-when a new leg is activated or there is no interaction with the table for the given time period.
+Shows active flight plan legs in magenta color (default) on the map and in the flight plan table.
 
 Clear selection in flight plan table after
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
@@ -749,27 +888,34 @@ Clear selection in flight plan table after
 The selection in the flight plan table and highlights on the map will be cleared
 after there is no interaction with the table for the given time period.
 
-
-Highlight active flight plan legs
+Scroll flight plan table back to active leg after
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 
-Shows active flight plan legs in magenta color (default) on the map and in the flight plan table.
+The active (magenta) leg will be moved to the top of the flight plan table
+when a new leg is activated or there is no interaction with the table for the given time period.
 
-.. _options-flight-plan:
-.. _page17:
 
-|Flight Plan| Flight Plan
-~~~~~~~~~~~~~~~~~~~~~~~~~
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
+
+.. _options-page-flightplan:
+
+|Flight Plan Icon| Flight Plan
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Here you can set preferences for flight plan cruise altitude assignment.
 This is used when calculating a flight plan (:doc:`ROUTECALC`) or when adapting the cruise altitude automatically
 using :ref:`adjust-flight-plan-alt` in menu ``Flight Plan``.
 
-.. _options-weather:
-.. _page18:
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
 
-|Weather| Weather
-~~~~~~~~~~~~~~~~~
+.. _options-page-weather:
+
+|Weather Icon| Weather
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Choose which weather services should be used to fetch and show METAR for airports in information
 window and map tooltips.
@@ -782,16 +928,21 @@ for tooltips or information panels.
 
 Online weather is downloaded and updated every ten minutes.
 
+Weather symbols at airports can be enabled independently in menu ``Weather`` -> :ref:`show-airport-weather`.
+
 .. important::
 
   Simulator weather is not supported for Microsoft Flight Simulator 2020 or 2024 since these simulators
   lack the needed programming interfaces.
 
-.. _options-weather-files:
-.. _page19:
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
 
-|Weather Files| Weather Files
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. _options-page-weatherfiles:
+
+|Weather Files Icon| Weather Files
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 *Active Sky* can only be selected if either *Active Sky Next*, *AS16*,
 *Active Sky for Prepar3D v4* or *Active Sky XP* are installed or the
@@ -822,12 +973,14 @@ Use ``Reset`` to set a value back to default if you change something accidentall
   You might want to check you internet access but otherwise ignore these if
   it does not happen for a longer time.
 
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
 
-.. _options-online-flying:
-.. _page20:
+.. _options-page-onlineflying:
 
-|Online Flying| Online Flying
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+|Online Flying Icon| Online Flying
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 This page allows to change settings for online networks.
 
@@ -985,11 +1138,17 @@ Format
 ``IVAO`` or ``VATSIM``. Depends on the format used by your private
 network. Try both options if unsure or you see strange effects like all aircraft pointing to the north.
 
-.. _options-web-server:
-.. _page21:
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
 
-|Web Server| Web Server
-~~~~~~~~~~~~~~~~~~~~~~~
+.. _options-page-webserver:
+
+|Web Server Icon| Web Server
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Web Server
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Configuration options for the internal web server of *Little Navmap*.
 
@@ -1010,94 +1169,43 @@ Configuration options for the internal web server of *Little Navmap*.
   address is ``https://localhost:8965/``, for example. Creating a self
   signed certificate is quite complex. Look at the various web articles
   by searching for ``How to create a self signed certificate``.
-- ``Start Server``: Start or stop the server to test the changes above.
-  The server status (running or not running) is reverted to the
-  previous state when pressing ``Cancel`` in the options dialog.
+- ``Start Server``: Start or stop the server immediately to test the changes above.
 - Label ``Web Server is running at http://my-computer:8965 (IP address http://192.168.1.1:8965)``:
   Shows a list of valid links using the IP address and the host name (your computer name) of the web server.
   Clicking on either one opens the page in your default browser. You can always try the IP addresses if the
   computer names does not work. Some addresses might not work depending on network configuration.
-
-  Note that the IP address of a computer can change for every reboot depending on network or router configuration.
-  Try to use the host name which is stable.
-
   The list contains all computer addresses for `IPv4 <https://en.wikipedia.org/wiki/Internet_Protocol_version_4>`__
-  (like ``my-computer:8965 (192.168.1.1:8965)``) and
-  `IPv6 <https://en.wikipedia.org/wiki/IPv6>`__ (like ``my-computer:8965 (fe80::c0b9:1832:abc5:d5a1:8965)``).
+  (like ``my-computer:8965 (192.168.1.1:8965)``) and `IPv6 <https://en.wikipedia.org/wiki/IPv6>`__ (like ``my-computer:8965 (fe80::c0b9:1832:abc5:d5a1:8965)``).
+- Button ``Show QR Code``: Opens a dialog window showing the web server address as a QR code.
+  You can chose between computer name or IP address. Take a photo of the QR code with your smartphone or
+  tablet to open the address.
 
-  You might see more than one IPv4 address (e.g. one for WIFI and one for Ethernet) and several addresses for IPv6 if enabled.
+Note that the IP address of a computer can change for every reboot depending on network or router configuration.
+Try to use the host name which is stable.
 
-
+You might see more than one IPv4 address (e.g. one for WIFI and one for Ethernet) and several addresses for IPv6 if enabled.
 
 See :doc:`WEBSERVER` for detailed information.
 
-.. _options-cache-and-files:
-.. _page22:
-
-|Cache and Files| Cache and Files
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. _cache-map-display:
-
 Map Display
-^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Here you can change the cache size in RAM and on disk. These caches are
-used to store the downloaded images tiles from the online maps like the
-*OpenStreetMap* or *OpenTopoMap*.
+Scaling options for the web server map display. Use this if *Little Navmap* is running on a computer
+having a low resolution display serving the map for a high resolution device.
 
-All image tiles expire after two weeks by default and will be reloaded from the
-online services then.
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
 
-You can delete the files manually using your file manager.
-You can also open the cache directory from menu ``Tools`` -> ``Files and Directories`` -> :ref:`files-and-directories-cache` or by
-clicking on the button ``Show Disk Cache in File Manager``.
-
-The RAM cache has a minimum size of 100 MB and a maximum size of 2 GB.
-
-The disk cache has a minimum size of 500 MB and a maximum size of 8 GB.
-
-See chapter :ref:`disk-cache` for information on cache locations.
-
-.. figure:: ../images/mapcache.jpg
-  :scale: 60%
-
-  The map cache directory on Windows showing caches for four map themes. Delete all or any of these to save space.
-  *Click image to enlarge.*
-
-
-.. _options-mapthemes:
-
-Map Display Themes
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-You can select a directory to lookup additional map themes for the background map layer.
-Each map theme has to consist of a directory containing the related ``.dgml`` and other files.
-See :doc:`MAPTHEMES` for installation instructions.
-
-External map themes are ignored if this field is empty.
-
-.. warning::
-
-  Do not use the path ``.../data/maps/earth`` in the installation directory do install maps.
-  This location is deprecated.
-
-.. _cache-elevation:
-
-Install GLOBE elevation data
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-See :doc:`GLOBE` for more information about the offline elevation data and how to download and install it.
-
-.. _options-scenery-library-database:
-.. _page23:
+.. _options-page-scenerylibrarydatabase:
 
 |Scenery Library Database Icon| Scenery Library Database
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Allows to configure the loading of the scenery library database.
 
-Note that these paths apply to all Flight Simulators, FSX, P3D, MSFS and X-Plane.
+Note that these paths apply to all Flight Simulators, FSX, P3D, MSFS 2020 and X-Plane.
+MSFS 2024 does not provide path information for airports and navaids.
 
 You have to reload the scenery database in order for the changes to take effect.
 
@@ -1165,81 +1273,105 @@ Exceptions are ``fs-base``, ``fs-base-genericairports`` and ``fs-base-nav``.
 
 You can use this list to modify this behavior.
 
-Add-ons, like *Orbx FTX Vector* or *fsAerodata* add scenery files that
-correct certain aspects of airports like elevation, magnetic declination
-or others. All these airports will be recognized as add-on airports
-since all their files are not stored in the base flight simulator
-``Scenery`` directory.
+.. =======================================================================================================================
+.. =======================================================================================================================
+.. =======================================================================================================================
 
-Insert the corresponding directories or files into this list to avoid
-unwanted highlighting of these airports as add-ons.
+.. _options-page-advanced:
 
-.. figure:: ../images/optionscenery.jpg
+|Advanced Icon| Advanced
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-  Page ``Scenery Library Database`` with three
-  directories and three files excluded from loading and two directories
-  excluded from add-on recognition.
+Note that this options page contains internal settings that you normally do not have to change.
 
-Examples
-^^^^^^^^
+.. _cache-map-display:
 
-The examples are based on a simulator installed in ``C:\Games\FSX``.
+Map Display Cache for background map tiles
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ORBX Vector
-'''''''''''
+Here you can change the cache size in RAM and on disk. These caches are
+used to store the downloaded images tiles from the online maps like the
+*OpenStreetMap* or *OpenTopoMap*.
 
-Exclude the directories below from add-on recognition. Do not exclude
-them from loading since you will see wrong airport altitudes.
+All image tiles expire after two weeks by default and will be reloaded from the
+online services then.
 
--  ``C:\Games\FSX\ORBX\FTX_VECTOR\FTX_VECTOR_AEC``
--  ``C:\Games\FSX\ORBX\FTX_VECTOR\FTX_VECTOR_APT``
+You can delete the files manually using your file manager.
+You can also open the cache directory from menu ``Tools`` -> ``Files and Directories`` -> :ref:`files-and-directories-cache` or by
+clicking on the button ``Show Disk Cache in File Manager``.
 
-Flight1 Ultimate Terrain Europe
-'''''''''''''''''''''''''''''''
+The RAM cache has a minimum size of 100 MB and a maximum size of 2 GB.
 
-Exclude these directories from loading to speed up the process:
+The disk cache has a minimum size of 500 MB and a maximum size of 8 GB.
 
--  ``C:\Games\FSX\Scenery\UtEurAirports``
--  ``C:\Games\FSX\Scenery\UtEurGP``
--  ``C:\Games\FSX\Scenery\UtEurLights``
--  ``C:\Games\FSX\Scenery\UtEurRail``
--  ``C:\Games\FSX\Scenery\UtEurStream``
--  ``C:\Games\FSX\Scenery\UtEurWater``
+See chapter :ref:`disk-cache` for information on cache locations.
 
-ORBX Regions
-''''''''''''
+.. figure:: ../images/mapcache.jpg
+  :scale: 60%
 
-Exclude these directories from loading:
+  The map cache directory on Windows showing caches for four map themes. Delete all or any of these to save space.
+  *Click image to enlarge.*
 
--  ``C:\Games\FSX\ORBX\FTX_NZ\FTX_NZSI_07_MESH``
--  ``C:\Games\FSX\ORBX\FTX_NA\FTX_NA_CRM07_MESH``
--  ``C:\Games\FSX\ORBX\FTX_NA\FTX_NA_NRM07_MESH``
--  ``C:\Games\FSX\ORBX\FTX_NA\FTX_NA_PNW07_MESH``
--  ``C:\Games\FSX\ORBX\FTX_NA\FTX_NA_PFJ07_MESH``
+  .. _cache-elevation:
 
-.. |Startup Icon| image:: ../images/icon_littlenavmap.png
+Cache for offline GLOBE elevation data
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Memory cache for GLOBE tiles. See :doc:`GLOBE`.
+
+Online Weather and wind forecast addresses
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Weather service addresses.
+
+
+.. |Startup and Updates Icon| image:: ../images/icon_littlenavmap.png
 .. |User Interface Icon| image:: ../images/icon_statusbar.png
 .. |Display and Text Icon| image:: ../images/icon_copy.png
 .. |Units Icon| image:: ../images/icon_units.png
-.. |Map Icon| image:: ../images/icon_mapsettings.png
 .. |Files Icon| image:: ../images/icon_fileopen.png
 .. |Map Navigation Icon| image:: ../images/icon_mapnavigation.png
-.. |Map Display Icon| image:: ../images/icon_mapdisplay.png
+.. |Map Tooltips and Clicks Icon| image:: ../images/icon_mapclick.png
+.. |Map Display Icon| image:: ../images/icon_mapfont.png
+.. |Map Display Airports Icon| image:: ../images/icon_mapdisplay.png
+.. |Map Display Features Icon| image:: ../images/icon_mapdisplaynavaid.png
+.. |Map Flight Plan Icon| image:: ../images/icon_mapdisplayflightplan.png
+.. |Map Aircraft Trail Icon| image:: ../images/icon_aircrafttrail.png
+.. |Map User Icon| image:: ../images/icon_mapdisplay2.png
+.. |Map Options and Labels Icon| image:: ../images/icon_mapdisplaylabels.png
+.. |Map Themes Icon| image:: ../images/icon_map.png
+.. |Map Theme Keys Icon| image:: ../images/icon_mapdisplaykeys.png
+.. |Map Online Icon| image:: ../images/icon_airspaceonline.png
+.. |Elevation Profile Icon| image:: ../images/icon_profiledock.png
+.. |Elevation Data Icon| image:: ../images/icon_profiledata.png
+.. |Simulator Aircraft Icon| image:: ../images/icon_aircraft.png
+.. |Flight Plan Icon| image:: ../images/icon_route.png
+.. |Weather Icon| image:: ../images/icon_weather.png
+.. |Weather Files Icon| image:: ../images/icon_weatherurl.png
+.. |Online Flying Icon| image:: ../images/icon_aircraft_online.png
+.. |Web Server Icon| image:: ../images/icon_web.png
+.. |Scenery Library Database Icon| image:: ../images/icon_database.png
+.. |Advanced Icon| image:: ../images/icon_settings.png
+
+
+.. |Startup Icon| image:: ../images/icon_littlenavmap.png
+.. |Map Icon| image:: ../images/icon_mapsettings.png
+.. |Map Display Airports| image:: ../images/icon_mapdisplay.png
 .. |Map Display Flight Plan Icon| image:: ../images/icon_mapdisplayflightplan.png
 .. |Map Display User Icon| image:: ../images/icon_mapdisplay2.png
 .. |Map Display Labels Icon| image:: ../images/icon_mapdisplaylabels.png
 .. |Map Display Keys Icon| image:: ../images/icon_mapdisplaykeys.png
 .. |Map Display Online Icon| image:: ../images/icon_airspaceonline.png
-.. |Simulator Aircraft Icon| image:: ../images/icon_aircraft.png
-.. |Map Tooltips and Clicks Icon| image:: ../images/icon_mapnavigation.png
-.. |Map Aircraftt Trail Icon| image:: ../images/icon_aircrafttrail.png
 .. |Flight Plan| image:: ../images/icon_route.png
 .. |Weather| image:: ../images/icon_weather.png
 .. |Weather Files| image:: ../images/icon_weatherurl.png
 .. |Online Flying| image:: ../images/icon_aircraft_online.png
 .. |Web Server| image:: ../images/icon_web.png
 .. |Cache and Files| image:: ../images/icon_filesave.png
-.. |Scenery Library Database Icon| image:: ../images/icon_database.png
+.. |Map Display Features| image:: ../images/icon_mapdisplaynavaid.png
+.. |Map Themes| image:: ../images/icon_map.png
+.. |Elevation Profile| image:: ../images/icon_profiledock.png
+.. |Elevation Data| image:: ../images/icon_profiledata.png
 
 .. |Center Aircraft| image:: ../images/icon_centeraircraft.png
 .. |Options| image:: ../images/icon_settings.png

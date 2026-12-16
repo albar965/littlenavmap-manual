@@ -85,12 +85,16 @@ change for a bulk edit.
 
 See below for more information about the add dialog.
 
+Same functionality as :ref:`edit-feature` in the map context menu.
+
 .. _userpoints-delete:
 
 |Delete Userpoint| Delete Userpoint
 ''''''''''''''''''''''''''''''''''''''''
 
 Remove the selected userpoints. The action can be undone in the main menu ``Userpoint``.
+
+Same functionality as :ref:`delete-feature` in the map context menu.
 
 .. _userpoint-cleanup:
 
@@ -261,42 +265,50 @@ You can add you own userpoint type names starting with ``Addon`` to create more 
 Airports
 ^^^^^^^^
 
--  |Addon| **Addon**: Can be used to mark airports manually as add-on. Does not show labels to avoid overlap with marked airport.
--  |Airport| **Airport**: Default when creating a userpoint on top of an airport.
--  |Airstrip| **Airstrip**
--  |Closed| **Closed airport**
--  |Helipad| **Helipad**
--  |Seaport| **Seaport**
+- |Addon| **Addon**: Can be used to mark airports manually as add-on. Does not show labels to avoid
+  overlap with marked airport.
+- |Airport| **Airport**: Default when creating a userpoint on top of an airport.
+- |Airstrip| **Airstrip**
+- |Closed| **Closed airport**
+- |Helipad| **Helipad**
+- |Seaport| **Seaport**
 
 Navaids
 ^^^^^^^
 
--  |DME| **DME**: Distance measuring equipment. Default when creating a userpoint on top of a DME.
--  |NDB| **NDB**: Non-directional beacon. Default when creating a userpoint on top of a NDB.
--  |Radio Range| **Radio Range**: Old radio range navigation aid.
--  |TACAN| **TACAN**: Tactical air navigation system. Default when creating a userpoint on top of a DME.
--  |VORDME| **VORDME**: VHF omnidirectional range and DME. Default when creating a userpoint on top of a VORDME.
--  |VORTAC| **VORTAC**: VOR and TACAN. Default when creating a userpoint on top of a VORTAC.
--  |VOR| **VOR**: VHF omnidirectional range. Default when creating a userpoint on top of a VOR.
--  |VRP| **VRP**: Visual reporting point.
--  |Waypoint| **Waypoint**: Default when creating a userpoint on top of a navaid. Default when creating a userpoint on top of a waypoint.
+- |DME| **DME**: Distance measuring equipment. Default when creating a userpoint on top of a DME.
+- |NDB| **NDB**: Non-directional beacon. Default when creating a userpoint on top of a NDB.
+- |Radio Range| **Radio Range**: Old radio range navigation aid.
+- |TACAN| **TACAN**: Tactical air navigation system. Default when creating a userpoint on top of a DME.
+- |VORDME| **VORDME**: VHF omnidirectional range and DME. Default when creating a userpoint on top of a VORDME.
+- |VORTAC| **VORTAC**: VOR and TACAN. Default when creating a userpoint on top of a VORTAC.
+- |VOR| **VOR**: VHF omnidirectional range. Default when creating a userpoint on top of a VOR.
+- |VRP| **VRP**: Visual reporting point.
+- |Waypoint| **Waypoint**: Default when creating a userpoint on top of a navaid. Default
+  when creating a userpoint on top of a waypoint.
+
+.. note::
+
+  Navaid userpoints of the types above can optionally be used in the :doc:`ROUTEDESCR` like normal navaids. Reading and writing
+  with the option ``Read and write userpoints`` enabled considers these userpoints and uses the idents instead of generating
+  coordinates.
 
 Points of Interest
 ^^^^^^^^^^^^^^^^^^
 
--  |Bookmark| **Bookmark**: Default type for new userpoints.
--  |Cabin| **Cabin**
--  |Error| **Error**
--  |Flag| **Flag**
--  |Lighthouse| **Lighthouse**
--  |Location| **Location**
--  |Logbook| **Logbook**. Also legacy logbook entry.
--  |Marker| **Marker**
--  |Mountain| **Mountain**
--  |Obstacle| **Obstacle**
--  |Oil Platform| **Oil Platform**
--  |POI| **POI**
--  |Pin| **Pin**
+- |Bookmark| **Bookmark**: Default type for new userpoints.
+- |Cabin| **Cabin**
+- |Error| **Error**
+- |Flag| **Flag**
+- |Lighthouse| **Lighthouse**
+- |Location| **Location**
+- |Logbook| **Logbook**. Also legacy logbook entry.
+- |Marker| **Marker**
+- |Mountain| **Mountain**
+- |Obstacle| **Obstacle**
+- |Oil Platform| **Oil Platform**
+- |POI| **POI**
+- |Pin| **Pin**
 
 |Unknown| **Unknown**: Type named ``Unknown`` and all types which do not
 match the default types in this list.
@@ -397,7 +409,7 @@ Position   Name                    Required   Empty Allowed   Comment
 9          Description             No         Yes             Free to use field which allows line breaks.
 10         Region                  No         Yes             Two letter ICAO region of a userpoint or waypoint. Used for X-Plane export. Replaced with default value `ZZ` on X-Plane export if empty.
 11         Visible From            No         Yes             Defines from what zoom distance in NM (shown on :doc:`STATUSBAR`) the userpoint is visible. Set to 250 NM if empty on import.
-12         Last Edit               No         Yes             ISO date and time of last change. Format is independent of system date format settings. Format: `YYYY-MM-DDTHH:mm:ss`. Example: `2018-03-28T22:06:16.763`. Not editable in the user interface.
+12         Last Edit               No         Yes             ISO date and time of last change. Format is independent of system date format settings. Format: ``YYYY-MM-DDTHH:mm:ss``. Example: ``2018-03-28T22:06:16.763``. Not editable in the user interface.
 13         Import Filename         No         Yes             Full path and file name the userpoint was imported from. Not editable in the user interface.
 ========   =====================   ========   =============   ================================================================================================================================================================================
 

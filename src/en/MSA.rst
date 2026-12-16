@@ -1,6 +1,8 @@
 |MSA Icon| Minimum Sector Altitude
 -------------------------------------------
 
+See :doc:`MAPMARKER` for general information about marker editing. Note that you cannot move a MSA diagram.
+
 Minimum Sector Altitude (MSA) is the lowest altitude which will provide a minimum
 clearance of 1,000 feet above all objects located within a sector of a
 circle of mostly 25 NM radius. The sector can be centered on an airport, a runway end or a navaid.
@@ -11,10 +13,9 @@ Labels shows ``MSA``, navaid ident and radius in NM.
 Sector bearings are shown in degree magnetic and sector safe altitudes shown in feet.
 Disable MSA symbols in menu ``View`` -> ``Navaids`` -> :ref:`view-show-msa-sectors`.
 
-Right click on the MSA symbol and select :ref:`add-msa-map` from the map context menu to show
-a to scale MSA diagram. The display of user MSA diagrams is automatically enabled in menu ``View`` -> ``User Features`` ->
+Right-click on the MSA symbol and select :ref:`add-msa-map` from the map context menu to show
+a to scale MSA diagram. The display of user MSA diagrams is automatically enabled in menu ``View`` -> ``Markers`` ->
 :ref:`user-msa` after using this function.
-Remove MSA diagrams by clicking on the center and selecting :ref:`remove-user-map`.
 
 See also :ref:`navaids-legend` in the map legend.
 
