@@ -882,6 +882,8 @@ The weather source can be selected in menu ``Weather`` -> :ref:`airport-weather-
 
 See also :doc:`WEATHER`.
 
+.. include:: include/WEATHERWARN.rst
+
 .. _airport-weather-flightrules:
 
 Flight Rules

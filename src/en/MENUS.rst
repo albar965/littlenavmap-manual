@@ -2085,7 +2085,7 @@ See also :ref:`airport-weather` and options page :ref:`options-page-weather`.
 The selection in this menu also determines the source for runway and procedure
 wind display in :doc:`CUSTOMPROCEDURE` and :doc:`SEARCHPROCS`.
 
-See :ref:`airport-weather-legend` for an explanation of the symbols
+See :ref:`airport-weather-legend` for an explanation of the symbols and :doc:`WEATHER` for more information.
 
 The following options are available:
 
@@ -2105,6 +2105,8 @@ Display for X-Plane remote connections is not supported except by
 sharing the X-Plane 11 ``METAR.rwx`` weather file or the X-Plane 12 directory ``Output/real weather`` on the network.
 
 Historical weather from X-Plane 12 is shown depending on set simulator time.
+
+.. include:: include/WEATHERWARN.rst
 
 Active Sky
 ''''''''''

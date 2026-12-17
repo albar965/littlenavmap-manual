@@ -24,6 +24,8 @@ information window and tooltips as well as weather symbols on the map.
 Weather files are accessed or downloaded on demand when an option in menu :ref:`show-airport-weather`
 or :ref:`weather-menu` is selected.
 
+.. include:: include/WEATHERWARN.rst
+
 .. important::
 
   The base path to the simulator has to be correct for *Little Navmap* to find the X-Plane weather files.
