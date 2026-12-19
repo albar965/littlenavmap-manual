@@ -444,7 +444,7 @@ is enabled.
 Expand All / Collapse All
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Expand all procedures so that their legs and transitions are shown or
+Expand all procedures, so that their legs and transitions are shown or
 collapse the tree.
 
 .. _reset-search-procs:

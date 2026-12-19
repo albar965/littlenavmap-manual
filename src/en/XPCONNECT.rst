@@ -91,7 +91,7 @@ Note that the plugin will be installed in the currently selected X-Plane instanc
 
 .. important::
 
-  You can choose to let *Little Navmap* delete these directories or files but in any case check if
+  You can choose to let *Little Navmap* delete these directories or files, but in any case, check if
   these are really installations of *Little Xpconnect* to avoid data loss.
 
   Also do not download the plugin manually. The latest version is included in the download archive of *Little Navmap*.

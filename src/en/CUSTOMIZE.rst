@@ -153,7 +153,7 @@ A pen contains the following values in a comma separated list:
 
 .. _customize-formats-level:
 
-Level Configuration
+Map Level Configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Labels, symbols and zoom layer settings can be changed in the file ``maplayers.xml``.

@@ -158,7 +158,7 @@ Note that some buttons are now shown when opening this dialog from :doc:`LOADSIM
 
 .. tip::
 
-  In any case you can use Undo and Redo to change the input field (right click context menu in the input field)
+  In any case, you can use Undo and Redo to change the input field (right click context menu in the input field)
   as well as the flight plan table (:ref:`undo-redo`).
 
 .. _routedescr-airport-ident:

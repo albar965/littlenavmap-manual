@@ -73,7 +73,7 @@ not affect performance calculation since *Little Navmap* reads the
 actual fuel flow from the simulator instead of using consumed fuel and
 time.
 
-In any case stay a few minutes at cruise altitude so that *Little
+In any case stay a few minutes at cruise altitude, so that *Little
 Navmap* can get numbers for this phase of flight.
 
 .. tip::

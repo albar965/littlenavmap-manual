@@ -54,9 +54,23 @@ Moving
 
 See :ref:`mouse-clicks-legend` and :ref:`key-commands-legend` in the map legend for information about how to move around the map using the mouse or keyboard.
 
+
 .. note::
 
   Activate the map window by clicking into it or pressing ``F2`` before using keys for movement.
+
+.. _performance-map:
+
+Performance
+~~~~~~~~~~~~~~~~~~~~~~~
+
+You might see that some map features are not loaded while moving with the mouse cursor being pressed. This delayed loading is done to
+improve performance while moving the map. Further optmizations like omitting label rotations, anti-aliasing and more are also applied.
+
+You can change the performance settings on options page :ref:`options-page-mapnavigation`.
+
+See `FAQ - The program is slow or the map stutters <https://albar965.github.io/littlenavmap-faq.html#slow>`__
+for more information on map problems.
 
 .. _mouse-map:
 

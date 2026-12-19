@@ -81,7 +81,7 @@ See the chapter :doc:`NAVDATA` for more information.
 
 .. warning::
 
-  In any case close *Little Navmap* when updating, copying or replacing scenery databases.
+  In any case, close *Little Navmap* when updating, copying or replacing scenery databases.
   *Little Navmap* might crash or show wrong data otherwise.
 
 FSX, Prepar3D, Microsoft Flight Simulator 2020 and Microsoft Flight Simulator 2024

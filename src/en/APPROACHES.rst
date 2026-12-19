@@ -108,7 +108,7 @@ Right-click on any waypoint/fix of a procedure (not the leg line) and select ``U
 
   *Little Navmap* removes waypoints from the flight plan which overlap with the procedure.
 
-  In any case check the flight plan for reversals or zig-zag guidance.
+  In any case, check the flight plan for reversals or zig-zag guidance.
   Delete waypoints manually if you find such cases.
 
 

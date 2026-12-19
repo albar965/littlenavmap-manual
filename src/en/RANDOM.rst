@@ -31,7 +31,7 @@ selecting procedures (:doc:`SEARCHPROCS`) or :doc:`PARKINGPOSITION`.
   The random flight generation does not work with a distance filtered airport list (:ref:`distance-search`).
 
   The distance filter is not needed for random flight generation from an airport.
-  Add the airport in the center of the distance search point to the flight plan
+  Add the airport in the center of the distance search point to the flight plan,
   so that the plan consists of only of this airport.
   Then adjust the maximum distance of the random search. Select
   ``Use current flight plan`s departure airport as fixed departure airport ...`` in the next dialog window.

@@ -423,7 +423,20 @@ Example: ``IFR Frankfurt am Main (EDDF) to Fiumicino (LIRF) BE58 30000.lnmpln``
 
 Contains all options for moving and zooming around in the map as well as zoom distances.
 
-Three navigation modes are available. Tooltips give more information about these.
+Three navigation modes are available:
+
+- Click and drag map to move. The mouse wheel zooms to cursor position.
+- Click map to center position. The mouse wheel zooms to the map center position.
+- Use map areas for navigation. Click into the map to move or zoom. Useful when using touchscreens.
+
+You can adjust performance opmizations while moving the map:
+
+- ``High``: Full details and reload of all data while scrolling or zooming. Map movement can stutter when using this mode.
+- ``Normal``: Full details while scrolling or zooming. Loading of map objects is delayed. Anti-aliasing,
+  text rotation and other features are disabled while moving.
+- ``Low``: Low details while scrolling or zooming. Loading of map objects is delayed and labels are omitted while moving.
+
+Tooltips give more information about these.
 
 .. =======================================================================================================================
 .. =======================================================================================================================
