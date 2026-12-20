@@ -199,16 +199,6 @@ These directories do not contain executable files and are accessed frequently by
 macOS
 ~~~~~
 
-.. important::
-
-  **Do not start the program after downloading yet.**
-
-Move the downloaded ZIP file out of the folder ``Downloads``, extract it and copy the ``Little Navmap``
-application to the folder ``Applications`` or any other folder to avoid the Apple AppTranslocation sandbox.
-
-This sandbox will keep the program from accessing simulator files. It looks like you can save flight
-plans but these are visible only to *Little Navmap* within its sandbox and cannot be accessed by the simulator.
-
 .. include:: include/MACOSQUARANTINE.rst
 
 .. note::

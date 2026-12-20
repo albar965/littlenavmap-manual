@@ -103,10 +103,8 @@ Note that the plugin will be installed in the currently selected X-Plane instanc
 Clearing the Quarantine Flag on macOS
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-You have to remove the quarantine flag from the plugin before installing it.
-Otherwise X-Plane will silently not load the plugin. The best way is to remove quarantine from the
-whole downloaded *Little Navmap* folder before installing *Little Xpconnect*. Using the procedure
-below ensures that the plugin is also cleared before installation.
+You have to remove the quarantine flag from the the whole *Little Navmap* folder before installing the plugin.
+Otherwise X-Plane will silently not load the plugin.
 
 .. include:: include/MACOSQUARANTINE.rst
 

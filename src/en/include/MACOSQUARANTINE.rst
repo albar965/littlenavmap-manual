@@ -1,15 +1,23 @@
-.. tip::
+.. important::
 
-  How to remove the quarantine flag on *Little Navmap*:
+  **Do not start the program after downloading yet.**
+
+  The quarantine flag has to be removed from *Little Navmap* to avoid the Apple AppTranslocation sandbox
+  and network connection issues.
+
+  The AppTranslocation sandbox will keep the program from accessing simulator files. It looks like you
+  can save flight plans but these are visible only to *Little Navmap* within its sandbox and cannot be
+  accessed by the simulator.
 
   #. Move the downloaded folder or Zip-archive out of ``Downloads``.
   #. Extract the Zip archive if not already done by Safari.
   #. Open the macOS Terminal app.
   #. Copy the command ``sudo xattr -r -d com.apple.quarantine`` and paste it into the terminal.
   #. Press ``Space`` in the Terminal to add a space at the end of the above command.
-  #. Drag and drop the *Little Navmap* app into the terminal.
+  #. Drag and drop the complete folder containing the *Little Navmap* app and the *Little Xpconnect* plugin
+     into the terminal.
   #. The result should look like
-     ``sudo xattr -r -d com.apple.quarantine /Users/YOURUSERNAME/YOURPATH/Little\ Navmap.app``.
+     ``sudo xattr -r -d com.apple.quarantine /Users/YOURUSERNAME/YOURPATH/Little\ Navmap\ 3.2.5``.
      Note the space after ``quarantine``.
   #. Press ``Enter`` in the terminal.
   #. Enter your password. Note that the password is not echoed in the terminal.
