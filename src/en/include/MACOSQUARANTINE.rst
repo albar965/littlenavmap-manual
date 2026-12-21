@@ -11,7 +11,7 @@
 
   #. Move the downloaded folder or Zip-archive out of ``Downloads``.
   #. Extract the Zip archive if not already done by Safari.
-  #. Open the macOS Terminal app.
+  #. Open the macOS Terminal app and clear any previous input.
   #. Copy the command ``sudo xattr -r -d com.apple.quarantine`` and paste it into the terminal.
   #. Press ``Space`` in the Terminal to add a space at the end of the above command.
   #. Drag and drop the complete folder containing the *Little Navmap* app and the *Little Xpconnect* plugin

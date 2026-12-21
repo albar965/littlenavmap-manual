@@ -41,6 +41,9 @@ See :ref:`scenery-library-menu` for information on the scenery library menu and 
 
   Click ``Start`` to access the main menu of the simulator to avoid performance degradation caused by the movies.
 
+  The loading process takes from 10 to 30 minutes depending on the amount of add-ons.
+  This cannot be fixed since Asobo forces developers to use SimConnect to load the scenery data.
+
 .. note::
 
   *Little Navmap* does not keep you from using a X-Plane scenery
